@@ -812,6 +812,26 @@ LazyDatabase _openConnection() {
   return LazyDatabase(() async {
     final dbFolder = await getApplicationDocumentsDirectory();
     final file = File(p.join(dbFolder.path, 'bovara_db.sqlite'));
+
+    // Detect key loss: DB exists but encryption key was wiped from secure storage.
+    // In this case the DB is unrecoverable — delete it and start fresh.
+    final dbExists = await file.exists();
+    final keyExists = await EncryptionService.hasDbKey();
+    if (dbExists && !keyExists) {
+      AppLogger.warn(
+        'AppDatabase',
+        'Encryption key lost from secure storage. '
+        'Existing DB is unrecoverable — starting fresh.',
+      );
+      await file.delete();
+      for (final suffix in ['-wal', '-shm']) {
+        final f = File('${file.path}$suffix');
+        try {
+          if (await f.exists()) await f.delete();
+        } catch (_) {}
+      }
+    }
+
     final hexKey = await EncryptionService.getOrCreateDbKey();
 
     // Migrate existing unencrypted DB to SQLCipher if needed

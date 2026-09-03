@@ -11,6 +11,12 @@ class EncryptionService {
 
   // ── SQLCipher key (hex, 32 bytes = 256 bits) ──────────────────
 
+  /// Returns true if a database encryption key already exists in secure storage.
+  static Future<bool> hasDbKey() async {
+    final hex = await _storage.read(key: _dbKeyName);
+    return hex != null && hex.length == 64;
+  }
+
   static Future<String> getOrCreateDbKey() async {
     var hex = await _storage.read(key: _dbKeyName);
     if (hex == null || hex.length != 64) {

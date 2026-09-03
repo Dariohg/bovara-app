@@ -235,7 +235,7 @@ class BackupService {
       );
       if (context.mounted) Navigator.of(context).pop();
       if (context.mounted) {
-        SnackbarUtils.showError(context, 'Error al generar respaldo: $e');
+        SnackbarUtils.showError(context, 'Error al generar respaldo. Intenta de nuevo.');
       }
     } finally {
       _operationInProgress = false;
@@ -384,7 +384,7 @@ class BackupService {
       );
       if (context.mounted) Navigator.of(context).pop();
       if (context.mounted) {
-        SnackbarUtils.showError(context, 'Error al exportar: $e');
+        SnackbarUtils.showError(context, 'Error al exportar el animal. Intenta de nuevo.');
       }
     }
   }
@@ -457,16 +457,43 @@ class BackupService {
 
       final archive = ZipDecoder().decodeBytes(bytes);
 
+      // Zip bomb protection: reject if total decompressed size exceeds 2 GB
+      const maxDecompressedBytes = 2 * 1024 * 1024 * 1024;
+      int totalDecompressed = 0;
+      for (final file in archive) {
+        if (file.isFile) {
+          totalDecompressed += file.size;
+          if (totalDecompressed > maxDecompressedBytes) {
+            throw Exception(
+              'El archivo descomprimido excede el límite permitido. '
+              'Posible archivo corrupto o malicioso.',
+            );
+          }
+        }
+      }
+
       final Map<String, List<int>> archiveFiles = {};
       String? manifestJson;
 
       for (final file in archive) {
         if (!file.isFile) continue;
+        // Path traversal protection: reject entries with suspicious names
+        final name = file.name;
+        if (name.contains('..') ||
+            name.startsWith('/') ||
+            name.startsWith('\\') ||
+            p.basename(name).isEmpty) {
+          AppLogger.warn(
+            'BackupService',
+            'Skipping archive entry with suspicious name: $name',
+          );
+          continue;
+        }
         final data = file.content as List<int>;
-        if (file.name == 'manifest.json') {
+        if (name == 'manifest.json') {
           manifestJson = utf8.decode(data);
         }
-        archiveFiles[file.name] = data;
+        archiveFiles[name] = data;
       }
 
       Map<String, dynamic>? manifest;
@@ -502,7 +529,7 @@ class BackupService {
         stackTrace: s,
       );
       if (context.mounted) {
-        SnackbarUtils.showError(context, 'No se pudo leer el archivo: $e');
+        SnackbarUtils.showError(context, 'No se pudo leer el archivo. Verifica que sea un respaldo válido.');
       }
     } finally {
       _operationInProgress = false;
@@ -743,7 +770,7 @@ class BackupService {
 
       if (context.mounted) Navigator.of(context).pop();
       if (context.mounted) {
-        SnackbarUtils.showError(context, 'Error al restaurar: $e');
+        SnackbarUtils.showError(context, 'Error al restaurar los datos. Intenta de nuevo.');
       }
     } finally {
       // Limpieza de staging
@@ -933,7 +960,7 @@ class BackupService {
       );
       if (context.mounted) Navigator.of(context).pop();
       if (context.mounted) {
-        SnackbarUtils.showError(context, 'Error al fusionar: $e');
+        SnackbarUtils.showError(context, 'Error al fusionar los datos. Intenta de nuevo.');
       }
     }
   }
@@ -1231,7 +1258,7 @@ class BackupService {
       );
       if (context.mounted) Navigator.of(context).pop();
       if (context.mounted) {
-        SnackbarUtils.showError(context, 'Error al importar: $e');
+        SnackbarUtils.showError(context, 'Error al importar el animal. Intenta de nuevo.');
       }
     }
   }
