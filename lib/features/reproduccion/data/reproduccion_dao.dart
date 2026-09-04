@@ -76,4 +76,7 @@ class ReproduccionDao extends DatabaseAccessor<AppDatabase>
           ..orderBy([(t) => OrderingTerm(expression: t.fechaProbableParto)]))
         .get();
   }
+
+  Future<List<EventosReproductivo>> getAllEventosReproductivos() =>
+      select(eventosReproductivos).get();
 }

@@ -529,4 +529,7 @@ class SaludDao extends DatabaseAccessor<AppDatabase> with _$SaludDaoMixin {
           ..orderBy([(t) => OrderingTerm.asc(t.fecha)]))
         .get();
   }
+
+  Future<List<EventosSanitario>> getAllEventosSanitarios() =>
+      select(eventosSanitarios).get();
 }
