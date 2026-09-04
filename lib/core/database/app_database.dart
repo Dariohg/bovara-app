@@ -283,6 +283,14 @@ class AppDatabase extends _$AppDatabase {
         'CREATE INDEX IF NOT EXISTS eventos_salida_fecha_evento_idx '
         'ON eventos_salida (fecha_evento)',
       );
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS produccion_leche_fecha_ganado_idx '
+        'ON produccion_leche (fecha, ganado_id)',
+      );
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS eventos_sanitarios_es_lote_idx '
+        'ON eventos_sanitarios (es_lote)',
+      );
       await _createValidationTriggers();
     },
     onUpgrade: (Migrator m, int from, int to) async {
@@ -814,6 +822,15 @@ class AppDatabase extends _$AppDatabase {
         await customStatement(
           'CREATE INDEX IF NOT EXISTS eventos_salida_fecha_evento_idx '
           'ON eventos_salida (fecha_evento)',
+        );
+        // Composite indexes for report queries
+        await customStatement(
+          'CREATE INDEX IF NOT EXISTS produccion_leche_fecha_ganado_idx '
+          'ON produccion_leche (fecha, ganado_id)',
+        );
+        await customStatement(
+          'CREATE INDEX IF NOT EXISTS eventos_sanitarios_es_lote_idx '
+          'ON eventos_sanitarios (es_lote)',
         );
       }
 

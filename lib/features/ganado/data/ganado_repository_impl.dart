@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:drift/drift.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/services/image_service.dart';
@@ -17,7 +18,10 @@ class GanadoRepository {
     AutoBitacoraLogger? autoBitacoraLogger,
   }) : _autoBitacoraLogger = autoBitacoraLogger;
 
-  Stream<List<GanadoData>> getAllGanado() => _dao.watchAllGanado();
+  static const _listEq = ListEquality<GanadoData>();
+
+  Stream<List<GanadoData>> getAllGanado() =>
+      _dao.watchAllGanado().distinct(_listEq.equals);
   Stream<GanadoData?> getGanadoById(int id) => _dao.getGanadoById(id);
   Stream<List<GanadoData>> searchGanado(String query) =>
       _dao.searchGanado(query);

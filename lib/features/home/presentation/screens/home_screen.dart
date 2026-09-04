@@ -531,16 +531,22 @@ class _RecentGanadoSection extends ConsumerWidget {
         onRetry: () => ref.invalidate(allGanadoProvider),
       ),
       data: (allGanado) {
+        // Cap displayed items to avoid expanding hundreds into a Column
+        const maxDisplay = 20;
         final listToShow = searchQuery.isNotEmpty
-            ? filteredGanado
+            ? (filteredGanado.length > maxDisplay
+                ? filteredGanado.sublist(0, maxDisplay)
+                : filteredGanado)
             : allGanado.take(6).toList();
+        final hasMore =
+            searchQuery.isNotEmpty && filteredGanado.length > maxDisplay;
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SectionHeader(
               title: searchQuery.isNotEmpty
-                  ? 'Resultados de búsqueda'
+                  ? 'Resultados (${filteredGanado.length})'
                   : 'Ganado reciente',
               icon: Icons.history,
               actionText: searchQuery.isEmpty ? 'Ver todo' : null,
@@ -549,7 +555,7 @@ class _RecentGanadoSection extends ConsumerWidget {
                   : null,
             ),
             if (allGanado.isEmpty)
-              _EmptyState()
+              const _EmptyState()
             else if (listToShow.isEmpty)
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 24),
@@ -560,8 +566,25 @@ class _RecentGanadoSection extends ConsumerWidget {
                   ),
                 ),
               )
-            else
+            else ...[
               ...listToShow.map((g) => GanadoListItem(ganado: g)),
+              if (hasMore)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: Center(
+                    child: TextButton(
+                      onPressed: () => context.push(Routes.ganadoList),
+                      child: Text(
+                        'Ver los ${filteredGanado.length} resultados',
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
           ],
         );
       },
@@ -570,6 +593,8 @@ class _RecentGanadoSection extends ConsumerWidget {
 }
 
 class _EmptyState extends StatelessWidget {
+  const _EmptyState();
+
   @override
   Widget build(BuildContext context) {
     return Container(
