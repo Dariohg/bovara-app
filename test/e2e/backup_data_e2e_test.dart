@@ -511,8 +511,8 @@ void main() {
 
     // ── 9. Schema version check ───────────────────────────────────────────
 
-    test('schema version matches expected version 27', () {
-      expect(db.schemaVersion, 27, reason: 'Schema version should be 27');
+    test('schema version matches expected version 28', () {
+      expect(db.schemaVersion, 28, reason: 'Schema version should be 28');
     });
 
     // ── 10. Fresh database has all tables ─────────────────────────────────

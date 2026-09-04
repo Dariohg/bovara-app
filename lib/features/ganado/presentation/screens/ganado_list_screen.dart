@@ -215,67 +215,77 @@ class _GanadoListScreenState extends ConsumerState<GanadoListScreen> {
                       )
                     : isSearching
                 ? _buildSearchResults(context, searchResults)
-                : ListView.builder(
-                    padding: const EdgeInsets.only(bottom: 100, top: 12),
-                    itemCount: sectionOrder.length,
-                    itemBuilder: (context, index) {
-                      final sectionTitle = sectionOrder[index];
-                      final animals = groupedGanado[sectionTitle] ?? [];
-                      if (animals.isEmpty) return const SizedBox.shrink();
-
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
-                            child: Row(
-                              children: [
-                                Text(
-                                  sectionTitle,
-                                  style: const TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.textTertiary,
-                                    letterSpacing: 0.4,
-                                  ),
-                                ),
-                                const SizedBox(width: 6),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 7, vertical: 1),
-                                  decoration: BoxDecoration(
-                                    color: AppColors.border,
-                                    borderRadius: BorderRadius.circular(20),
-                                  ),
-                                  child: Text(
-                                    '${animals.length}',
-                                    style: const TextStyle(
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w700,
-                                      color: AppColors.textTertiary,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          ...animals.map((animal) => GanadoListTile(
-                            key: ValueKey(animal.id),
-                            ganado: animal,
-                            onTap: () => context.push(
-                                Routes.buildGanadoDetail(animal.id)),
-                          )),
-                          const SizedBox(height: 8),
-                        ],
-                      );
-                    },
-                  ),
+                : _buildLazyGanadoList(context, sectionOrder, groupedGanado),
           ),
         ],
       ),
       floatingActionButton: _SpringFAB(
         onTap: () => context.push(Routes.addGanado),
       ),
+    );
+  }
+
+  Widget _buildLazyGanadoList(
+    BuildContext context,
+    List<String> sectionOrder,
+    Map<String, List<GanadoData>> groupedGanado,
+  ) {
+    // Flatten sections + animals into a single list for true lazy loading.
+    // Each item is either a section header (String) or an animal (GanadoData).
+    final flatItems = <Object>[];
+    for (final section in sectionOrder) {
+      final animals = groupedGanado[section] ?? [];
+      if (animals.isEmpty) continue;
+      flatItems.add(_SectionInfo(section, animals.length));
+      flatItems.addAll(animals);
+    }
+
+    return ListView.builder(
+      padding: const EdgeInsets.only(bottom: 100, top: 12),
+      itemCount: flatItems.length,
+      itemBuilder: (context, index) {
+        final item = flatItems[index];
+        if (item is _SectionInfo) {
+          return Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
+            child: Row(
+              children: [
+                Text(
+                  item.title,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textTertiary,
+                    letterSpacing: 0.4,
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
+                  decoration: BoxDecoration(
+                    color: AppColors.border,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Text(
+                    '${item.count}',
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.textTertiary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
+        final animal = item as GanadoData;
+        return GanadoListTile(
+          key: ValueKey(animal.id),
+          ganado: animal,
+          onTap: () => context.push(Routes.buildGanadoDetail(animal.id)),
+        );
+      },
     );
   }
 
@@ -425,6 +435,12 @@ class _CategoryChip extends StatelessWidget {
 // ─────────────────────────────────────────────────────────────────────────────
 // FAB con spring physics
 // ─────────────────────────────────────────────────────────────────────────────
+
+class _SectionInfo {
+  final String title;
+  final int count;
+  const _SectionInfo(this.title, this.count);
+}
 
 class _SpringFAB extends StatefulWidget {
   final VoidCallback onTap;

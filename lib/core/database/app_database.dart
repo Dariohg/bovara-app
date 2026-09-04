@@ -59,7 +59,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 27;
+  int get schemaVersion => 28;
 
   /// Creates BEFORE INSERT/UPDATE triggers that enforce data integrity rules
   /// the Drift schema alone cannot express (cross-column checks, enums, etc.).
@@ -261,6 +261,27 @@ class AppDatabase extends _$AppDatabase {
       await customStatement(
         'CREATE UNIQUE INDEX IF NOT EXISTS ganado_lotes_unique_idx '
         'ON ganado_lotes (ganado_id, lote_id)',
+      );
+      // v28 indexes
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS ganado_fecha_registro_idx '
+        'ON ganado (fecha_registro)',
+      );
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS eventos_sanitarios_fecha_idx '
+        'ON eventos_sanitarios (fecha)',
+      );
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS eventos_sanitarios_proxima_dosis_idx '
+        'ON eventos_sanitarios (proxima_dosis)',
+      );
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS eventos_reproductivos_fecha_probable_parto_idx '
+        'ON eventos_reproductivos (fecha_probable_parto)',
+      );
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS eventos_salida_fecha_evento_idx '
+        'ON eventos_salida (fecha_evento)',
       );
       await _createValidationTriggers();
     },
@@ -770,6 +791,30 @@ class AppDatabase extends _$AppDatabase {
       // v27: Data integrity triggers — enforce business rules at DB level
       if (from < 27) {
         await _createValidationTriggers();
+      }
+
+      // v28: Additional indexes for common query patterns
+      if (from < 28) {
+        await customStatement(
+          'CREATE INDEX IF NOT EXISTS ganado_fecha_registro_idx '
+          'ON ganado (fecha_registro)',
+        );
+        await customStatement(
+          'CREATE INDEX IF NOT EXISTS eventos_sanitarios_fecha_idx '
+          'ON eventos_sanitarios (fecha)',
+        );
+        await customStatement(
+          'CREATE INDEX IF NOT EXISTS eventos_sanitarios_proxima_dosis_idx '
+          'ON eventos_sanitarios (proxima_dosis)',
+        );
+        await customStatement(
+          'CREATE INDEX IF NOT EXISTS eventos_reproductivos_fecha_probable_parto_idx '
+          'ON eventos_reproductivos (fecha_probable_parto)',
+        );
+        await customStatement(
+          'CREATE INDEX IF NOT EXISTS eventos_salida_fecha_evento_idx '
+          'ON eventos_salida (fecha_evento)',
+        );
       }
 
       // v26: UNIQUE constraint en ganado_lotes + limpieza de huerfanos
