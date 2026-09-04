@@ -85,14 +85,24 @@ class ResumenService {
   // ── Build ResumenData from database ──────────────────────────────────────
 
   Future<ResumenData> buildResumen(DateTime desde, DateTime hasta) async {
-    // Hato
-    final allGanado = await db.ganadoDao.getAllGanado();
-    final activos = allGanado.where((g) => g.estado == 'activo').length;
-    final altasPeriodo = allGanado
-        .where((g) =>
-            !g.fechaRegistro.isBefore(desde) &&
-            !g.fechaRegistro.isAfter(hasta))
-        .length;
+    // Hato — use SQL aggregates instead of loading all rows
+    final hatoRow = await db.customSelect(
+      'SELECT COUNT(*) AS total, '
+      "SUM(CASE WHEN estado = 'activo' THEN 1 ELSE 0 END) AS activos "
+      'FROM ganado',
+    ).getSingle();
+    final totalCabezas = hatoRow.read<int>('total');
+    final activos = hatoRow.read<int>('activos');
+
+    final altasRow = await db.customSelect(
+      'SELECT COUNT(*) AS total FROM ganado '
+      'WHERE fecha_registro >= ? AND fecha_registro <= ?',
+      variables: [
+        Variable.withInt(desde.millisecondsSinceEpoch ~/ 1000),
+        Variable.withInt(hasta.millisecondsSinceEpoch ~/ 1000),
+      ],
+    ).getSingle();
+    final altasPeriodo = altasRow.read<int>('total');
 
     // Ventas y muertes from eventos_salida
     final ventasMuertes = await db
@@ -179,16 +189,17 @@ class ResumenService {
     final litros = await db.produccionDao.totalLitrosInRange(desde, hasta);
     final vacasOrdena = await db.produccionDao.countVacasEnOrdena(desde, hasta);
 
-    // Pesajes
-    final allPesajes = await db.ganadoDao.getAllPesajes();
-    final pesajesEnRango = allPesajes
-        .where(
-            (p) => !p.fecha.isBefore(desde) && !p.fecha.isAfter(hasta))
-        .toList();
-    final pesoPromedio = pesajesEnRango.isEmpty
-        ? 0.0
-        : pesajesEnRango.fold<double>(0, (s, p) => s + p.peso) /
-            pesajesEnRango.length;
+    // Pesajes — use SQL aggregates instead of loading all rows
+    final pesajeRow = await db.customSelect(
+      'SELECT COUNT(*) AS total, CAST(COALESCE(AVG(peso), 0) AS REAL) AS promedio '
+      'FROM pesajes WHERE fecha >= ? AND fecha <= ?',
+      variables: [
+        Variable.withInt(desde.millisecondsSinceEpoch ~/ 1000),
+        Variable.withInt(hasta.millisecondsSinceEpoch ~/ 1000),
+      ],
+    ).getSingle();
+    final pesajesEnRangoCount = pesajeRow.read<int>('total');
+    final pesoPromedio = pesajeRow.read<double>('promedio');
 
     // Finanzas
     final ingresosMovimientos =
@@ -200,7 +211,7 @@ class ResumenService {
     return ResumenData(
       desde: desde,
       hasta: hasta,
-      totalCabezas: allGanado.length,
+      totalCabezas: totalCabezas,
       activos: activos,
       altasPeriodo: altasPeriodo,
       ventasPeriodo: ventasPeriodo,
@@ -212,7 +223,7 @@ class ResumenService {
       diagnosticosPrennez: diagnPrennez,
       litrosTotales: litros,
       vacasEnOrdena: vacasOrdena,
-      pesajesRealizados: pesajesEnRango.length,
+      pesajesRealizados: pesajesEnRangoCount,
       pesoPromedio: pesoPromedio,
       ingresos: ingresosMovimientos,
       gastos: gastosMovimientos,
