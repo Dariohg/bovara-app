@@ -24,30 +24,46 @@ final ganadoByStatusProvider = Provider.autoDispose<List<GanadoData>>((ref) {
   return all.where((a) => a.estado == status).toList();
 });
 
-// ── 2. Filter by category ───────────────────────────────────────
-// Depends on ganadoByStatusProvider. Recalculates only when status
-// result or category filter changes — search changes do NOT trigger it.
+// ── 2. Filter by category + sort ─────────────────────────────────
+// Sort happens here (on category change, not on search keystroke).
 final ganadoByCategoryProvider = Provider.autoDispose<List<GanadoData>>((ref) {
   final byStatus = ref.watch(ganadoByStatusProvider);
   final category = ref.watch(ganadoCategoryFilterProvider);
 
-  if (category == null) return byStatus;
+  final filtered = category == null
+      ? List<GanadoData>.of(byStatus)
+      : byStatus.where((animal) {
+          final tipo = animal.tipo.toLowerCase();
+          switch (category) {
+            case 'Vacas':
+              return tipo == 'vaca';
+            case 'Toros':
+              return tipo == 'toro';
+            case 'Becerras':
+              return tipo == 'becerra';
+            case 'Becerros':
+              return tipo == 'becerro' || tipo == 'torito';
+            default:
+              return true;
+          }
+        }).toList();
 
-  return byStatus.where((animal) {
-    final tipo = animal.tipo.toLowerCase();
-    switch (category) {
-      case 'Vacas':
-        return tipo == 'vaca';
-      case 'Toros':
-        return tipo == 'toro';
-      case 'Becerras':
-        return tipo == 'becerra';
-      case 'Becerros':
-        return tipo == 'becerro' || tipo == 'torito';
-      default:
-        return true;
+  // Sort once here — downstream providers just filter without re-sorting
+  filtered.sort((a, b) {
+    final aHasName = a.nombre != null && a.nombre!.isNotEmpty;
+    final bHasName = b.nombre != null && b.nombre!.isNotEmpty;
+    if (aHasName && bHasName) {
+      return a.nombre!.toLowerCase().compareTo(b.nombre!.toLowerCase());
     }
-  }).toList();
+    if (aHasName && !bHasName) return -1;
+    if (!aHasName && bHasName) return 1;
+    final areteA = a.numeroArete ?? '';
+    final areteB = b.numeroArete ?? '';
+    if (areteA.isEmpty && areteB.isEmpty) return a.id.compareTo(b.id);
+    return areteA.compareTo(areteB);
+  });
+
+  return filtered;
 });
 
 // ── 3. Filter by search query ───────────────────────────────────
@@ -64,9 +80,9 @@ final ganadoBySearchProvider = Provider.autoDispose<List<GanadoData>>((ref) {
       .toList();
 });
 
-// ── 4. Group and sort ───────────────────────────────────────────
-// Depends on ganadoBySearchProvider for data.
-// Also watches categoryFilter to remove non-matching groups from the map.
+// ── 4. Group (already sorted upstream) ──────────────────────────
+// Data comes pre-sorted from ganadoByCategoryProvider.
+// Search filter preserves that order. We only group here.
 final groupedGanadoProvider =
     Provider.autoDispose<Map<String, List<GanadoData>>>((ref) {
       final filtered = ref.watch(ganadoBySearchProvider);
@@ -74,35 +90,11 @@ final groupedGanadoProvider =
 
       final groups = filtered.groupByType();
 
-      // Remove groups that don't belong to the active category filter.
-      // (The pre-filter already removed the animals, but the map still has
-      //  the empty keys — remove them so the UI doesn't render empty sections.)
       if (categoryFilter != null) {
         groups.removeWhere((key, _) {
           if (categoryFilter == 'Becerros') return key != 'Toritos y Becerros';
           return key != categoryFilter;
         });
-      }
-
-      // Sort each group: nombre (alpha) → arete (alpha) → id (stable)
-      int compareAnimals(GanadoData a, GanadoData b) {
-        final aHasName = a.nombre != null && a.nombre!.isNotEmpty;
-        final bHasName = b.nombre != null && b.nombre!.isNotEmpty;
-
-        if (aHasName && bHasName) {
-          return a.nombre!.toLowerCase().compareTo(b.nombre!.toLowerCase());
-        }
-        if (aHasName && !bHasName) return -1;
-        if (!aHasName && bHasName) return 1;
-
-        final areteA = a.numeroArete ?? '';
-        final areteB = b.numeroArete ?? '';
-        if (areteA.isEmpty && areteB.isEmpty) return a.id.compareTo(b.id);
-        return areteA.compareTo(areteB);
-      }
-
-      for (final list in groups.values) {
-        list.sort(compareAnimals);
       }
 
       return groups;
