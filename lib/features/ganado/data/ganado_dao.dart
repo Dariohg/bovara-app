@@ -122,6 +122,7 @@ class GanadoDao extends DatabaseAccessor<AppDatabase> with _$GanadoDaoMixin {
           ..where((t) => t.ganadoId.equals(ganadoId))
           ..orderBy([
             (t) => OrderingTerm(expression: t.fecha, mode: OrderingMode.desc),
+            (t) => OrderingTerm(expression: t.id, mode: OrderingMode.desc),
           ]))
         .watch();
   }
@@ -176,14 +177,8 @@ class GanadoDao extends DatabaseAccessor<AppDatabase> with _$GanadoDaoMixin {
   Future<List<GanadoData>> getCriasByMadreId(int madreId) =>
       (select(ganado)..where((t) => t.madreId.equals(madreId))).get();
 
-  Future<List<Pesaje>> getPesajesPorAnimal(int ganadoId) {
-    return (select(pesajes)
-          ..where((t) => t.ganadoId.equals(ganadoId))
-          ..orderBy([
-            (t) => OrderingTerm(expression: t.fecha, mode: OrderingMode.desc),
-          ]))
-        .get();
-  }
+  Future<List<Pesaje>> getPesajesPorAnimal(int ganadoId) =>
+      watchPesajesPorAnimal(ganadoId).first;
 
   Future<List<EventosSalidaData>> getAllEventosSalida() =>
       select(eventosSalida).get();

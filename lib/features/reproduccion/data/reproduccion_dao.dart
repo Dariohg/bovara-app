@@ -40,30 +40,19 @@ class ReproduccionDao extends DatabaseAccessor<AppDatabase>
     return (delete(eventosReproductivos)..where((t) => t.id.isIn(ids))).go();
   }
 
-  // Obtener historial por animal (ordenado por fecha más reciente)
+  // Obtener historial por animal (ordenado por fecha más reciente, id as tiebreaker)
   Stream<List<EventosReproductivo>> watchHistorialPorAnimal(int ganadoId) {
     return (select(eventosReproductivos)
           ..where((t) => t.ganadoId.equals(ganadoId))
           ..orderBy([
-            (t) => OrderingTerm(
-              expression: t.fechaEvento,
-              mode: OrderingMode.desc,
-            ),
+            (t) => OrderingTerm(expression: t.fechaEvento, mode: OrderingMode.desc),
+            (t) => OrderingTerm(expression: t.id, mode: OrderingMode.desc),
           ]))
         .watch();
   }
 
-  Future<List<EventosReproductivo>> getHistorialPorAnimalOnce(int ganadoId) {
-    return (select(eventosReproductivos)
-          ..where((t) => t.ganadoId.equals(ganadoId))
-          ..orderBy([
-            (t) => OrderingTerm(
-              expression: t.fechaEvento,
-              mode: OrderingMode.desc,
-            ),
-          ]))
-        .get();
-  }
+  Future<List<EventosReproductivo>> getHistorialPorAnimalOnce(int ganadoId) =>
+      watchHistorialPorAnimal(ganadoId).first;
 
   // Obtener eventos con parto estimado en el rango [from, to]
   Future<List<EventosReproductivo>> getProximosPartos(
