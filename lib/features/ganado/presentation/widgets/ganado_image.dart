@@ -5,11 +5,11 @@ import 'package:path/path.dart' as p;
 
 import '../../../../core/services/app_logger.dart';
 
-class GanadoImage extends StatelessWidget {
+class GanadoImage extends StatefulWidget {
   final String? imagenUrl;
-  final String sexo; // 'macho' o 'hembra'
-  final double size; // Tamaño
-  final bool isCircle; // ¿Redondo o cuadrado?
+  final String sexo;
+  final double size;
+  final bool isCircle;
 
   const GanadoImage({
     super.key,
@@ -20,39 +20,76 @@ class GanadoImage extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    // 1. Si no hay URL, mostrar icono por defecto
-    if (imagenUrl == null || imagenUrl!.isEmpty) {
-      return _buildPlaceholder();
-    }
+  State<GanadoImage> createState() => _GanadoImageState();
+}
 
-    // 2. Si hay URL, usar cargador inteligente (busca y optimiza)
-    return FutureBuilder<File?>(
-      future: _resolvePath(imagenUrl!),
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return _buildContainer(color: const Color(0xFFE8ECEF));
-        }
-        if (snapshot.hasData && snapshot.data != null) {
-          return _buildImage(snapshot.data!);
-        }
-        return _buildPlaceholder(); // Si falló (no existe archivo)
-      },
-    );
+class _GanadoImageState extends State<GanadoImage> {
+  File? _resolvedFile;
+  bool _resolved = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _resolve();
   }
 
-  // --- AQUÍ ESTÁ LA OPTIMIZACIÓN DE MEMORIA ---
+  @override
+  void didUpdateWidget(GanadoImage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.imagenUrl != widget.imagenUrl) {
+      _resolved = false;
+      _resolvedFile = null;
+      _resolve();
+    }
+  }
+
+  Future<void> _resolve() async {
+    if (widget.imagenUrl == null || widget.imagenUrl!.isEmpty) {
+      if (mounted) setState(() => _resolved = true);
+      return;
+    }
+    try {
+      final file = File(widget.imagenUrl!);
+      if (await file.exists()) {
+        if (mounted) setState(() { _resolvedFile = file; _resolved = true; });
+        return;
+      }
+      final appDir = await getApplicationDocumentsDirectory();
+      final fixedPath = File('${appDir.path}/${p.basename(widget.imagenUrl!)}');
+      if (await fixedPath.exists()) {
+        if (mounted) setState(() { _resolvedFile = fixedPath; _resolved = true; });
+        return;
+      }
+      if (mounted) setState(() => _resolved = true);
+    } catch (e, st) {
+      AppLogger.error(e, st, 'GanadoImage');
+      if (mounted) setState(() => _resolved = true);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.imagenUrl == null || widget.imagenUrl!.isEmpty) {
+      return _buildPlaceholder();
+    }
+    if (!_resolved) {
+      return _buildContainer(color: const Color(0xFFE8ECEF));
+    }
+    if (_resolvedFile != null) {
+      return _buildImage(_resolvedFile!);
+    }
+    return _buildPlaceholder();
+  }
+
   Widget _buildImage(File file) {
-    if (isCircle) {
+    if (widget.isCircle) {
       return ClipOval(
         child: Image.file(
           file,
-          width: size,
-          height: size,
+          width: widget.size,
+          height: widget.size,
           fit: BoxFit.cover,
-          // CLAVE: Carga una versión pequeña en memoria (Ej: 100px)
-          // Esto evita que la lista se trabe.
-          cacheWidth: (size * 2).toInt(),
+          cacheWidth: (widget.size * 2).toInt(),
           errorBuilder: (_,__,___) => _buildPlaceholder(),
         ),
       );
@@ -60,7 +97,6 @@ class GanadoImage extends StatelessWidget {
       return Image.file(
         file,
         fit: BoxFit.cover,
-        // CLAVE: Para banners grandes, limitamos a 800px de ancho
         cacheWidth: 800,
         errorBuilder: (_,__,___) => _buildPlaceholder(),
       );
@@ -68,18 +104,18 @@ class GanadoImage extends StatelessWidget {
   }
 
   Widget _buildPlaceholder() {
-    final icon = sexo.toLowerCase().contains('macho') ? Icons.male : Icons.female;
+    final icon = widget.sexo.toLowerCase().contains('macho') ? Icons.male : Icons.female;
     return _buildContainer(
       color: const Color(0xFFF3F4F6),
-      child: Icon(icon, size: size * 0.6, color: const Color(0xFF9CA3AF)),
+      child: Icon(icon, size: widget.size * 0.6, color: const Color(0xFF9CA3AF)),
     );
   }
 
   Widget _buildContainer({Color? color, Widget? child}) {
-    if (isCircle) {
+    if (widget.isCircle) {
       return Container(
-        width: size,
-        height: size,
+        width: widget.size,
+        height: widget.size,
         decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         alignment: Alignment.center,
         child: child,
@@ -87,31 +123,11 @@ class GanadoImage extends StatelessWidget {
     } else {
       return Container(
         width: double.infinity,
-        height: double.infinity, // Ocupa todo el espacio disponible
+        height: double.infinity,
         color: color,
         alignment: Alignment.center,
         child: child,
       );
-    }
-  }
-
-  // --- REPARACIÓN DE RUTAS (iOS/Android) ---
-  Future<File?> _resolvePath(String path) async {
-    try {
-      final file = File(path);
-      if (await file.exists()) return file;
-
-      // Si no existe (por cambio de ruta en iOS), buscar en Documents
-      final appDir = await getApplicationDocumentsDirectory();
-      final filename = p.basename(path);
-
-      final fixedPath = File('${appDir.path}/$filename');
-      if (await fixedPath.exists()) return fixedPath;
-
-      return null;
-    } catch (e, st) {
-      AppLogger.error(e, st, 'GanadoImage');
-      return null;
     }
   }
 }

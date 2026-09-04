@@ -931,6 +931,8 @@ class _LoteAnimalTile extends StatelessWidget {
                     ? Image.file(
                         File(imagePath),
                         fit: BoxFit.cover,
+                        cacheWidth: 174,
+                        cacheHeight: 174,
                         errorBuilder: (_, __, ___) => const Icon(
                           Icons.hide_image_outlined,
                           color: kVrMuted,
@@ -970,6 +972,8 @@ class _ProductAvatar extends StatelessWidget {
           width: 48,
           height: 48,
           fit: BoxFit.cover,
+          cacheWidth: 144,
+          cacheHeight: 144,
           errorBuilder: (_, __, ___) => _fallback(),
         ),
       );

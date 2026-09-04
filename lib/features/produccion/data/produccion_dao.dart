@@ -462,6 +462,11 @@ class ProduccionDao extends DatabaseAccessor<AppDatabase>
         .toList();
   }
 
+  Future<List<ProduccionLecheData>> getAllProduccion() =>
+      select(produccionLeche).get();
+
+  Future<List<Lactancia>> getAllLactancias() => select(lactancias).get();
+
   /// Monthly production totals (for bar chart)
   Future<List<({String mes, double litros})>> produccionMensual(
     DateTime desde,

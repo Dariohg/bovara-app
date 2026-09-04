@@ -61,19 +61,50 @@ class BackupService {
       }
 
       // Build ganado_export.json (used for merge import)
+      // Batch-load all data in 7 queries instead of 6*N (N+1 fix)
       final allGanado = await db.ganadoDao.getAllGanado();
-      final exportList = <Map<String, dynamic>>[];
+      final allVacunas = await db.saludDao.getAllEventosSanitarios();
+      final allPesajes = await db.ganadoDao.getAllPesajes();
+      final allRepro = await db.reproduccionDao.getAllEventosReproductivos();
+      final allLactancias = await db.produccionDao.getAllLactancias();
+      final allProduccion = await db.produccionDao.getAllProduccion();
+      final allFotos = await db.ganadoDao.getAllFotos();
 
+      // Group by ganado_id for O(1) lookup
+      final vacunasByGanado = <int, List<EventosSanitario>>{};
+      for (final v in allVacunas) {
+        (vacunasByGanado[v.ganadoId] ??= []).add(v);
+      }
+      final pesajesByGanado = <int, List<Pesaje>>{};
+      for (final p0 in allPesajes) {
+        (pesajesByGanado[p0.ganadoId] ??= []).add(p0);
+      }
+      final reproByGanado = <int, List<EventosReproductivo>>{};
+      for (final r in allRepro) {
+        (reproByGanado[r.ganadoId] ??= []).add(r);
+      }
+      final lactanciasByGanado = <int, List<Lactancia>>{};
+      for (final l in allLactancias) {
+        (lactanciasByGanado[l.ganadoId] ??= []).add(l);
+      }
+      final produccionByGanado = <int, List<ProduccionLecheData>>{};
+      for (final pr in allProduccion) {
+        (produccionByGanado[pr.ganadoId] ??= []).add(pr);
+      }
+      final fotosByGanado = <int, List<GanadoFoto>>{};
+      for (final f in allFotos) {
+        (fotosByGanado[f.ganadoId] ??= []).add(f);
+      }
+      final lactanciaById = {for (final l in allLactancias) l.id: l};
+
+      final exportList = <Map<String, dynamic>>[];
       for (final g in allGanado) {
-        final vacunas = await db.saludDao.getHistorialPorAnimal(g.id);
-        final pesajes = await db.ganadoDao.watchPesajesPorAnimal(g.id).first;
-        final reproduccion = await db.reproduccionDao
-            .watchHistorialPorAnimal(g.id)
-            .first;
-        final lactancias = await db.produccionDao.getLactanciasByGanado(g.id);
-        final lactanciaById = {for (final l in lactancias) l.id: l};
-        final produccion = await db.produccionDao.getProduccion(g.id).first;
-        final fotos = await db.ganadoDao.watchFotosPorAnimal(g.id).first;
+        final vacunas = vacunasByGanado[g.id] ?? [];
+        final pesajes = pesajesByGanado[g.id] ?? [];
+        final reproduccion = reproByGanado[g.id] ?? [];
+        final lactancias = lactanciasByGanado[g.id] ?? [];
+        final produccion = produccionByGanado[g.id] ?? [];
+        final fotos = fotosByGanado[g.id] ?? [];
 
         exportList.add({
           'ganado': _ganadoToJson(g),
