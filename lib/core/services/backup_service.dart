@@ -12,6 +12,7 @@ import 'package:drift/drift.dart' as drift;
 import 'package:intl/intl.dart';
 
 import '../database/app_database.dart';
+import '../theme/app_theme.dart';
 import '../utils/app_logger.dart';
 import '../utils/snackbar_utils.dart';
 import '../../features/ganado/domain/ganado_domain_constants.dart';
@@ -1058,7 +1059,7 @@ class BackupService {
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: Colors.grey[100],
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(AppRadius.sm),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

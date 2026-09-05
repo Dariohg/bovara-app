@@ -6,8 +6,8 @@ import '../providers/comparador_providers.dart';
 
 /// Colores asignados a cada animal en la comparación.
 const _animalColors = [
-  Color(0xFF1565C0), // Azul
-  Color(0xFF7B1FA2), // Púrpura
+  AppColors.tipoToro, // Azul
+  AppColors.tipoVaca, // Púrpura
   Color(0xFFEC4899), // Rosa
 ];
 
@@ -23,7 +23,7 @@ class ComparisonHeader extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
@@ -92,7 +92,7 @@ class ComparisonHeader extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: color.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(AppRadius.xxl),
                   ),
                   child: Text(
                     ganado.tipoLegible,

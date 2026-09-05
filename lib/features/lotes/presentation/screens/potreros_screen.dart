@@ -74,7 +74,7 @@ class PotrerosScreen extends ConsumerWidget {
                       height: 64,
                       decoration: BoxDecoration(
                         color: AppColors.accent.withValues(alpha: 0.08),
-                        borderRadius: BorderRadius.circular(18),
+                        borderRadius: BorderRadius.circular(AppRadius.xxl),
                       ),
                       child: const Icon(
                         Icons.fence_rounded,
@@ -134,7 +134,10 @@ class PotrerosScreen extends ConsumerWidget {
           _showPotreroSheet(context, ref);
         },
         backgroundColor: AppColors.accent,
-        child: const Icon(Icons.add, color: Colors.white),
+        foregroundColor: AppColors.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xl)),
+        elevation: 0,
+        child: const Icon(Icons.add),
       ),
     );
   }
@@ -233,9 +236,9 @@ class _PotreroCard extends StatelessWidget {
       case 'potrero':
         return AppColors.accent;
       case 'corral':
-        return const Color(0xFFE65100);
+        return AppColors.saludVitamina;
       case 'establo':
-        return const Color(0xFF0277BD);
+        return AppColors.info;
       default:
         return AppColors.textTertiary;
     }
@@ -276,7 +279,7 @@ class _PotreroCard extends StatelessWidget {
               height: 40,
               decoration: BoxDecoration(
                 color: tipoColor.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(AppRadius.md),
               ),
               child: Icon(
                 _tipoIcon(potrero.tipo),

@@ -4,6 +4,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
 
 import '../../../../core/services/app_logger.dart';
+import '../../../../core/theme/app_theme.dart';
 
 class GanadoImage extends StatefulWidget {
   final String? imagenUrl;
@@ -73,7 +74,7 @@ class _GanadoImageState extends State<GanadoImage> {
       return _buildPlaceholder();
     }
     if (!_resolved) {
-      return _buildContainer(color: const Color(0xFFE8ECEF));
+      return _buildContainer(color: AppColors.border);
     }
     if (_resolvedFile != null) {
       return _buildImage(_resolvedFile!);
@@ -106,8 +107,8 @@ class _GanadoImageState extends State<GanadoImage> {
   Widget _buildPlaceholder() {
     final icon = widget.sexo.toLowerCase().contains('macho') ? Icons.male : Icons.female;
     return _buildContainer(
-      color: const Color(0xFFF3F4F6),
-      child: Icon(icon, size: widget.size * 0.6, color: const Color(0xFF9CA3AF)),
+      color: AppColors.surfaceSub,
+      child: Icon(icon, size: widget.size * 0.6, color: AppColors.textMuted),
     );
   }
 

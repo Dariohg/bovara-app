@@ -6,6 +6,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:path/path.dart' as p;
 
 import '../../../core/services/app_logger.dart';
+import '../../../core/theme/app_theme.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/services/backup_service.dart';
@@ -23,21 +24,21 @@ class SettingsScreen extends ConsumerWidget {
     final ganadoListAsync = ref.watch(allGanadoProvider);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
+      backgroundColor: AppColors.bg,
       appBar: AppBar(
         title: const Text(
           'Ajustes',
           style: TextStyle(
             fontWeight: FontWeight.w700,
             fontSize: 18,
-            color: Color(0xFF111827),
+            color: AppColors.textPrimary,
             letterSpacing: -0.3,
           ),
         ),
         elevation: 0,
-        backgroundColor: const Color(0xFFF8F9FA),
+        backgroundColor: AppColors.bg,
         surfaceTintColor: Colors.transparent,
-        foregroundColor: const Color(0xFF111827),
+        foregroundColor: AppColors.textPrimary,
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
@@ -49,7 +50,7 @@ class SettingsScreen extends ConsumerWidget {
             children: [
               _SettingsTile(
                 icon: Icons.picture_as_pdf_rounded,
-                iconColor: const Color(0xFFB45309),
+                iconColor: AppColors.warning,
                 title: 'Reporte de Inventario y Aretes',
                 subtitle: 'PDF con el estado de identificación',
                 onTap: () {
@@ -80,7 +81,7 @@ class SettingsScreen extends ConsumerWidget {
               const _TileDivider(),
               _SettingsTile(
                 icon: Icons.summarize_rounded,
-                iconColor: const Color(0xFF2E7D32),
+                iconColor: AppColors.accent,
                 title: 'Reporte general del hato',
                 subtitle: 'PDF con inventario completo por tipo de animal',
                 onTap: () {
@@ -96,7 +97,7 @@ class SettingsScreen extends ConsumerWidget {
               const _TileDivider(),
               _SettingsTile(
                 icon: Icons.assignment_rounded,
-                iconColor: const Color(0xFF0277BD),
+                iconColor: AppColors.info,
                 title: 'Reporte de Trazabilidad (SINIIGA)',
                 subtitle: 'PDF con inventario, vacunaciones y movimientos',
                 onTap: () => _generarReporteTrazabilidad(context, ref),
@@ -113,7 +114,7 @@ class SettingsScreen extends ConsumerWidget {
             child: Text(
               'Comparte tu hato por WhatsApp, guárdalo en Drive o impórtalo desde otro dispositivo.',
               style: TextStyle(
-                color: Color(0xFF6B7280),
+                color: AppColors.textTertiary,
                 fontSize: 13,
                 height: 1.5,
               ),
@@ -123,7 +124,7 @@ class SettingsScreen extends ConsumerWidget {
             children: [
               _SettingsTile(
                 icon: Icons.upload_rounded,
-                iconColor: const Color(0xFF2E7D32),
+                iconColor: AppColors.accent,
                 title: 'Exportar hato completo',
                 subtitle: 'Archivo .bovara con todos los animales e imágenes',
                 onTap: () => backupService.exportarBackup(context, ref),
@@ -131,7 +132,7 @@ class SettingsScreen extends ConsumerWidget {
               const _TileDivider(),
               _SettingsTile(
                 icon: Icons.download_rounded,
-                iconColor: const Color(0xFF0277BD),
+                iconColor: AppColors.info,
                 title: 'Importar datos',
                 subtitle: 'Restaura un respaldo o agrega animales desde otro dispositivo',
                 onTap: () => backupService.importarBackup(context, ref),
@@ -147,7 +148,7 @@ class SettingsScreen extends ConsumerWidget {
             children: [
               _SettingsTile(
                 icon: Icons.system_update_alt_rounded,
-                iconColor: const Color(0xFF7B1FA2),
+                iconColor: AppColors.tipoVaca,
                 title: 'Importar de App Antigua',
                 subtitle: 'Traer datos de Bovara V1 (solo Android)',
                 onTap: () => _importarLegacy(context, ref),
@@ -163,7 +164,7 @@ class SettingsScreen extends ConsumerWidget {
             children: [
               _SettingsTile(
                 icon: Icons.privacy_tip_outlined,
-                iconColor: const Color(0xFF0277BD),
+                iconColor: AppColors.info,
                 title: 'Política de Privacidad',
                 subtitle: 'Cómo manejamos tus datos',
                 onTap: () => _showPrivacyPolicy(context),
@@ -171,7 +172,7 @@ class SettingsScreen extends ConsumerWidget {
               const _TileDivider(),
               _SettingsTile(
                 icon: Icons.info_outline_rounded,
-                iconColor: const Color(0xFF6B7280),
+                iconColor: AppColors.textTertiary,
                 title: 'Acerca de Bovara',
                 subtitle: 'Versión, licencias e información',
                 onTap: () => showAboutDialog(
@@ -179,7 +180,7 @@ class SettingsScreen extends ConsumerWidget {
                   applicationName: 'Bovara',
                   applicationVersion: 'v1.2.0',
                   applicationIcon: ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                     child: Image.asset(
                       'assets/icon/icon.png',
                       width: 48,
@@ -203,7 +204,7 @@ class SettingsScreen extends ConsumerWidget {
             child: Text(
               'Bovara · v1.2.0',
               style: TextStyle(
-                color: Color(0xFF9CA3AF),
+                color: AppColors.textMuted,
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
                 letterSpacing: 0.3,
@@ -229,7 +230,7 @@ class SettingsScreen extends ConsumerWidget {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            LinearProgressIndicator(color: Color(0xFF2E7D32)),
+            LinearProgressIndicator(color: AppColors.accent),
             SizedBox(height: 20),
             Text('Generando reporte del hato...', textAlign: TextAlign.center),
           ],
@@ -282,7 +283,7 @@ class SettingsScreen extends ConsumerWidget {
               icon: const Icon(Icons.share),
               label: const Text('Compartir'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF2E7D32),
+                backgroundColor: AppColors.accent,
                 foregroundColor: Colors.white,
               ),
               onPressed: () {
@@ -316,8 +317,8 @@ class SettingsScreen extends ConsumerWidget {
       builder: (ctx, child) => Theme(
         data: Theme.of(ctx).copyWith(
           colorScheme: const ColorScheme.light(
-            primary: Color(0xFF2E7D32),
-            onSurface: Color(0xFF111827),
+            primary: AppColors.accent,
+            onSurface: AppColors.textPrimary,
           ),
         ),
         child: child!,
@@ -334,7 +335,7 @@ class SettingsScreen extends ConsumerWidget {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            LinearProgressIndicator(color: Color(0xFF2E7D32)),
+            LinearProgressIndicator(color: AppColors.accent),
             SizedBox(height: 20),
             Text('Generando reporte de trazabilidad...',
                 textAlign: TextAlign.center),
@@ -390,7 +391,7 @@ class SettingsScreen extends ConsumerWidget {
               icon: const Icon(Icons.share),
               label: const Text('Compartir'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF2E7D32),
+                backgroundColor: AppColors.accent,
                 foregroundColor: Colors.white,
               ),
               onPressed: () {
@@ -416,7 +417,7 @@ class SettingsScreen extends ConsumerWidget {
       isScrollControlled: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xxl)),
       ),
       builder: (ctx) => DraggableScrollableSheet(
         initialChildSize: 0.85,
@@ -434,7 +435,7 @@ class SettingsScreen extends ConsumerWidget {
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF111827),
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   const Spacer(),
@@ -460,7 +461,7 @@ class SettingsScreen extends ConsumerWidget {
                       snapshot.data!,
                       style: const TextStyle(
                         fontSize: 14,
-                        color: Color(0xFF374151),
+                        color: AppColors.textSecondary,
                         height: 1.6,
                       ),
                     ),
@@ -561,7 +562,7 @@ class _SectionHeader extends StatelessWidget {
         style: const TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.w700,
-          color: Color(0xFF111827),
+          color: AppColors.textPrimary,
           letterSpacing: -0.3,
         ),
       ),
@@ -578,8 +579,8 @@ class _SettingsCard extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE8ECEF)),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+        border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -600,7 +601,7 @@ class _TileDivider extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Padding(
       padding: EdgeInsets.only(left: 64),
-      child: Divider(height: 1, color: Color(0xFFF3F4F6)),
+      child: Divider(height: 1, color: AppColors.surfaceSub),
     );
   }
 }
@@ -624,7 +625,7 @@ class _SettingsTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AppRadius.xl),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         child: Row(
@@ -634,7 +635,7 @@ class _SettingsTile extends StatelessWidget {
               height: 36,
               decoration: BoxDecoration(
                 color: iconColor.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(AppRadius.md),
               ),
               child: Icon(icon, size: 18, color: iconColor),
             ),
@@ -648,7 +649,7 @@ class _SettingsTile extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF111827),
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 2),
@@ -656,14 +657,14 @@ class _SettingsTile extends StatelessWidget {
                     subtitle,
                     style: const TextStyle(
                       fontSize: 12,
-                      color: Color(0xFF6B7280),
+                      color: AppColors.textTertiary,
                     ),
                   ),
                 ],
               ),
             ),
             const Icon(Icons.chevron_right_rounded,
-                color: Color(0xFFD1D5DB), size: 20),
+                color: AppColors.textDisabled, size: 20),
           ],
         ),
       ),

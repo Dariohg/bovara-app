@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../../../../core/theme/app_theme.dart';
 
 class EarTagSelector extends StatelessWidget {
   final bool hasBoton;
@@ -22,12 +23,12 @@ class EarTagSelector extends StatelessWidget {
       children: [
         const Text(
           'Identificación Visual (Aretes)',
-          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF111827)),
+          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
         ),
         const SizedBox(height: 4),
         const Text(
           'Toca para activar o desactivar según el animal',
-          style: TextStyle(fontSize: 12, color: Color(0xFF6B7280)),
+          style: TextStyle(fontSize: 12, color: AppColors.textTertiary),
         ),
         const SizedBox(height: 12),
         Row(
@@ -38,7 +39,7 @@ class EarTagSelector extends StatelessWidget {
                 label: 'Izquierdo',
                 sublabel: 'Botón',
                 icon: Icons.radio_button_checked_rounded,
-                color: const Color(0xFFE65100),
+                color: AppColors.saludVitamina,
                 onTap: onToggleBoton,
               ),
             ),
@@ -49,7 +50,7 @@ class EarTagSelector extends StatelessWidget {
                 label: 'Derecho',
                 sublabel: 'Bandera',
                 icon: Icons.label_rounded,
-                color: const Color(0xFFF59E0B),
+                color: AppColors.warningAmber,
                 onTap: onToggleBandera,
               ),
             ),
@@ -88,10 +89,10 @@ class _EarTagItem extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
         decoration: BoxDecoration(
-          color: isActive ? color.withValues(alpha: 0.08) : const Color(0xFFF9FAFB),
-          borderRadius: BorderRadius.circular(12),
+          color: isActive ? color.withValues(alpha: 0.08) : AppColors.surface,
+          borderRadius: BorderRadius.circular(AppRadius.md),
           border: Border.all(
-            color: isActive ? color.withValues(alpha: 0.45) : const Color(0xFFE8ECEF),
+            color: isActive ? color.withValues(alpha: 0.45) : AppColors.border,
             width: isActive ? 1.5 : 1,
           ),
         ),
@@ -101,13 +102,13 @@ class _EarTagItem extends StatelessWidget {
             Container(
               width: 40, height: 40,
               decoration: BoxDecoration(
-                color: isActive ? color.withValues(alpha: 0.12) : const Color(0xFFF3F4F6),
-                borderRadius: BorderRadius.circular(12),
+                color: isActive ? color.withValues(alpha: 0.12) : AppColors.surfaceSub,
+                borderRadius: BorderRadius.circular(AppRadius.md),
               ),
               child: Icon(
                 icon,
                 size: 22,
-                color: isActive ? color : const Color(0xFF9CA3AF),
+                color: isActive ? color : AppColors.textMuted,
               ),
             ),
             const SizedBox(height: 8),
@@ -116,14 +117,14 @@ class _EarTagItem extends StatelessWidget {
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
-                color: isActive ? const Color(0xFF111827) : const Color(0xFF6B7280),
+                color: isActive ? AppColors.textPrimary : AppColors.textTertiary,
               ),
             ),
             Text(
               sublabel,
               style: TextStyle(
                 fontSize: 11,
-                color: isActive ? color : const Color(0xFF9CA3AF),
+                color: isActive ? color : AppColors.textMuted,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -152,11 +153,11 @@ class _EarTagItem extends StatelessWidget {
                       key: const ValueKey('off'),
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF3F4F6),
+                        color: AppColors.surfaceSub,
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: const Text('Inactivo',
-                          style: TextStyle(fontSize: 10, color: Color(0xFF9CA3AF), fontWeight: FontWeight.w500)),
+                          style: TextStyle(fontSize: 10, color: AppColors.textMuted, fontWeight: FontWeight.w500)),
                     ),
             ),
           ],

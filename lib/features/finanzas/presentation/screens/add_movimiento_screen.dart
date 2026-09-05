@@ -175,7 +175,7 @@ class _AddMovimientoScreenState extends ConsumerState<AddMovimientoScreen> {
                     selectedColor: catCol,
                     backgroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                     ),
                     side: BorderSide(
                       color: selected ? catCol : AppColors.border,
@@ -228,7 +228,7 @@ class _AddMovimientoScreenState extends ConsumerState<AddMovimientoScreen> {
               _FormGroup(
                 child: InkWell(
                   onTap: _pickDate,
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   child: InputDecorator(
                     decoration: _fieldDecor(
                       'Fecha',
@@ -283,7 +283,7 @@ class _AddMovimientoScreenState extends ConsumerState<AddMovimientoScreen> {
               _FormGroup(
                 child: InkWell(
                   onTap: _pickAnimal,
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   child: InputDecorator(
                     decoration: _fieldDecor(
                       'Vincular a un animal',
@@ -392,7 +392,7 @@ class _AddMovimientoScreenState extends ConsumerState<AddMovimientoScreen> {
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(AppRadius.lg),
                     ),
                   ),
                 ),
@@ -429,7 +429,7 @@ class _AddMovimientoScreenState extends ConsumerState<AddMovimientoScreen> {
       isScrollControlled: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xxl)),
       ),
       builder: (ctx) {
         return StatefulBuilder(
@@ -474,19 +474,19 @@ class _AddMovimientoScreenState extends ConsumerState<AddMovimientoScreen> {
                                 filled: true,
                                 fillColor: AppColors.bg,
                                 border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(12),
+                                  borderRadius: BorderRadius.circular(AppRadius.md),
                                   borderSide: const BorderSide(
                                     color: AppColors.border,
                                   ),
                                 ),
                                 enabledBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(12),
+                                  borderRadius: BorderRadius.circular(AppRadius.md),
                                   borderSide: const BorderSide(
                                     color: AppColors.border,
                                   ),
                                 ),
                                 focusedBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(12),
+                                  borderRadius: BorderRadius.circular(AppRadius.md),
                                   borderSide: const BorderSide(
                                     color: AppColors.accent,
                                   ),
@@ -625,23 +625,23 @@ class _AddMovimientoScreenState extends ConsumerState<AddMovimientoScreen> {
       labelStyle: const TextStyle(color: AppColors.textTertiary, fontSize: 14),
       prefixIcon: prefix,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         borderSide: const BorderSide(color: AppColors.border),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         borderSide: const BorderSide(color: AppColors.border),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         borderSide: const BorderSide(color: AppColors.accent, width: 1.5),
       ),
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         borderSide: const BorderSide(color: AppColors.danger),
       ),
       focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         borderSide: const BorderSide(color: AppColors.danger, width: 1.5),
       ),
       filled: true,
@@ -684,7 +684,7 @@ class _FormGroup extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
         border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
@@ -723,7 +723,7 @@ class _TypeOption extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
         decoration: BoxDecoration(
           color: isSelected ? color.withValues(alpha: 0.08) : Colors.white,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           border: Border.all(
             color: isSelected ? color : AppColors.border,
             width: isSelected ? 1.5 : 1.0,

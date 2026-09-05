@@ -282,7 +282,7 @@ class _PesajeRapidoScreenState extends ConsumerState<PesajeRapidoScreen> {
               height: 36,
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(AppRadius.md),
                 border: Border.all(color: AppColors.border),
               ),
               child: const Icon(

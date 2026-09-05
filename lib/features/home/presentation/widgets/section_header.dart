@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/theme/app_theme.dart';
 
 class SectionHeader extends StatelessWidget {
   final String title;
@@ -26,7 +27,7 @@ class SectionHeader extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF111827),
+                color: AppColors.textPrimary,
                 letterSpacing: -0.3,
               ),
             ),
@@ -41,13 +42,13 @@ class SectionHeader extends StatelessWidget {
                     actionText ?? 'Ver todos',
                     style: const TextStyle(
                       fontSize: 13,
-                      color: Color(0xFF2E7D32),
+                      color: AppColors.accent,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                   const SizedBox(width: 2),
                   const Icon(Icons.arrow_forward_ios,
-                      size: 11, color: Color(0xFF2E7D32)),
+                      size: 11, color: AppColors.accent),
                 ],
               ),
             ),

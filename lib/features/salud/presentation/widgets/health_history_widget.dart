@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../../../core/database/app_database.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/services/app_logger.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/snackbar_utils.dart';
 import '../providers/salud_provider.dart';
 
@@ -18,14 +19,14 @@ class _EventConfig {
 _EventConfig _configForTipo(String tipo) {
   switch (tipo) {
     case 'Vacuna':
-      return const _EventConfig(Color(0xFF1565C0), Icons.vaccines_outlined);
+      return const _EventConfig(AppColors.saludVacuna, Icons.vaccines_outlined);
     case 'Desparasitación':
-      return const _EventConfig(Color(0xFF6A1B9A), Icons.bug_report_outlined);
+      return const _EventConfig(AppColors.saludDesparasitacion, Icons.bug_report_outlined);
     case 'Vitamina':
-      return const _EventConfig(Color(0xFFE65100), Icons.bolt_outlined);
+      return const _EventConfig(AppColors.saludVitamina, Icons.bolt_outlined);
     default:
       return const _EventConfig(
-        Color(0xFFB91C1C),
+        AppColors.saludTratamiento,
         Icons.medical_services_outlined,
       );
   }
@@ -77,7 +78,7 @@ class _HealthHistoryWidgetState extends ConsumerState<HealthHistoryWidget> {
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF111827),
+                color: AppColors.textPrimary,
                 letterSpacing: -0.3,
               ),
             ),
@@ -88,7 +89,7 @@ class _HealthHistoryWidgetState extends ConsumerState<HealthHistoryWidget> {
                 icon: const Icon(Icons.add_rounded, size: 16),
                 label: const Text('Nuevo'),
                 style: TextButton.styleFrom(
-                  foregroundColor: const Color(0xFF2E7D32),
+                  foregroundColor: AppColors.accent,
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
@@ -104,12 +105,12 @@ class _HealthHistoryWidgetState extends ConsumerState<HealthHistoryWidget> {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: const Color(0xFFE8ECEF)),
+              borderRadius: BorderRadius.circular(AppRadius.md),
+              border: Border.all(color: AppColors.border),
             ),
             child: const Text(
               'Sin registros sanitarios.',
-              style: TextStyle(color: Color(0xFF9CA3AF), fontSize: 13),
+              style: TextStyle(color: AppColors.textMuted, fontSize: 13),
               textAlign: TextAlign.center,
             ),
           )
@@ -165,7 +166,7 @@ class _HealthHistoryWidgetState extends ConsumerState<HealthHistoryWidget> {
                   'Mostrando $visibleCount de $total',
                   style: const TextStyle(
                     fontSize: 11,
-                    color: Color(0xFF6B7280),
+                    color: AppColors.textTertiary,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -231,8 +232,8 @@ class _HealthCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE8ECEF)),
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
@@ -253,7 +254,7 @@ class _HealthCard extends StatelessWidget {
                 height: 28,
                 decoration: BoxDecoration(
                   color: cfg.color.withValues(alpha: 0.10),
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(AppRadius.sm),
                 ),
                 child: Icon(cfg.icon, color: cfg.color, size: 15),
               ),
@@ -265,17 +266,17 @@ class _HealthCard extends StatelessWidget {
                     vertical: 2,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF6A1B9A).withValues(alpha: 0.08),
+                    color: AppColors.saludDesparasitacion.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(5),
                     border: Border.all(
-                      color: const Color(0xFF6A1B9A).withValues(alpha: 0.3),
+                      color: AppColors.saludDesparasitacion.withValues(alpha: 0.3),
                     ),
                   ),
                   child: const Text(
                     'Lote',
                     style: TextStyle(
                       fontSize: 9,
-                      color: Color(0xFF6A1B9A),
+                      color: AppColors.saludDesparasitacion,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -290,7 +291,7 @@ class _HealthCard extends StatelessWidget {
                     child: Icon(
                       Icons.close_rounded,
                       size: 14,
-                      color: Color(0xFFD1D5DB),
+                      color: AppColors.textDisabled,
                     ),
                   ),
                 ),
@@ -304,7 +305,7 @@ class _HealthCard extends StatelessWidget {
             style: const TextStyle(
               fontWeight: FontWeight.w700,
               fontSize: 13,
-              color: Color(0xFF111827),
+              color: AppColors.textPrimary,
               height: 1.25,
             ),
             maxLines: 2,
@@ -317,7 +318,7 @@ class _HealthCard extends StatelessWidget {
               evento.dosis!,
               style: const TextStyle(
                 fontSize: 11,
-                color: Color(0xFF6B7280),
+                color: AppColors.textTertiary,
                 height: 1.2,
               ),
               maxLines: 1,
@@ -353,7 +354,7 @@ class _HealthCard extends StatelessWidget {
             DateFormat('d MMM yyyy').format(evento.fecha),
             style: const TextStyle(
               fontSize: 10,
-              color: Color(0xFF9CA3AF),
+              color: AppColors.textMuted,
               fontWeight: FontWeight.w500,
             ),
           ),

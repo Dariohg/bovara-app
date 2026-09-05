@@ -224,7 +224,7 @@ class _SectionSpacing extends StatelessWidget {
       children: [
         const SizedBox(height: 18),
         if (withDivider)
-          const Divider(height: 1, thickness: 1, color: Color(0xFFE5E7EB)),
+          const Divider(height: 1, thickness: 1, color: AppColors.border),
         const SizedBox(height: 16),
         child,
       ],
@@ -260,7 +260,7 @@ class _GanadoInfoSection extends ConsumerWidget {
                   color: ganado.estado == 'vendido'
                       ? Colors.orange.withValues(alpha: 0.06)
                       : Colors.red.withValues(alpha: 0.06),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   border: Border.all(
                     color: ganado.estado == 'vendido'
                         ? AppColors.warning.withValues(alpha: 0.3)
@@ -453,12 +453,12 @@ class _ParentescoCompactoItem extends StatelessWidget {
     final display = nombre.isEmpty ? animal.areteLegible : nombre;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(AppRadius.md),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           border: Border.all(color: AppColors.border),
         ),
         child: Row(
@@ -678,7 +678,7 @@ class _GanadoGallerySectionState extends ConsumerState<_GanadoGallerySection> {
                               children: [
                                 Expanded(
                                   child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(12),
+                                    borderRadius: BorderRadius.circular(AppRadius.md),
                                     child: Image.file(
                                       File(foto.fotoPath),
                                       fit: BoxFit.cover,
@@ -949,7 +949,7 @@ class _NotasSectionState extends ConsumerState<_NotasSection> {
         Container(
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppRadius.md),
             border: Border.all(
               color: _isEditingNotes
                   ? AppColors.accent
@@ -1016,7 +1016,7 @@ class _NotasSectionState extends ConsumerState<_NotasSection> {
                         backgroundColor: AppColors.accent,
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(AppRadius.md),
                         ),
                       ),
                       child: const Text('Guardar'),

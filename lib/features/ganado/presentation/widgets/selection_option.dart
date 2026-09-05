@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
+import '../../../../core/theme/app_theme.dart';
 
 class SelectionOption extends StatefulWidget {
   final String title;
@@ -15,7 +16,7 @@ class SelectionOption extends StatefulWidget {
     this.icon,
     required this.isSelected,
     required this.onTap,
-    this.selectedColor = const Color(0xFF2E7D32), // ← color del sistema
+    this.selectedColor = AppColors.accent,
   });
 
   @override
@@ -68,9 +69,9 @@ class _SelectionOptionState extends State<SelectionOption>
               color: widget.isSelected
                   ? color.withValues(alpha: 0.08)
                   : Colors.white,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               border: Border.all(
-                color: widget.isSelected ? color : const Color(0xFFE8ECEF),
+                color: widget.isSelected ? color : AppColors.border,
                 width: widget.isSelected ? 1.5 : 1.0,
               ),
             ),
@@ -83,7 +84,7 @@ class _SelectionOptionState extends State<SelectionOption>
                     size: 22,
                     color: widget.isSelected
                         ? color
-                        : const Color(0xFF9CA3AF),
+                        : AppColors.textMuted,
                   ),
                   const SizedBox(height: 4),
                 ],
@@ -96,7 +97,7 @@ class _SelectionOptionState extends State<SelectionOption>
                     fontSize: 13,
                     color: widget.isSelected
                         ? color
-                        : const Color(0xFF6B7280),
+                        : AppColors.textTertiary,
                   ),
                   textAlign: TextAlign.center,
                 ),

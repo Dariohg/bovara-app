@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../providers/salud_provider.dart';
 import 'vaccine_report_constants.dart';
 
@@ -79,7 +80,7 @@ class _VaccineDatesScreenState extends ConsumerState<VaccineDatesScreen> {
                     height: 64,
                     decoration: BoxDecoration(
                       color: kVrAccent.withValues(alpha: 0.08),
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(AppRadius.xxl),
                     ),
                     child: const Icon(
                       Icons.event_busy_rounded,
@@ -123,7 +124,7 @@ class _VaccineDatesScreenState extends ConsumerState<VaccineDatesScreen> {
                           medicamentoId: widget.medicamentoId,
                         ),
                       ),
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(AppRadius.lg),
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 16,
@@ -131,7 +132,7 @@ class _VaccineDatesScreenState extends ConsumerState<VaccineDatesScreen> {
                         ),
                         decoration: BoxDecoration(
                           color: kVrSurface,
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(AppRadius.lg),
                           border: Border.all(color: kVrBorder),
                           boxShadow: [
                             BoxShadow(
@@ -148,7 +149,7 @@ class _VaccineDatesScreenState extends ConsumerState<VaccineDatesScreen> {
                               height: 40,
                               decoration: BoxDecoration(
                                 color: kVrAccent.withValues(alpha: 0.08),
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(AppRadius.md),
                               ),
                               child: const Icon(
                                 Icons.calendar_today_rounded,

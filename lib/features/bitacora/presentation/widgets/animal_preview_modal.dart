@@ -1,12 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import '../../../../core/database/app_database.dart';
-
-// ─── Tokens ──────────────────────────────────────────────────────────────────
-const _kBorder = Color(0xFFE8ECEF);
-const _kPrimary = Color(0xFF111827);
-const _kSec = Color(0xFF6B7280);
-const _kAccent = Color(0xFF2E7D32);
+import '../../../../core/theme/app_theme.dart';
 
 class AnimalPreviewModal extends StatelessWidget {
   final GanadoData animal;
@@ -16,17 +11,17 @@ class AnimalPreviewModal extends StatelessWidget {
   Color _tipoColor(String tipo) {
     switch (tipo.toLowerCase()) {
       case 'toro':
-        return const Color(0xFF1565C0);
+        return AppColors.tipoToro;
       case 'vaca':
-        return const Color(0xFF7B1FA2);
+        return AppColors.tipoVaca;
       case 'torito':
-        return const Color(0xFF0288D1);
+        return AppColors.tipoBecerro;
       case 'becerra':
-        return const Color(0xFFAD1457);
+        return AppColors.tipoBecerra;
       case 'becerro':
-        return const Color(0xFF0288D1);
+        return AppColors.tipoBecerro;
       default:
-        return _kSec;
+        return AppColors.textTertiary;
     }
   }
 
@@ -53,9 +48,9 @@ class AnimalPreviewModal extends StatelessWidget {
     final isVendido = animal.estado == 'vendido';
     final isMuerto = animal.estado == 'muerto';
     final estadoColor = isVendido
-        ? const Color(0xFFB45309)
+        ? AppColors.warning
         : isMuerto
-        ? const Color(0xFFB91C1C)
+        ? AppColors.danger
         : null;
 
     return Dialog(
@@ -65,7 +60,7 @@ class AnimalPreviewModal extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: _kBorder),
+          border: Border.all(color: AppColors.border),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.10),
@@ -81,11 +76,11 @@ class AnimalPreviewModal extends StatelessWidget {
             Container(
               width: double.infinity,
               decoration: BoxDecoration(
-                color: _kAccent.withValues(alpha: 0.06),
+                color: AppColors.accent.withValues(alpha: 0.06),
                 borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(24),
+                  top: Radius.circular(AppRadius.xxl),
                 ),
-                border: const Border(bottom: BorderSide(color: _kBorder)),
+                border: const Border(bottom: BorderSide(color: AppColors.border)),
               ),
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
               child: Column(
@@ -96,8 +91,8 @@ class AnimalPreviewModal extends StatelessWidget {
                     height: 88,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: _kAccent.withValues(alpha: 0.08),
-                      border: Border.all(color: _kAccent, width: 2.5),
+                      color: AppColors.accent.withValues(alpha: 0.08),
+                      border: Border.all(color: AppColors.accent, width: 2.5),
                       image: animal.imagenUrl != null
                           ? DecorationImage(
                               image: FileImage(File(animal.imagenUrl!)),
@@ -106,7 +101,7 @@ class AnimalPreviewModal extends StatelessWidget {
                           : null,
                     ),
                     child: animal.imagenUrl == null
-                        ? const Icon(Icons.pets, size: 40, color: _kAccent)
+                        ? const Icon(Icons.pets, size: 40, color: AppColors.accent)
                         : null,
                   ),
                   const SizedBox(height: 12),
@@ -117,7 +112,7 @@ class AnimalPreviewModal extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w800,
-                      color: _kPrimary,
+                      color: AppColors.textPrimary,
                       letterSpacing: -0.5,
                     ),
                   ),
@@ -127,7 +122,7 @@ class AnimalPreviewModal extends StatelessWidget {
                       animal.nombre!,
                       style: const TextStyle(
                         fontSize: 14,
-                        color: _kSec,
+                        color: AppColors.textTertiary,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -142,7 +137,7 @@ class AnimalPreviewModal extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: tipoColor.withValues(alpha: 0.10),
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(AppRadius.xxl),
                       border: Border.all(
                         color: tipoColor.withValues(alpha: 0.35),
                       ),
@@ -171,7 +166,7 @@ class AnimalPreviewModal extends StatelessWidget {
                     height: 8,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: estadoColor ?? _kAccent,
+                      color: estadoColor ?? AppColors.accent,
                     ),
                   ),
                   const SizedBox(width: 6),
@@ -182,7 +177,7 @@ class AnimalPreviewModal extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
-                      color: estadoColor ?? _kAccent,
+                      color: estadoColor ?? AppColors.accent,
                     ),
                   ),
                 ],
@@ -197,11 +192,11 @@ class AnimalPreviewModal extends StatelessWidget {
                 child: TextButton(
                   onPressed: () => Navigator.pop(context),
                   style: TextButton.styleFrom(
-                    backgroundColor: const Color(0xFFF3F4F6),
-                    foregroundColor: _kSec,
+                    backgroundColor: AppColors.surfaceSub,
+                    foregroundColor: AppColors.textTertiary,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                     ),
                   ),
                   child: const Text(

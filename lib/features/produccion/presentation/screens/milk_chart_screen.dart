@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/snackbar_utils.dart';
 import '../providers/produccion_provider.dart';
 import '../../../ganado/presentation/providers/ganado_detail_provider.dart';
@@ -20,9 +21,9 @@ class MilkChartScreen extends ConsumerWidget {
     final ganadoAsync = ref.watch(ganadoDetailProvider(ganadoId));
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
+      backgroundColor: AppColors.bg,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF8F9FA),
+        backgroundColor: AppColors.bg,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
@@ -31,22 +32,25 @@ class MilkChartScreen extends ConsumerWidget {
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w700,
-            color: Color(0xFF111827),
+            color: AppColors.textPrimary,
           ),
         ),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF111827)),
+          icon: const Icon(Icons.arrow_back_rounded, color: AppColors.textPrimary),
           onPressed: () => Navigator.of(context).pop(),
         ),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
-          child: Container(height: 1, color: const Color(0xFFE8ECEF)),
+          child: Container(height: 1, color: AppColors.border),
         ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _showAddOrde(context, ref),
-        backgroundColor: const Color(0xFF1565C0),
-        child: const Icon(Icons.add_rounded, color: Colors.white),
+        backgroundColor: AppColors.accent,
+        foregroundColor: AppColors.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xl)),
+        elevation: 0,
+        child: const Icon(Icons.add_rounded),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),
@@ -65,8 +69,8 @@ class MilkChartScreen extends ConsumerWidget {
                   ),
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE8ECEF)),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
+                    border: Border.all(color: AppColors.border),
                   ),
                   child: Row(
                     children: [
@@ -74,14 +78,12 @@ class MilkChartScreen extends ConsumerWidget {
                         width: 36,
                         height: 36,
                         decoration: BoxDecoration(
-                          color: const Color(
-                            0xFF1565C0,
-                          ).withValues(alpha: 0.08),
-                          borderRadius: BorderRadius.circular(10),
+                          color: AppColors.tipoToro.withValues(alpha: 0.08),
+                          borderRadius: BorderRadius.circular(AppRadius.md),
                         ),
                         child: const Icon(
                           Icons.water_drop_outlined,
-                          color: Color(0xFF1565C0),
+                          color: AppColors.tipoToro,
                           size: 18,
                         ),
                       ),
@@ -95,14 +97,14 @@ class MilkChartScreen extends ConsumerWidget {
                               style: const TextStyle(
                                 fontWeight: FontWeight.w700,
                                 fontSize: 15,
-                                color: Color(0xFF111827),
+                                color: AppColors.textPrimary,
                               ),
                             ),
                             Text(
                               '#${ganado.numeroArete}',
                               style: const TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFF6B7280),
+                                color: AppColors.textTertiary,
                               ),
                             ),
                           ],
@@ -133,11 +135,11 @@ class MilkChartScreen extends ConsumerWidget {
                               color: const Color(
                                 0xFF1565C0,
                               ).withValues(alpha: 0.08),
-                              borderRadius: BorderRadius.circular(16),
+                              borderRadius: BorderRadius.circular(AppRadius.xl),
                             ),
                             child: const Icon(
                               Icons.show_chart_rounded,
-                              color: Color(0xFF1565C0),
+                              color: AppColors.tipoToro,
                               size: 28,
                             ),
                           ),
@@ -145,7 +147,7 @@ class MilkChartScreen extends ConsumerWidget {
                           const Text(
                             'Se necesitan al menos 2 registros en este ciclo.',
                             style: TextStyle(
-                              color: Color(0xFF6B7280),
+                              color: AppColors.textTertiary,
                               fontSize: 13,
                             ),
                             textAlign: TextAlign.center,
@@ -160,7 +162,7 @@ class MilkChartScreen extends ConsumerWidget {
                 },
                 loading: () => const Center(
                   child: CircularProgressIndicator(
-                    color: Color(0xFF1565C0),
+                    color: AppColors.tipoToro,
                     strokeWidth: 2,
                   ),
                 ),
@@ -257,7 +259,7 @@ class MilkChartScreen extends ConsumerWidget {
                 }
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF1565C0),
+                backgroundColor: AppColors.accent,
                 foregroundColor: Colors.white,
               ),
               child: const Text('Guardar'),
