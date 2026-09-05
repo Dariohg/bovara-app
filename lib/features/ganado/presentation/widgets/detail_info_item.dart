@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/theme/app_theme.dart';
 
 class DetailInfoItem extends StatelessWidget {
   final String label;
@@ -22,10 +23,10 @@ class DetailInfoItem extends StatelessWidget {
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: const Color(0xFF2E7D32).withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(10),
+              color: AppColors.accent.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(AppRadius.md),
             ),
-            child: Icon(icon, color: const Color(0xFF2E7D32), size: 18),
+            child: Icon(icon, color: AppColors.accent, size: 18),
           ),
           const SizedBox(width: 14),
           Column(
@@ -34,7 +35,7 @@ class DetailInfoItem extends StatelessWidget {
               Text(
                 label,
                 style: const TextStyle(
-                  color: Color(0xFF6B7280),
+                  color: AppColors.textTertiary,
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
                 ),
@@ -45,7 +46,7 @@ class DetailInfoItem extends StatelessWidget {
                 style: const TextStyle(
                   fontWeight: FontWeight.w600,
                   fontSize: 14,
-                  color: Color(0xFF111827),
+                  color: AppColors.textPrimary,
                 ),
               ),
             ],

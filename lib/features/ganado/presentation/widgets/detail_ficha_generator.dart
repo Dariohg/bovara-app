@@ -6,6 +6,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/services/app_logger.dart';
 import '../../../../core/services/pdf_service.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/snackbar_utils.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -26,7 +27,7 @@ Future<void> generarYCompartirFicha(
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          LinearProgressIndicator(color: Color(0xFF2E7D32)),
+          LinearProgressIndicator(color: AppColors.accent),
           SizedBox(height: 20),
           Text('Generando ficha PDF...', textAlign: TextAlign.center),
         ],
@@ -82,7 +83,7 @@ Future<void> generarYCompartirFicha(
             icon: const Icon(Icons.share),
             label: const Text('Compartir'),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF2E7D32),
+              backgroundColor: AppColors.accent,
               foregroundColor: Colors.white,
             ),
             onPressed: () {

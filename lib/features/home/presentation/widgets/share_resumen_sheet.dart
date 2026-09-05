@@ -113,7 +113,7 @@ class _ShareResumenContentState extends State<_ShareResumenContent> {
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xxl)),
       ),
       child: SafeArea(
         child: Padding(
@@ -127,7 +127,7 @@ class _ShareResumenContentState extends State<_ShareResumenContent> {
                 height: 4,
                 width: 36,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFD1D5DB),
+                  color: AppColors.textDisabled,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -159,7 +159,7 @@ class _ShareResumenContentState extends State<_ShareResumenContent> {
               // Period options
               _PeriodCard(
                 icon: Icons.date_range_rounded,
-                iconColor: const Color(0xFF0277BD),
+                iconColor: AppColors.info,
                 title: 'Ultima semana',
                 subtitle: _formatRange(weekStart, now),
                 isLoading: _loadingPeriod == _PeriodType.week,
@@ -168,7 +168,7 @@ class _ShareResumenContentState extends State<_ShareResumenContent> {
               const SizedBox(height: 10),
               _PeriodCard(
                 icon: Icons.calendar_month_rounded,
-                iconColor: const Color(0xFF7B1FA2),
+                iconColor: AppColors.tipoVaca,
                 title: 'Ultimo mes',
                 subtitle: _formatRange(monthStart, now),
                 isLoading: _loadingPeriod == _PeriodType.month,
@@ -177,7 +177,7 @@ class _ShareResumenContentState extends State<_ShareResumenContent> {
               const SizedBox(height: 10),
               _PeriodCard(
                 icon: Icons.edit_calendar_rounded,
-                iconColor: const Color(0xFFE65100),
+                iconColor: AppColors.saludVitamina,
                 title: 'Personalizado',
                 subtitle: 'Seleccionar fechas',
                 isLoading: _loadingPeriod == _PeriodType.custom,
@@ -222,7 +222,7 @@ class _PeriodCard extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           border: Border.all(color: AppColors.border),
           boxShadow: [
             BoxShadow(
@@ -239,7 +239,7 @@ class _PeriodCard extends StatelessWidget {
               height: 40,
               decoration: BoxDecoration(
                 color: iconColor.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(11),
+                borderRadius: BorderRadius.circular(AppRadius.md),
               ),
               child: Icon(icon, size: 22, color: iconColor),
             ),
@@ -279,7 +279,7 @@ class _PeriodCard extends StatelessWidget {
             else
               const Icon(
                 Icons.chevron_right_rounded,
-                color: Color(0xFFD1D5DB),
+                color: AppColors.textDisabled,
                 size: 20,
               ),
           ],

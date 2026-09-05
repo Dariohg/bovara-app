@@ -53,7 +53,7 @@ class CalendarioEvent {
       case EventoCategoria.parto:
         return AppColors.reproParto;
       case EventoCategoria.pesaje:
-        return const Color(0xFFE65100);
+        return AppColors.saludVitamina;
       case EventoCategoria.bitacora:
         return const Color(0xFF795548);
       case EventoCategoria.salida:

@@ -177,7 +177,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       height: 56,
                       margin: const EdgeInsets.symmetric(horizontal: 24),
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(AppRadius.xl),
                         gradient: const LinearGradient(
                           colors: [Color(0xFF388E3C), AppColors.accentDark],
                         ),
@@ -195,7 +195,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       child: Material(
                         color: Colors.transparent,
                         child: InkWell(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(AppRadius.xl),
                           onTap: _siguiente,
                           child: Center(
                             child: Text(

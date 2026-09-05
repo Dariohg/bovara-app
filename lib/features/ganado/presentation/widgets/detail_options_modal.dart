@@ -6,6 +6,7 @@ import '../../../../core/database/app_database.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/services/backup_service.dart';
 import '../../../../core/services/app_logger.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/snackbar_utils.dart';
 import '../../../home/presentation/providers/home_providers.dart';
 import 'detail_ficha_generator.dart';
@@ -25,7 +26,7 @@ void showDetailOptionsModal({
     context: context,
     backgroundColor: Colors.white,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xxl)),
     ),
     builder: (ctx) {
       return SafeArea(
@@ -37,7 +38,7 @@ void showDetailOptionsModal({
               height: 4,
               width: 36,
               decoration: BoxDecoration(
-                color: const Color(0xFFD1D5DB),
+                color: AppColors.textDisabled,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -48,14 +49,14 @@ void showDetailOptionsModal({
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF111827),
+                  color: AppColors.textPrimary,
                 ),
               ),
             ),
             if (ganado.estado == 'activo')
               _SheetTile(
                 icon: Icons.sell_rounded,
-                iconColor: const Color(0xFF2E7D32),
+                iconColor: AppColors.accent,
                 label: 'Registrar Venta o Baja',
                 onTap: () {
                   Navigator.pop(ctx);
@@ -64,7 +65,7 @@ void showDetailOptionsModal({
               ),
             _SheetTile(
               icon: Icons.edit_rounded,
-              iconColor: const Color(0xFF0277BD),
+              iconColor: AppColors.info,
               label: 'Editar Información',
               onTap: () {
                 Navigator.pop(ctx);
@@ -73,12 +74,12 @@ void showDetailOptionsModal({
             ),
             Container(
               height: 1,
-              color: const Color(0xFFF3F4F6),
+              color: AppColors.surfaceSub,
               margin: const EdgeInsets.symmetric(horizontal: 16),
             ),
             _SheetTile(
               icon: Icons.picture_as_pdf_rounded,
-              iconColor: const Color(0xFFB45309),
+              iconColor: AppColors.warning,
               label: 'Generar Ficha PDF',
               onTap: () async {
                 Navigator.pop(ctx);
@@ -88,7 +89,7 @@ void showDetailOptionsModal({
             ),
             _SheetTile(
               icon: Icons.ios_share_rounded,
-              iconColor: const Color(0xFF7B1FA2),
+              iconColor: AppColors.tipoVaca,
               label: 'Exportar este animal',
               subtitle: 'Genera un .bovara con todos sus datos',
               onTap: () async {
@@ -102,14 +103,14 @@ void showDetailOptionsModal({
             ),
             Container(
               height: 1,
-              color: const Color(0xFFF3F4F6),
+              color: AppColors.surfaceSub,
               margin: const EdgeInsets.symmetric(horizontal: 16),
             ),
             _SheetTile(
               icon: Icons.delete_rounded,
-              iconColor: const Color(0xFFB91C1C),
+              iconColor: AppColors.danger,
               label: 'Eliminar Animal',
-              labelColor: const Color(0xFFB91C1C),
+              labelColor: AppColors.danger,
               onTap: () {
                 Navigator.pop(ctx);
                 _showDeleteConfirmation(context, ganado.id, ref);
@@ -189,7 +190,7 @@ class _SheetTile extends StatelessWidget {
               height: 36,
               decoration: BoxDecoration(
                 color: iconColor.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(AppRadius.md),
               ),
               child: Icon(icon, size: 18, color: iconColor),
             ),
@@ -203,7 +204,7 @@ class _SheetTile extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
-                      color: labelColor ?? const Color(0xFF111827),
+                      color: labelColor ?? AppColors.textPrimary,
                     ),
                   ),
                   if (subtitle != null)
@@ -211,7 +212,7 @@ class _SheetTile extends StatelessWidget {
                       subtitle!,
                       style: const TextStyle(
                         fontSize: 12,
-                        color: Color(0xFF6B7280),
+                        color: AppColors.textTertiary,
                       ),
                     ),
                 ],
@@ -219,7 +220,7 @@ class _SheetTile extends StatelessWidget {
             ),
             const Icon(
               Icons.chevron_right_rounded,
-              color: Color(0xFFD1D5DB),
+              color: AppColors.textDisabled,
               size: 18,
             ),
           ],

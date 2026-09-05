@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/form_validators.dart';
 import '../providers/add_ganado_provider.dart';
 import 'selection_option.dart';
@@ -39,7 +40,7 @@ class AddGanadoBasicFields extends StatelessWidget {
                 maxLength: 10,
                 style: const TextStyle(
                   fontSize: 14,
-                  color: Color(0xFF111827),
+                  color: AppColors.textPrimary,
                 ),
                 decoration: _field(
                   'Número de Arete',
@@ -98,7 +99,7 @@ class AddGanadoBasicFields extends StatelessWidget {
                   child: Text(
                     state.sexoError!,
                     style: const TextStyle(
-                      color: Color(0xFFB91C1C),
+                      color: AppColors.danger,
                       fontSize: 12,
                     ),
                   ),
@@ -169,7 +170,7 @@ class AddGanadoBasicFields extends StatelessWidget {
                 textCapitalization: TextCapitalization.words,
                 style: const TextStyle(
                   fontSize: 14,
-                  color: Color(0xFF111827),
+                  color: AppColors.textPrimary,
                 ),
                 decoration: _field(
                   'Raza (opcional)',
@@ -190,7 +191,7 @@ class AddGanadoBasicFields extends StatelessWidget {
                     notifier.updateFechaNacimiento(picked);
                   }
                 },
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadius.md),
                 child: InputDecorator(
                   decoration: _field(
                     'Fecha de Nacimiento (opcional)',
@@ -205,8 +206,8 @@ class AddGanadoBasicFields extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 14,
                       color: state.fechaNacimiento != null
-                          ? const Color(0xFF111827)
-                          : const Color(0xFF9CA3AF),
+                          ? AppColors.textPrimary
+                          : AppColors.textMuted,
                     ),
                   ),
                 ),
@@ -224,7 +225,7 @@ class AddGanadoBasicFields extends StatelessWidget {
             textCapitalization: TextCapitalization.words,
             style: const TextStyle(
               fontSize: 14,
-              color: Color(0xFF111827),
+              color: AppColors.textPrimary,
             ),
             decoration: _field(
               'Nombre o apodo (opcional)',
@@ -252,27 +253,27 @@ InputDecoration _field(
     hintText: hint,
     errorText: error,
     prefixIcon: icon != null
-        ? Icon(icon, size: 20, color: const Color(0xFF9CA3AF))
+        ? Icon(icon, size: 20, color: AppColors.textMuted)
         : null,
-    labelStyle: const TextStyle(color: Color(0xFF6B7280), fontSize: 14),
-    hintStyle: const TextStyle(color: Color(0xFF9CA3AF), fontSize: 14),
+    labelStyle: const TextStyle(color: AppColors.textTertiary, fontSize: 14),
+    hintStyle: const TextStyle(color: AppColors.textMuted, fontSize: 14),
     filled: true,
     fillColor: Colors.white,
     border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: Color(0xFFE8ECEF)),
+      borderRadius: BorderRadius.circular(AppRadius.md),
+      borderSide: const BorderSide(color: AppColors.border),
     ),
     enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: Color(0xFFE8ECEF)),
+      borderRadius: BorderRadius.circular(AppRadius.md),
+      borderSide: const BorderSide(color: AppColors.border),
     ),
     focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: Color(0xFF2E7D32), width: 1.5),
+      borderRadius: BorderRadius.circular(AppRadius.md),
+      borderSide: const BorderSide(color: AppColors.accent, width: 1.5),
     ),
     errorBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: Color(0xFFB91C1C)),
+      borderRadius: BorderRadius.circular(AppRadius.md),
+      borderSide: const BorderSide(color: AppColors.danger),
     ),
     contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
     counterText: '',
@@ -296,7 +297,7 @@ class _SectionLabel extends StatelessWidget {
         style: const TextStyle(
           fontSize: 15,
           fontWeight: FontWeight.w700,
-          color: Color(0xFF111827),
+          color: AppColors.textPrimary,
           letterSpacing: -0.2,
         ),
       ),
@@ -314,8 +315,8 @@ class _FormGroup extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFE8ECEF)),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -404,7 +405,7 @@ class _ColorPickerState extends State<_ColorPicker> {
 
   @override
   Widget build(BuildContext context) {
-    const accent = Color(0xFF2E7D32);
+    const accent = AppColors.accent;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -430,9 +431,9 @@ class _ColorPickerState extends State<_ColorPicker> {
                     color: isSelected
                         ? accent.withValues(alpha: 0.08)
                         : Colors.white,
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                     border: Border.all(
-                      color: isSelected ? accent : const Color(0xFFE8ECEF),
+                      color: isSelected ? accent : AppColors.border,
                       width: isSelected ? 1.5 : 1.0,
                     ),
                   ),
@@ -446,7 +447,7 @@ class _ColorPickerState extends State<_ColorPicker> {
                           color: dot,
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: const Color(0xFFD1D5DB),
+                            color: AppColors.textDisabled,
                             width: 0.5,
                           ),
                         ),
@@ -459,7 +460,7 @@ class _ColorPickerState extends State<_ColorPicker> {
                           fontWeight: isSelected
                               ? FontWeight.w600
                               : FontWeight.w500,
-                          color: isSelected ? accent : const Color(0xFF6B7280),
+                          color: isSelected ? accent : AppColors.textTertiary,
                         ),
                       ),
                     ],
@@ -481,11 +482,11 @@ class _ColorPickerState extends State<_ColorPicker> {
                   color: _selected == 'otro'
                       ? accent.withValues(alpha: 0.08)
                       : Colors.white,
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   border: Border.all(
                     color: _selected == 'otro'
                         ? accent
-                        : const Color(0xFFE8ECEF),
+                        : AppColors.border,
                     width: _selected == 'otro' ? 1.5 : 1.0,
                   ),
                 ),
@@ -497,7 +498,7 @@ class _ColorPickerState extends State<_ColorPicker> {
                       size: 12,
                       color: _selected == 'otro'
                           ? accent
-                          : const Color(0xFF9CA3AF),
+                          : AppColors.textMuted,
                     ),
                     const SizedBox(width: 6),
                     Text(
@@ -509,7 +510,7 @@ class _ColorPickerState extends State<_ColorPicker> {
                             : FontWeight.w500,
                         color: _selected == 'otro'
                             ? accent
-                            : const Color(0xFF6B7280),
+                            : AppColors.textTertiary,
                       ),
                     ),
                   ],
@@ -526,32 +527,32 @@ class _ColorPickerState extends State<_ColorPicker> {
             controller: _customCtrl,
             autofocus: true,
             onChanged: widget.onChanged,
-            style: const TextStyle(fontSize: 14, color: Color(0xFF111827)),
+            style: const TextStyle(fontSize: 14, color: AppColors.textPrimary),
             decoration: InputDecoration(
               hintText: 'Ej. Pinto negro con blanco',
               hintStyle: const TextStyle(
-                color: Color(0xFF9CA3AF),
+                color: AppColors.textMuted,
                 fontSize: 14,
               ),
               prefixIcon: const Icon(
                 Icons.palette_rounded,
                 size: 20,
-                color: Color(0xFF9CA3AF),
+                color: AppColors.textMuted,
               ),
               filled: true,
               fillColor: Colors.white,
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: Color(0xFFE8ECEF)),
+                borderRadius: BorderRadius.circular(AppRadius.md),
+                borderSide: const BorderSide(color: AppColors.border),
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: Color(0xFFE8ECEF)),
+                borderRadius: BorderRadius.circular(AppRadius.md),
+                borderSide: const BorderSide(color: AppColors.border),
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadius.md),
                 borderSide: const BorderSide(
-                  color: Color(0xFF2E7D32),
+                  color: AppColors.accent,
                   width: 1.5,
                 ),
               ),
@@ -568,7 +569,7 @@ class _ColorPickerState extends State<_ColorPicker> {
           const SizedBox(height: 6),
           Text(
             widget.error!,
-            style: const TextStyle(color: Color(0xFFB91C1C), fontSize: 12),
+            style: const TextStyle(color: AppColors.danger, fontSize: 12),
           ),
         ],
       ],

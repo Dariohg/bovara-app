@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
+import '../theme/app_theme.dart';
 
 class PermissionService {
   // ─────────────────────────────────────────────────────────────────────────
@@ -129,11 +130,11 @@ class PermissionService {
           barrierDismissible: false,
           builder: (ctx) => AlertDialog(
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(AppRadius.xl),
             ),
             title: Row(
               children: [
-                Icon(icono, color: const Color(0xFF2E7D32)),
+                Icon(icono, color: AppColors.accent),
                 const SizedBox(width: 12),
                 Text(titulo, style: const TextStyle(fontSize: 18)),
               ],
@@ -153,9 +154,9 @@ class PermissionService {
               ElevatedButton(
                 onPressed: () => Navigator.pop(ctx, true),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF2E7D32),
+                  backgroundColor: AppColors.accent,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
                   ),
                 ),
                 child: Text(boton, style: const TextStyle(color: Colors.white)),
@@ -177,7 +178,7 @@ class PermissionService {
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xl)),
         title: Text(titulo),
         content: Text(
           mensaje,
@@ -194,7 +195,7 @@ class PermissionService {
               openAppSettings();
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF2E7D32),
+              backgroundColor: AppColors.accent,
             ),
             child: const Text(
               'Abrir Configuración',

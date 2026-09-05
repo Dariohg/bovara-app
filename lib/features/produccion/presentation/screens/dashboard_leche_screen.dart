@@ -195,7 +195,7 @@ class _EmptyState extends StatelessWidget {
               height: 64,
               decoration: BoxDecoration(
                 color: AppColors.info.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(AppRadius.xxl),
               ),
               child: const Icon(
                 Icons.water_drop_outlined,
@@ -260,7 +260,7 @@ class _KpiGrid extends StatelessWidget {
             Expanded(
               child: _KpiCard(
                 icon: Icons.pets_rounded,
-                iconColor: const Color(0xFF7B1FA2),
+                iconColor: AppColors.tipoVaca,
                 value: nf0.format(data.vacasEnOrdena),
                 unit: '',
                 label: 'Vacas en ordena',
@@ -284,7 +284,7 @@ class _KpiGrid extends StatelessWidget {
             Expanded(
               child: _KpiCard(
                 icon: Icons.calendar_today_rounded,
-                iconColor: const Color(0xFFE65100),
+                iconColor: AppColors.saludVitamina,
                 value: nf.format(data.promedioDiario),
                 unit: 'L',
                 label: 'Promedio diario',
@@ -329,7 +329,7 @@ class _KpiCard extends StatelessWidget {
             height: 36,
             decoration: BoxDecoration(
               color: iconColor.withValues(alpha: 0.10),
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(AppRadius.md),
             ),
             child: Icon(icon, size: 19, color: iconColor),
           ),
@@ -776,7 +776,7 @@ class _RankingSection extends StatelessWidget {
               height: 28,
               decoration: BoxDecoration(
                 color: const Color(0xFFFFC107).withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(AppRadius.sm),
               ),
               child: const Icon(
                 Icons.emoji_events_rounded,

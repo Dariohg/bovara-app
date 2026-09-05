@@ -63,7 +63,7 @@ class _LotesListScreenState extends ConsumerState<LotesListScreen> {
               height: 36,
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(AppRadius.md),
                 border: Border.all(color: AppColors.border),
               ),
               child: const Icon(
@@ -73,7 +73,7 @@ class _LotesListScreenState extends ConsumerState<LotesListScreen> {
               ),
             ),
             shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12)),
+                borderRadius: BorderRadius.circular(AppRadius.md)),
             onSelected: (value) {
               if (value == 'potreros') {
                 context.push(Routes.potreros);
@@ -142,7 +142,7 @@ class _LotesListScreenState extends ConsumerState<LotesListScreen> {
                         decoration: BoxDecoration(
                           color:
                               isSelected ? AppColors.accent : Colors.white,
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: BorderRadius.circular(AppRadius.xxl),
                           border: Border.all(
                             color: isSelected
                                 ? AppColors.accent
@@ -238,7 +238,10 @@ class _LotesListScreenState extends ConsumerState<LotesListScreen> {
           context.push(Routes.addLote);
         },
         backgroundColor: AppColors.accent,
-        child: const Icon(Icons.add, color: Colors.white),
+        foregroundColor: AppColors.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xl)),
+        elevation: 0,
+        child: const Icon(Icons.add),
       ),
     );
   }
@@ -289,13 +292,13 @@ class _LoteCard extends StatelessWidget {
   Color _propositoColor(String proposito) {
     switch (proposito.toLowerCase()) {
       case 'engorda':
-        return const Color(0xFFE65100);
+        return AppColors.saludVitamina;
       case 'cria':
-        return const Color(0xFF7B1FA2);
+        return AppColors.tipoVaca;
       case 'ordena':
-        return const Color(0xFF0277BD);
+        return AppColors.info;
       case 'cuarentena':
-        return const Color(0xFFB91C1C);
+        return AppColors.danger;
       case 'otro':
         return AppColors.textTertiary;
       default:
@@ -439,7 +442,7 @@ class _EmptyState extends StatelessWidget {
               height: 64,
               decoration: BoxDecoration(
                 color: AppColors.accent.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(AppRadius.xxl),
               ),
               child: const Icon(
                 Icons.inventory_2_outlined,

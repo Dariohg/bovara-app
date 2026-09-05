@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../../core/database/app_database.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../domain/ganado_extensions.dart';
 import 'ganado_image.dart';
 
@@ -78,8 +79,8 @@ class _GanadoListTileState extends State<GanadoListTile>
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: const Color(0xFFE8ECEF)),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          border: Border.all(color: AppColors.border),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.04),
@@ -113,7 +114,7 @@ class _GanadoListTileState extends State<GanadoListTile>
                     style: const TextStyle(
                       fontWeight: FontWeight.w600,
                       fontSize: 15,
-                      color: Color(0xFF111827),
+                      color: AppColors.textPrimary,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -123,7 +124,7 @@ class _GanadoListTileState extends State<GanadoListTile>
                     Text(
                       widget.ganado.displaySubtitle!,
                       style: const TextStyle(
-                          fontSize: 12, color: Color(0xFF9CA3AF)),
+                          fontSize: 12, color: AppColors.textMuted),
                     ),
                   ],
                   const SizedBox(height: 5),
@@ -135,7 +136,7 @@ class _GanadoListTileState extends State<GanadoListTile>
                         Text(
                           widget.ganado.edad!,
                           style: const TextStyle(
-                              fontSize: 11, color: Color(0xFF9CA3AF)),
+                              fontSize: 11, color: AppColors.textMuted),
                         ),
                       ],
                     ],
@@ -149,7 +150,7 @@ class _GanadoListTileState extends State<GanadoListTile>
               _StatusPill(estado: widget.ganado.estado)
             else
               const Icon(Icons.chevron_right,
-                  color: Color(0xFFD1D5DB), size: 20),
+                  color: AppColors.textDisabled, size: 20),
           ],
         ),
         ),
@@ -160,12 +161,12 @@ class _GanadoListTileState extends State<GanadoListTile>
 
   Color _typeColor(String tipo) {
     switch (tipo.toLowerCase()) {
-      case 'toro':    return const Color(0xFF1565C0);
-      case 'vaca':    return const Color(0xFF7B1FA2);
+      case 'toro':    return AppColors.tipoToro;
+      case 'vaca':    return AppColors.tipoVaca;
       case 'becerro':
-      case 'torito':  return const Color(0xFF0288D1);
-      case 'becerra': return const Color(0xFFAD1457);
-      default:        return const Color(0xFF6B7280);
+      case 'torito':  return AppColors.infoLight;
+      case 'becerra': return AppColors.tipoBecerra;
+      default:        return AppColors.textTertiary;
     }
   }
 }
@@ -210,12 +211,12 @@ class _StatusPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isVendido = estado == 'vendido';
-    final color = isVendido ? const Color(0xFFB45309) : const Color(0xFFB91C1C);
+    final color = isVendido ? AppColors.warning : AppColors.danger;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppRadius.sm),
         border: Border.all(color: color.withValues(alpha: 0.25)),
       ),
       child: Text(

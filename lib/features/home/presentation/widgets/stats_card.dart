@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/theme/app_theme.dart';
 
 class StatsCard extends StatelessWidget {
   final int total;
@@ -16,11 +17,11 @@ class StatsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: const Color(0xFF1B5E20),
-        borderRadius: BorderRadius.circular(20),
+        color: AppColors.accentDark,
+        borderRadius: BorderRadius.circular(AppRadius.xxl),
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadius.xxl),
         child: Stack(
           children: [
             // Dot pattern sutil — textura de profundidad
@@ -82,7 +83,7 @@ class StatsCard extends StatelessWidget {
                       _StatPill(
                         label: 'Ventas',
                         value: vendidos,
-                        color: const Color(0xFFFBBF24),
+                        color: AppColors.warningAmber,
                       ),
                     ],
                   ),
@@ -127,7 +128,7 @@ class _StatPill extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadius.xxl),
         border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
       child: Row(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../utils/smart_text_controller.dart';
 import '../../../../core/database/app_database.dart';
 import '../../../home/presentation/providers/home_providers.dart';
@@ -302,7 +303,7 @@ class _SmartEditorWidgetState extends ConsumerState<SmartEditorWidget> {
             offset: const Offset(0, 30),
             child: Material(
               elevation: 8,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               color: Colors.white,
               shadowColor: Colors.black26,
               child: ConstrainedBox(
@@ -320,7 +321,7 @@ class _SmartEditorWidgetState extends ConsumerState<SmartEditorWidget> {
                       visualDensity: VisualDensity.compact,
                       leading: CircleAvatar(
                         radius: 16,
-                        backgroundColor: const Color(0xFFE8ECEF),
+                        backgroundColor: AppColors.border,
                         backgroundImage: animal.imagenUrl != null
                             ? FileImage(io.File(animal.imagenUrl!))
                             : null,
@@ -328,7 +329,7 @@ class _SmartEditorWidgetState extends ConsumerState<SmartEditorWidget> {
                             ? Text(
                                 animal.tipo[0].toUpperCase(),
                                 style: const TextStyle(
-                                  color: Color(0xFF111827),
+                                  color: AppColors.textPrimary,
                                   fontWeight: FontWeight.bold,
                                 ),
                               )
@@ -342,14 +343,14 @@ class _SmartEditorWidgetState extends ConsumerState<SmartEditorWidget> {
                         "${animal.tipo} • ${animal.numeroArete ?? ''}",
                         style: const TextStyle(
                           fontSize: 12,
-                          color: Color(0xFF6B7280),
+                          color: AppColors.textTertiary,
                         ),
                       ),
                       trailing: _lastContextType != null
                           ? const Icon(
                               Icons.add_circle_outline,
                               size: 18,
-                              color: Color(0xFF2E7D32),
+                              color: AppColors.accent,
                             )
                           : null,
                       onTap: () => _insertTag(animal),
@@ -384,7 +385,7 @@ class _SmartEditorWidgetState extends ConsumerState<SmartEditorWidget> {
         decoration: const InputDecoration(
           hintText:
               "Escribe aquí... (Prueba 'la', 'el', 'vac', o usa comas para listas)",
-          hintStyle: TextStyle(color: Color(0xFF9CA3AF)),
+          hintStyle: TextStyle(color: AppColors.textMuted),
           border: InputBorder.none,
           contentPadding: EdgeInsets.all(8),
         ),

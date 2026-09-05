@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/database/app_database.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/snackbar_utils.dart';
 import '../../domain/produccion_input_utils.dart';
 import '../providers/produccion_provider.dart';
@@ -72,14 +73,14 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF111827),
+                    color: AppColors.textPrimary,
                     letterSpacing: -0.3,
                   ),
                 ),
                 const SizedBox(height: 2),
                 const Text(
                   'Cada ciclo de lactancia corresponde a una cría.',
-                  style: TextStyle(fontSize: 12, color: Color(0xFF6B7280)),
+                  style: TextStyle(fontSize: 12, color: AppColors.textTertiary),
                 ),
                 const SizedBox(height: 8),
                 Wrap(
@@ -129,7 +130,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                         : DateFormat('dd/MM/yyyy').format(selected.fechaFin!);
                     return InkWell(
                       onTap: () => _openLactanciasSheet(ref, lactancias),
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                       child: Container(
                         width: double.infinity,
                         padding: const EdgeInsets.symmetric(
@@ -138,8 +139,8 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                         ),
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: const Color(0xFFE8ECEF)),
+                          borderRadius: BorderRadius.circular(AppRadius.md),
+                          border: Border.all(color: AppColors.border),
                         ),
                         child: Row(
                           children: [
@@ -150,12 +151,12 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                                 color: const Color(
                                   0xFF1565C0,
                                 ).withValues(alpha: 0.1),
-                                borderRadius: BorderRadius.circular(8),
+                                borderRadius: BorderRadius.circular(AppRadius.sm),
                               ),
                               child: const Icon(
                                 Icons.history_rounded,
                                 size: 16,
-                                color: Color(0xFF1565C0),
+                                color: AppColors.tipoToro,
                               ),
                             ),
                             const SizedBox(width: 10),
@@ -168,7 +169,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                                     style: const TextStyle(
                                       fontWeight: FontWeight.w700,
                                       fontSize: 13,
-                                      color: Color(0xFF111827),
+                                      color: AppColors.textPrimary,
                                     ),
                                     overflow: TextOverflow.ellipsis,
                                   ),
@@ -178,7 +179,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                                         : 'Estado: $estado | Fin: $fin',
                                     style: const TextStyle(
                                       fontSize: 11,
-                                      color: Color(0xFF6B7280),
+                                      color: AppColors.textTertiary,
                                     ),
                                     overflow: TextOverflow.ellipsis,
                                   ),
@@ -187,7 +188,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                             ),
                             const Icon(
                               Icons.keyboard_arrow_down_rounded,
-                              color: Color(0xFF9CA3AF),
+                              color: AppColors.textMuted,
                             ),
                           ],
                         ),
@@ -210,7 +211,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
               child: Padding(
                 padding: EdgeInsets.all(24),
                 child: CircularProgressIndicator(
-                  color: Color(0xFF2E7D32),
+                  color: AppColors.accent,
                   strokeWidth: 2,
                 ),
               ),
@@ -253,8 +254,8 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE8ECEF)),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
+                    border: Border.all(color: AppColors.border),
                   ),
                   child: Column(
                     children: [
@@ -263,7 +264,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                             ? 'Sin ordeñas registradas en esta lactancia.'
                             : 'Sin registros de ordeña.',
                         style: const TextStyle(
-                          color: Color(0xFF9CA3AF),
+                          color: AppColors.textMuted,
                           fontSize: 13,
                         ),
                         textAlign: TextAlign.center,
@@ -275,7 +276,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                             'Cría del ciclo: $nombreCiclo',
                             style: const TextStyle(
                               fontSize: 11,
-                              color: Color(0xFF2E7D32),
+                              color: AppColors.accent,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -287,7 +288,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                           icon: const Icon(Icons.add_rounded, size: 16),
                           label: const Text('Registrar primera ordeña'),
                           style: FilledButton.styleFrom(
-                            backgroundColor: const Color(0xFF2E7D32),
+                            backgroundColor: AppColors.accent,
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(
                               horizontal: 12,
@@ -332,7 +333,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                             child: const Icon(
                               Icons.child_care_rounded,
                               size: 12,
-                              color: Color(0xFF2E7D32),
+                              color: AppColors.accent,
                             ),
                           ),
                           const SizedBox(width: 6),
@@ -341,7 +342,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                               'Cría del ciclo: $nombreCiclo',
                               style: const TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFF2E7D32),
+                                color: AppColors.accent,
                                 fontWeight: FontWeight.w600,
                               ),
                               overflow: TextOverflow.ellipsis,
@@ -357,10 +358,10 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                     ),
                     margin: const EdgeInsets.only(bottom: 10),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF2E7D32).withValues(alpha: 0.06),
-                      borderRadius: BorderRadius.circular(12),
+                      color: AppColors.accent.withValues(alpha: 0.06),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                       border: Border.all(
-                        color: const Color(0xFF2E7D32).withValues(alpha: 0.2),
+                        color: AppColors.accent.withValues(alpha: 0.2),
                       ),
                     ),
                     child: Row(
@@ -396,9 +397,9 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                               padding: const EdgeInsets.all(12),
                               decoration: BoxDecoration(
                                 color: Colors.white,
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(AppRadius.md),
                                 border: Border.all(
-                                  color: const Color(0xFFE8ECEF),
+                                  color: AppColors.border,
                                 ),
                                 boxShadow: [
                                   BoxShadow(
@@ -418,11 +419,11 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                                       color: const Color(
                                         0xFF1565C0,
                                       ).withValues(alpha: 0.1),
-                                      borderRadius: BorderRadius.circular(8),
+                                      borderRadius: BorderRadius.circular(AppRadius.sm),
                                     ),
                                     child: const Icon(
                                       Icons.water_drop_outlined,
-                                      color: Color(0xFF1565C0),
+                                      color: AppColors.tipoToro,
                                       size: 15,
                                     ),
                                   ),
@@ -432,7 +433,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                                     style: const TextStyle(
                                       fontWeight: FontWeight.w800,
                                       fontSize: 15,
-                                      color: Color(0xFF111827),
+                                      color: AppColors.textPrimary,
                                       letterSpacing: -0.3,
                                     ),
                                   ),
@@ -440,7 +441,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                                     DateFormat('dd/MM').format(item.fecha),
                                     style: const TextStyle(
                                       fontSize: 11,
-                                      color: Color(0xFF6B7280),
+                                      color: AppColors.textTertiary,
                                     ),
                                   ),
                                 ],
@@ -453,7 +454,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                                 child: InkWell(
                                   onTap: () =>
                                       _showEditDialog(context, ref, item),
-                                  borderRadius: BorderRadius.circular(8),
+                                  borderRadius: BorderRadius.circular(AppRadius.sm),
                                   child: Padding(
                                     padding: const EdgeInsets.all(4),
                                     child: Icon(
@@ -471,7 +472,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                                 child: InkWell(
                                   onTap: () =>
                                       _confirmDelete(context, ref, item.id),
-                                  borderRadius: BorderRadius.circular(8),
+                                  borderRadius: BorderRadius.circular(AppRadius.sm),
                                   child: Padding(
                                     padding: const EdgeInsets.all(4),
                                     child: Icon(
@@ -511,7 +512,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                             'Mostrando $visibleCount de $total ordeñas',
                             style: const TextStyle(
                               fontSize: 11,
-                              color: Color(0xFF6B7280),
+                              color: AppColors.textTertiary,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -566,7 +567,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
       isScrollControlled: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xxl)),
       ),
       builder: (ctx) {
         return SafeArea(
@@ -579,7 +580,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                   width: 38,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFD1D5DB),
+                    color: AppColors.textDisabled,
                     borderRadius: BorderRadius.circular(999),
                   ),
                 ),
@@ -593,7 +594,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
-                            color: Color(0xFF111827),
+                            color: AppColors.textPrimary,
                           ),
                         ),
                       ),
@@ -613,7 +614,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                           icon: const Icon(Icons.add_rounded, size: 16),
                           label: const Text('Iniciar ciclo'),
                           style: FilledButton.styleFrom(
-                            backgroundColor: const Color(0xFF2E7D32),
+                            backgroundColor: AppColors.accent,
                             foregroundColor: Colors.white,
                             visualDensity: VisualDensity.compact,
                           ),
@@ -629,7 +630,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                             ),
                             label: const Text('Terminar ciclo activo'),
                             style: OutlinedButton.styleFrom(
-                              foregroundColor: const Color(0xFFB45309),
+                              foregroundColor: AppColors.warning,
                               side: const BorderSide(color: Color(0xFFFDE68A)),
                               visualDensity: VisualDensity.compact,
                             ),
@@ -647,7 +648,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                         'No hay ciclo activo.',
                         style: TextStyle(
                           fontSize: 11,
-                          color: Color(0xFF9CA3AF),
+                          color: AppColors.textMuted,
                         ),
                       ),
                     ),
@@ -674,7 +675,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                         trailing: selected
                             ? const Icon(
                                 Icons.check_circle_rounded,
-                                color: Color(0xFF2E7D32),
+                                color: AppColors.accent,
                               )
                             : null,
                         onTap: () => Navigator.of(ctx).pop(l.id),
@@ -825,7 +826,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                 }
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF2E7D32),
+                backgroundColor: AppColors.accent,
                 foregroundColor: Colors.white,
               ),
               child: const Text('Iniciar'),
@@ -873,7 +874,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                 ),
                 style: const TextStyle(
                   fontSize: 13,
-                  color: Color(0xFF374151),
+                  color: AppColors.textSecondary,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -898,7 +899,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
               const SizedBox(height: 4),
               const Text(
                 'Después podrás iniciar otro ciclo cuando lo necesites.',
-                style: TextStyle(fontSize: 11, color: Color(0xFF6B7280)),
+                style: TextStyle(fontSize: 11, color: AppColors.textTertiary),
               ),
             ],
           ),
@@ -910,7 +911,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
             ElevatedButton(
               onPressed: () => Navigator.of(ctx).pop(true),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFB45309),
+                backgroundColor: AppColors.warning,
                 foregroundColor: Colors.white,
               ),
               child: const Text('Terminar ciclo'),
@@ -1025,7 +1026,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                   }
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF2E7D32),
+                  backgroundColor: AppColors.accent,
                   foregroundColor: Colors.white,
                 ),
                 child: const Text('Guardar'),
@@ -1137,7 +1138,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                   }
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF2E7D32),
+                  backgroundColor: AppColors.accent,
                   foregroundColor: Colors.white,
                 ),
                 child: const Text('Guardar'),
@@ -1264,7 +1265,7 @@ class _HeaderAction extends StatelessWidget {
         icon: Icon(icon, size: 16),
         label: Text(label),
         style: FilledButton.styleFrom(
-          backgroundColor: const Color(0xFF2E7D32),
+          backgroundColor: AppColors.accent,
           foregroundColor: Colors.white,
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
           visualDensity: VisualDensity.compact,
@@ -1277,7 +1278,7 @@ class _HeaderAction extends StatelessWidget {
       icon: Icon(icon, size: 16),
       label: Text(label),
       style: OutlinedButton.styleFrom(
-        foregroundColor: const Color(0xFF2E7D32),
+        foregroundColor: AppColors.accent,
         side: const BorderSide(color: Color(0xFFB7D9BB)),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         visualDensity: VisualDensity.compact,
@@ -1302,7 +1303,7 @@ class _StatItem extends StatelessWidget {
           style: const TextStyle(
             fontWeight: FontWeight.w800,
             fontSize: 16,
-            color: Color(0xFF111827),
+            color: AppColors.textPrimary,
             letterSpacing: -0.3,
           ),
         ),
@@ -1311,7 +1312,7 @@ class _StatItem extends StatelessWidget {
           label,
           style: const TextStyle(
             fontSize: 11,
-            color: Color(0xFF6B7280),
+            color: AppColors.textTertiary,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -1326,7 +1327,7 @@ class _Divider extends StatelessWidget {
     return Container(
       width: 1,
       height: 28,
-      color: const Color(0xFF2E7D32).withValues(alpha: 0.2),
+      color: AppColors.accent.withValues(alpha: 0.2),
     );
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/database/app_database.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../providers/ganado_detail_provider.dart';
 import 'full_screen_image_dialog.dart';
 
@@ -31,7 +32,7 @@ class DetailHeader extends StatelessWidget {
           _SmartImageLoader(imagePath: ganado.imagenUrl!)
         else
           Container(
-            color: const Color(0xFF1B5E20),
+            color: AppColors.accentDark,
             alignment: Alignment.center,
             child: Icon(
               ganado.sexo == 'macho'
@@ -153,11 +154,11 @@ class _StatusBadge extends StatelessWidget {
   Color get _color {
     switch (estado) {
       case 'activo':
-        return const Color(0xFF2E7D32);
+        return AppColors.accent;
       case 'vendido':
-        return const Color(0xFFB45309);
+        return AppColors.warning;
       case 'muerto':
-        return const Color(0xFFB91C1C);
+        return AppColors.danger;
       default:
         return Colors.grey;
     }
@@ -183,7 +184,7 @@ class _StatusBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.18),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppRadius.sm),
         border: Border.all(color: color.withValues(alpha: 0.45)),
       ),
       child: Row(
@@ -231,7 +232,7 @@ class _AreteBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: Colors.black.withValues(alpha: 0.35),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppRadius.sm),
         border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
       ),
       child: Row(
@@ -268,7 +269,7 @@ class _SmartImageLoader extends ConsumerWidget {
     return imagenAsync.when(
       data: (file) {
         if (file == null) {
-          return Container(color: const Color(0xFF1B5E20));
+          return Container(color: AppColors.accentDark);
         }
         return ClipRect(
           child: RepaintBoundary(
@@ -281,13 +282,13 @@ class _SmartImageLoader extends ConsumerWidget {
               filterQuality: FilterQuality.low,
               gaplessPlayback: true,
               errorBuilder: (_, __, ___) =>
-                  Container(color: const Color(0xFF1B5E20)),
+                  Container(color: AppColors.accentDark),
             ),
           ),
         );
       },
-      loading: () => Container(color: const Color(0xFF1B5E20)),
-      error: (_, __) => Container(color: const Color(0xFF1B5E20)),
+      loading: () => Container(color: AppColors.accentDark),
+      error: (_, __) => Container(color: AppColors.accentDark),
     );
   }
 }

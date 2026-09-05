@@ -11,16 +11,7 @@ import '../../domain/ganado_extensions.dart';
 import '../../domain/ganado_nodo.dart';
 import '../providers/arbol_genealogico_provider.dart';
 import '../providers/ganado_detail_provider.dart';
-
-// ─── Tokens ──────────────────────────────────────────────────────────────────
-const _kBg      = Color(0xFFF8F9FA);
-const _kSurface = Colors.white;
-const _kBorder  = Color(0xFFE8ECEF);
-const _kPrimary = Color(0xFF111827);
-const _kSec     = Color(0xFF6B7280);
-const _kMuted   = Color(0xFF9CA3AF);
-const _kAccent  = Color(0xFF2E7D32);
-const _kLine    = Color(0xFFD1D5DB);
+import '../../../../core/theme/app_theme.dart';
 
 const _kCardWidth  = 120.0;
 const _kSiblingGap = 16.0;
@@ -51,13 +42,13 @@ class ArbolGenealogicoScreen extends ConsumerWidget {
     final arbolAsync = ref.watch(arbolGenealogicoProvider(ganadoId));
 
     return Scaffold(
-      backgroundColor: _kBg,
+      backgroundColor: AppColors.bg,
       appBar: AppBar(
-        backgroundColor: _kBg,
+        backgroundColor: AppColors.bg,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
-        foregroundColor: _kPrimary,
+        foregroundColor: AppColors.textPrimary,
         title: arbolAsync.when(
           data: (nodo) => Text(
             'Árbol · ${nodo?.animal.displayTitle() ?? ""}',
@@ -65,37 +56,37 @@ class ArbolGenealogicoScreen extends ConsumerWidget {
             style: const TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w700,
-              color: _kPrimary,
+              color: AppColors.textPrimary,
               letterSpacing: -0.3,
             ),
           ),
           loading: () => const Text(
             'Árbol Genealógico',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: _kPrimary),
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
           ),
           error: (_, __) => const Text(
             'Árbol Genealógico',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: _kPrimary),
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
           ),
         ),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
-          child: Container(height: 1, color: _kBorder),
+          child: Container(height: 1, color: AppColors.border),
         ),
       ),
       body: arbolAsync.when(
         loading: () => const Center(
-          child: CircularProgressIndicator(color: _kAccent, strokeWidth: 2),
+          child: CircularProgressIndicator(color: AppColors.accent, strokeWidth: 2),
         ),
         error: (err, _) => Center(
           child: Text('Error al cargar árbol: $err',
-              style: const TextStyle(color: _kSec)),
+              style: const TextStyle(color: AppColors.textTertiary)),
         ),
         data: (nodo) {
           if (nodo == null) {
             return const Center(
               child: Text('Animal no encontrado',
-                  style: TextStyle(color: _kSec, fontSize: 15)),
+                  style: TextStyle(color: AppColors.textTertiary, fontSize: 15)),
             );
           }
           return Stack(
@@ -300,7 +291,7 @@ class _LabeledGroup extends StatelessWidget {
           label.toUpperCase(),
           style: const TextStyle(
             fontSize: 9,
-            color: _kMuted,
+            color: AppColors.textMuted,
             fontWeight: FontWeight.w600,
             letterSpacing: 0.8,
           ),
@@ -424,7 +415,7 @@ class _BezierBranchPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final curvePaint = Paint()
-      ..color = _kLine
+      ..color = AppColors.textDisabled
       ..strokeWidth = 1.8
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
@@ -461,11 +452,11 @@ class _BezierBranchPainter extends CustomPainter {
         Rect.fromCenter(center: Offset(midX, midY), width: pillW, height: pillH),
         const Radius.circular(4),
       );
-      canvas.drawRRect(rrect, Paint()..color = const Color(0xFFF8F9FA));
+      canvas.drawRRect(rrect, Paint()..color = AppColors.bg);
       canvas.drawRRect(
         rrect,
         Paint()
-          ..color = const Color(0xFFE8ECEF)
+          ..color = AppColors.border
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.0,
       );
@@ -476,7 +467,7 @@ class _BezierBranchPainter extends CustomPainter {
           text: diff,
           style: const TextStyle(
             fontSize: 7.5,
-            color: Color(0xFF9CA3AF),
+            color: AppColors.textMuted,
             fontWeight: FontWeight.w600,
             height: 1.0,
           ),
@@ -581,7 +572,7 @@ class _ConnectorV extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(width: 2, height: height, color: _kLine);
+    return Container(width: 2, height: height, color: AppColors.textDisabled);
   }
 }
 
@@ -619,7 +610,7 @@ class _YConnectorPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = _kLine
+      ..color = AppColors.textDisabled
       ..strokeWidth = 1.8
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
@@ -659,12 +650,12 @@ class _FocalCard extends ConsumerWidget {
       width: 160,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: _kSurface,
-        border: Border.all(color: _kAccent, width: 2.5),
-        borderRadius: BorderRadius.circular(18),
+        color: AppColors.surface,
+        border: Border.all(color: AppColors.accent, width: 2.5),
+        borderRadius: BorderRadius.circular(AppRadius.xxl),
         boxShadow: [
           BoxShadow(
-            color: _kAccent.withValues(alpha: 0.18),
+            color: AppColors.accent.withValues(alpha: 0.18),
             blurRadius: 20,
             spreadRadius: 2,
             offset: const Offset(0, 6),
@@ -686,7 +677,7 @@ class _FocalCard extends ConsumerWidget {
             style: const TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w700,
-              color: _kPrimary,
+              color: AppColors.textPrimary,
               letterSpacing: -0.3,
             ),
             maxLines: 2,
@@ -696,7 +687,7 @@ class _FocalCard extends ConsumerWidget {
             const SizedBox(height: 2),
             Text(
               animal.displaySubtitle!,
-              style: const TextStyle(fontSize: 11, color: _kMuted),
+              style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
             ),
           ],
           const SizedBox(height: 8),
@@ -705,7 +696,7 @@ class _FocalCard extends ConsumerWidget {
             const SizedBox(height: 4),
             Text(
               animal.edad!,
-              style: const TextStyle(fontSize: 10, color: _kMuted),
+              style: const TextStyle(fontSize: 10, color: AppColors.textMuted),
               textAlign: TextAlign.center,
             ),
           ],
@@ -717,14 +708,14 @@ class _FocalCard extends ConsumerWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
             decoration: BoxDecoration(
-              color: _kAccent.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(8),
+              color: AppColors.accent.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(AppRadius.sm),
             ),
             child: const Text(
               'Tú',
               style: TextStyle(
                 fontSize: 9,
-                color: _kAccent,
+                color: AppColors.accent,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.3,
               ),
@@ -754,9 +745,9 @@ class _GanadoNodeCard extends ConsumerWidget {
         width: _kCardWidth,
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          color: _kSurface,
-          border: Border.all(color: _kBorder),
-          borderRadius: BorderRadius.circular(14),
+          color: AppColors.surface,
+          border: Border.all(color: AppColors.border),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.05),
@@ -775,7 +766,7 @@ class _GanadoNodeCard extends ConsumerWidget {
               style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
-                color: _kPrimary,
+                color: AppColors.textPrimary,
               ),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -784,7 +775,7 @@ class _GanadoNodeCard extends ConsumerWidget {
               const SizedBox(height: 2),
               Text(
                 animal.displaySubtitle!,
-                style: const TextStyle(fontSize: 10, color: _kMuted),
+                style: const TextStyle(fontSize: 10, color: AppColors.textMuted),
               ),
             ],
             const SizedBox(height: 5),
@@ -793,7 +784,7 @@ class _GanadoNodeCard extends ConsumerWidget {
               const SizedBox(height: 3),
               Text(
                 animal.edad!,
-                style: const TextStyle(fontSize: 9, color: _kMuted),
+                style: const TextStyle(fontSize: 9, color: AppColors.textMuted),
                 textAlign: TextAlign.center,
               ),
             ],
@@ -822,20 +813,20 @@ class _ExternalPadreCard extends StatelessWidget {
       width: _kCardWidth,
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: const Color(0xFFF9FAFB),
-        border: Border.all(color: _kBorder),
-        borderRadius: BorderRadius.circular(14),
+        color: AppColors.surface,
+        border: Border.all(color: AppColors.border),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
       ),
       child: Column(
         children: [
           Container(
             width: 56, height: 56,
             decoration: BoxDecoration(
-              color: const Color(0xFFF3F4F6),
+              color: AppColors.surfaceSub,
               shape: BoxShape.circle,
-              border: Border.all(color: _kBorder),
+              border: Border.all(color: AppColors.border),
             ),
-            child: const Icon(Icons.person_outline, color: _kMuted, size: 26),
+            child: const Icon(Icons.person_outline, color: AppColors.textMuted, size: 26),
           ),
           const SizedBox(height: 6),
           Text(
@@ -844,7 +835,7 @@ class _ExternalPadreCard extends StatelessWidget {
             style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,
-              color: _kSec,
+              color: AppColors.textTertiary,
             ),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
@@ -853,15 +844,15 @@ class _ExternalPadreCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
             decoration: BoxDecoration(
-              color: const Color(0xFFF3F4F6),
+              color: AppColors.surfaceSub,
               borderRadius: BorderRadius.circular(6),
-              border: Border.all(color: _kBorder),
+              border: Border.all(color: AppColors.border),
             ),
             child: const Text(
               'Externo',
               style: TextStyle(
                 fontSize: 9,
-                color: _kMuted,
+                color: AppColors.textMuted,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -886,9 +877,9 @@ class _UnknownParentCard extends StatelessWidget {
       width: _kCardWidth,
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: const Color(0xFFF9FAFB),
-        border: Border.all(color: const Color(0xFFE8ECEF)),
-        borderRadius: BorderRadius.circular(14),
+        color: AppColors.surface,
+        border: Border.all(color: AppColors.border),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
       ),
       child: Column(
         children: [
@@ -896,13 +887,13 @@ class _UnknownParentCard extends StatelessWidget {
             width: 56,
             height: 56,
             decoration: BoxDecoration(
-              color: const Color(0xFFF3F4F6),
+              color: AppColors.surfaceSub,
               shape: BoxShape.circle,
-              border: Border.all(color: _kBorder),
+              border: Border.all(color: AppColors.border),
             ),
             child: const Icon(
               Icons.question_mark_rounded,
-              color: _kMuted,
+              color: AppColors.textMuted,
               size: 22,
             ),
           ),
@@ -913,22 +904,22 @@ class _UnknownParentCard extends StatelessWidget {
             style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w500,
-              color: _kMuted,
+              color: AppColors.textMuted,
             ),
           ),
           const SizedBox(height: 5),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
             decoration: BoxDecoration(
-              color: const Color(0xFFF3F4F6),
+              color: AppColors.surfaceSub,
               borderRadius: BorderRadius.circular(6),
-              border: Border.all(color: _kBorder),
+              border: Border.all(color: AppColors.border),
             ),
             child: const Text(
               'Sin registro',
               style: TextStyle(
                 fontSize: 9,
-                color: _kMuted,
+                color: AppColors.textMuted,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -954,19 +945,19 @@ class _Avatar extends StatelessWidget {
     if (foto != null) {
       return CircleAvatar(
         radius: radius,
-        backgroundColor: _kBorder,
+        backgroundColor: AppColors.border,
         backgroundImage: FileImage(foto!),
       );
     }
     return CircleAvatar(
       radius: radius,
       backgroundColor: isAccent
-          ? _kAccent.withValues(alpha: 0.10)
-          : const Color(0xFFF3F4F6),
+          ? AppColors.accent.withValues(alpha: 0.10)
+          : AppColors.surfaceSub,
       child: Icon(
         Icons.pets,
         size: radius * 0.75,
-        color: isAccent ? _kAccent : _kMuted,
+        color: isAccent ? AppColors.accent : AppColors.textMuted,
       ),
     );
   }
@@ -983,12 +974,12 @@ class _TipoBadge extends StatelessWidget {
 
   Color _color() {
     switch (tipo.toLowerCase()) {
-      case 'toro':    return const Color(0xFF1565C0);
-      case 'vaca':    return const Color(0xFF7B1FA2);
-      case 'torito':  return const Color(0xFF0288D1);
-      case 'becerra': return const Color(0xFFAD1457);
-      case 'becerro': return const Color(0xFF0288D1);
-      default:        return _kSec;
+      case 'toro':    return AppColors.tipoToro;
+      case 'vaca':    return AppColors.tipoVaca;
+      case 'torito':  return AppColors.tipoBecerro;
+      case 'becerra': return AppColors.tipoBecerra;
+      case 'becerro': return AppColors.tipoBecerro;
+      default:        return AppColors.textTertiary;
     }
   }
 
@@ -1013,7 +1004,7 @@ class _TipoBadge extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.10),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppRadius.sm),
         border: Border.all(color: color.withValues(alpha: 0.35)),
       ),
       child: Text(
@@ -1040,7 +1031,7 @@ class _EstadoBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isVendido = estado == 'vendido';
-    final color = isVendido ? const Color(0xFFB45309) : const Color(0xFFB91C1C);
+    final color = isVendido ? AppColors.warning : AppColors.danger;
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: small ? 5 : 7,
@@ -1048,7 +1039,7 @@ class _EstadoBadge extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.10),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppRadius.sm),
         border: Border.all(color: color.withValues(alpha: 0.35)),
       ),
       child: Text(
@@ -1111,8 +1102,8 @@ class _InteractionHintState extends State<_InteractionHint>
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
           decoration: BoxDecoration(
-            color: const Color(0xFF111827).withValues(alpha: 0.82),
-            borderRadius: BorderRadius.circular(20),
+            color: AppColors.textPrimary.withValues(alpha: 0.82),
+            borderRadius: BorderRadius.circular(AppRadius.xxl),
           ),
           child: const Column(
             mainAxisSize: MainAxisSize.min,

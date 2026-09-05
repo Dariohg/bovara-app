@@ -8,6 +8,7 @@ import '../providers/salud_provider.dart';
 import '../providers/medicamentos_provider.dart';
 import '../widgets/medicamento_selector_widget.dart';
 import '../../../ganado/presentation/widgets/full_screen_image_dialog.dart';
+import '../../../../core/theme/app_theme.dart';
 import 'vaccine_report_constants.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -141,7 +142,7 @@ class _ProductListState extends ConsumerState<_ProductList> {
                   height: 64,
                   decoration: BoxDecoration(
                     color: color.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(AppRadius.xxl),
                   ),
                   child: Icon(icon, color: color, size: 30),
                 ),
@@ -270,7 +271,7 @@ class _ProductListState extends ConsumerState<_ProductList> {
       isScrollControlled: true,
       backgroundColor: kVrBg,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xxl)),
       ),
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setLocal) {
@@ -289,7 +290,7 @@ class _ProductListState extends ConsumerState<_ProductList> {
                       width: 40,
                       height: 4,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFD1D5DB),
+                        color: AppColors.textDisabled,
                         borderRadius: BorderRadius.circular(999),
                       ),
                     ),
@@ -316,7 +317,7 @@ class _ProductListState extends ConsumerState<_ProductList> {
                         child: Container(
                           decoration: BoxDecoration(
                             color: kVrSurface,
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(AppRadius.xl),
                             border: Border.all(color: kVrBorder),
                             boxShadow: [
                               BoxShadow(
@@ -638,12 +639,12 @@ class _LoteTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(AppRadius.lg),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
         decoration: BoxDecoration(
           color: kVrSurface,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           border: Border.all(color: kVrBorder),
           boxShadow: [
             BoxShadow(
@@ -790,7 +791,7 @@ class _LoteSummaryCard extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: kVrSurface,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
         border: Border.all(color: kVrBorder),
         boxShadow: [
           BoxShadow(
@@ -805,9 +806,9 @@ class _LoteSummaryCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
             decoration: const BoxDecoration(
-              color: Color(0xFFF3F4F6),
+              color: AppColors.surfaceSub,
               borderRadius: BorderRadius.vertical(
-                top: Radius.circular(16),
+                top: Radius.circular(AppRadius.xl),
               ),
               border: Border(bottom: BorderSide(color: kVrBorder)),
             ),
@@ -886,7 +887,7 @@ class _LoteAnimalTile extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
         color: kVrSurface,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         border: Border.all(color: kVrBorder),
       ),
       child: Row(
@@ -922,11 +923,11 @@ class _LoteAnimalTile extends StatelessWidget {
                   )
                 : null,
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               child: Container(
                 width: 58,
                 height: 58,
-                color: const Color(0xFFE5E7EB),
+                color: AppColors.border,
                 child: hasImage
                     ? Image.file(
                         File(imagePath),
@@ -966,7 +967,7 @@ class _ProductAvatar extends StatelessWidget {
     final hasImage = imagenUrl != null && imagenUrl!.isNotEmpty;
     if (hasImage) {
       return ClipRRect(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         child: Image.file(
           File(imagenUrl!),
           width: 48,
@@ -986,7 +987,7 @@ class _ProductAvatar extends StatelessWidget {
     height: 48,
     decoration: BoxDecoration(
       color: color.withValues(alpha: 0.1),
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(AppRadius.md),
     ),
     child: Icon(icon, color: color, size: 22),
   );

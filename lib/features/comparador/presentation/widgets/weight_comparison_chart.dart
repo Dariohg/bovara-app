@@ -9,8 +9,8 @@ import '../providers/comparador_providers.dart';
 
 /// Colores asignados a cada animal en la comparación.
 const _animalColors = [
-  Color(0xFF1565C0), // Azul
-  Color(0xFF7B1FA2), // Púrpura
+  AppColors.tipoToro, // Azul
+  AppColors.tipoVaca, // Púrpura
   Color(0xFFEC4899), // Rosa
 ];
 
@@ -35,7 +35,7 @@ class WeightComparisonChart extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
@@ -76,7 +76,7 @@ class WeightComparisonChart extends StatelessWidget {
                 ),
                 decoration: BoxDecoration(
                   color: AppColors.warningAmber.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(AppRadius.sm),
                   border: Border.all(
                     color: AppColors.warningAmber.withValues(alpha: 0.3),
                   ),
@@ -116,7 +116,7 @@ class WeightComparisonChart extends StatelessWidget {
                       height: 48,
                       decoration: BoxDecoration(
                         color: AppColors.accent.withValues(alpha: 0.08),
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(AppRadius.lg),
                       ),
                       child: const Icon(
                         Icons.show_chart_rounded,

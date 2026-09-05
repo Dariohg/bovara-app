@@ -55,7 +55,7 @@ class _AnimalSelectorSheetState extends ConsumerState<_AnimalSelectorSheet> {
       height: screenHeight * 0.85,
       decoration: const BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xxl)),
       ),
       child: Column(
         children: [
@@ -127,7 +127,7 @@ class _AnimalSelectorSheetState extends ConsumerState<_AnimalSelectorSheet> {
             child: DecoratedBox(
               decoration: BoxDecoration(
                 color: AppColors.surface,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadius.md),
                 border: Border.all(color: AppColors.border),
               ),
               child: TextField(
@@ -300,7 +300,7 @@ class _AnimalSelectorSheetState extends ConsumerState<_AnimalSelectorSheet> {
                     disabledBackgroundColor: AppColors.border,
                     disabledForegroundColor: AppColors.textMuted,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                     ),
                     elevation: 0,
                   ),
@@ -433,7 +433,7 @@ class _AnimalCheckTile extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(
                 color: AppColors.surfaceSub,
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(AppRadius.xxl),
               ),
               child: Text(
                 ganado.tipoLegible,

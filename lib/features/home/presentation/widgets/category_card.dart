@@ -3,6 +3,7 @@ import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/theme/app_theme.dart';
 
 class CategoryCard extends StatefulWidget {
   final String title;
@@ -41,11 +42,11 @@ class _CategoryCardState extends State<CategoryCard>
 
   Color get _typeColor {
     switch (widget.category?.toLowerCase()) {
-      case 'toros':    return const Color(0xFF1565C0);
-      case 'vacas':    return const Color(0xFF7B1FA2);
-      case 'becerros': return const Color(0xFF0288D1);
-      case 'becerras': return const Color(0xFFAD1457);
-      default:         return const Color(0xFF2E7D32);
+      case 'toros':    return AppColors.tipoToro;
+      case 'vacas':    return AppColors.tipoVaca;
+      case 'becerros': return AppColors.infoLight;
+      case 'becerras': return AppColors.tipoBecerra;
+      default:         return AppColors.accent;
     }
   }
 
@@ -77,8 +78,8 @@ class _CategoryCardState extends State<CategoryCard>
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFE8ECEF)),
+            borderRadius: BorderRadius.circular(AppRadius.xl),
+            border: Border.all(color: AppColors.border),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.04),
@@ -96,7 +97,7 @@ class _CategoryCardState extends State<CategoryCard>
                 height: 36,
                 decoration: BoxDecoration(
                   color: color.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                 ),
                 child: Icon(widget.icon, size: 20, color: color),
               ),
@@ -115,7 +116,7 @@ class _CategoryCardState extends State<CategoryCard>
                 widget.title,
                 style: const TextStyle(
                   fontSize: 11,
-                  color: Color(0xFF6B7280),
+                  color: AppColors.textTertiary,
                   fontWeight: FontWeight.w500,
                 ),
                 maxLines: 2,

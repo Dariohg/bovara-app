@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../core/database/app_database.dart';
+import '../../../../../core/theme/app_theme.dart';
 
 enum _MilkChartDetailMode { auto, daily, weekly, monthly }
 
@@ -68,14 +69,14 @@ class _MilkChartWidgetState extends State<MilkChartWidget> {
         dailySeries.map((e) => e.valueLitros).reduce((a, b) => a + b) /
         dailySeries.length;
 
-    const mainColor = Color(0xFF1565C0);
+    const mainColor = AppColors.tipoToro;
 
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 24, 20, 10),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFE8ECEF)),
+        border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
@@ -100,14 +101,14 @@ class _MilkChartWidgetState extends State<MilkChartWidget> {
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF111827),
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   Text(
                     'Promedio diario: ${promedioDiario.toStringAsFixed(1)} L',
                     style: const TextStyle(
                       fontSize: 13,
-                      color: Color(0xFF6B7280),
+                      color: AppColors.textTertiary,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -116,7 +117,7 @@ class _MilkChartWidgetState extends State<MilkChartWidget> {
                       'Vista resumida: ${dailySeries.length} días en ${displaySeries.length} puntos',
                       style: const TextStyle(
                         fontSize: 11,
-                        color: Color(0xFF9CA3AF),
+                        color: AppColors.textMuted,
                       ),
                     ),
                 ],
@@ -127,8 +128,8 @@ class _MilkChartWidgetState extends State<MilkChartWidget> {
                   vertical: 6,
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF1565C0).withValues(alpha: 0.10),
-                  borderRadius: BorderRadius.circular(20),
+                  color: AppColors.tipoToro.withValues(alpha: 0.10),
+                  borderRadius: BorderRadius.circular(AppRadius.xxl),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -136,13 +137,13 @@ class _MilkChartWidgetState extends State<MilkChartWidget> {
                     const Icon(
                       Icons.water_drop,
                       size: 14,
-                      color: Color(0xFF1565C0),
+                      color: AppColors.tipoToro,
                     ),
                     const SizedBox(width: 4),
                     Text(
                       'Máx visible: ${maxVisible.toStringAsFixed(1)} L',
                       style: const TextStyle(
-                        color: Color(0xFF1565C0),
+                        color: AppColors.tipoToro,
                         fontWeight: FontWeight.bold,
                         fontSize: 12,
                       ),
@@ -170,8 +171,8 @@ class _MilkChartWidgetState extends State<MilkChartWidget> {
                   ).withValues(alpha: 0.16),
                   labelStyle: TextStyle(
                     color: selected
-                        ? const Color(0xFF1565C0)
-                        : const Color(0xFF6B7280),
+                        ? AppColors.tipoToro
+                        : AppColors.textTertiary,
                     fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                     fontSize: 12,
                   ),
@@ -213,7 +214,7 @@ class _MilkChartWidgetState extends State<MilkChartWidget> {
                           child: Text(
                             DateFormat('d/M').format(item.fechaFin),
                             style: const TextStyle(
-                              color: Color(0xFF9CA3AF),
+                              color: AppColors.textMuted,
                               fontSize: 10,
                               fontWeight: FontWeight.bold,
                             ),
@@ -257,7 +258,7 @@ class _MilkChartWidgetState extends State<MilkChartWidget> {
                 ],
                 lineTouchData: LineTouchData(
                   touchTooltipData: LineTouchTooltipData(
-                    tooltipBgColor: const Color(0xFF1565C0),
+                    tooltipBgColor: AppColors.tipoToro,
                     tooltipRoundedRadius: 12,
                     fitInsideHorizontally: true,
                     fitInsideVertically: true,
@@ -302,7 +303,7 @@ class _MilkChartWidgetState extends State<MilkChartWidget> {
                         return spotIndexes.map((spotIndex) {
                           return TouchedSpotIndicatorData(
                             const FlLine(
-                              color: Color(0xFF1565C0),
+                              color: AppColors.tipoToro,
                               dashArray: [4, 4],
                             ),
                             FlDotData(
@@ -311,7 +312,7 @@ class _MilkChartWidgetState extends State<MilkChartWidget> {
                                   radius: 6,
                                   color: Colors.white,
                                   strokeWidth: 3,
-                                  strokeColor: const Color(0xFF1565C0),
+                                  strokeColor: AppColors.tipoToro,
                                 );
                               },
                             ),
