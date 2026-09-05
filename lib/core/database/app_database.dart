@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
@@ -999,8 +1000,9 @@ class AppDatabaseController extends StateNotifier<AppDatabase> {
 
   @override
   void dispose() {
-    // fire-and-forget: dispose no es async
-    state.close();
+    unawaited(state.close().catchError((e, st) {
+      AppLogger.warn('AppDatabaseController', 'Error al cerrar la BD: $e');
+    }));
     super.dispose();
   }
 }
