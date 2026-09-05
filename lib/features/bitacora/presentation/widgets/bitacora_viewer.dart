@@ -2,7 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/app_theme.dart';
-import '../../../home/presentation/providers/home_providers.dart';
+import '../../../ganado/presentation/providers/ganado_providers.dart';
 import 'animal_preview_modal.dart';
 
 class BitacoraViewer extends ConsumerWidget {

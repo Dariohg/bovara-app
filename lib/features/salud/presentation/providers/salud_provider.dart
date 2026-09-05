@@ -8,7 +8,8 @@ import '../../../bitacora/presentation/providers/bitacora_provider.dart';
 import '../../../reproduccion/domain/reproductive_timeline.dart';
 import '../../../../core/services/app_logger.dart';
 import '../../data/salud_repository.dart';
-import '../../../home/presentation/providers/home_providers.dart';
+export '../../data/salud_repository.dart' show SaludAlert, SaludAlertTipo;
+import '../../../ganado/presentation/providers/ganado_providers.dart';
 import '../../../ganado/domain/ganado_extensions.dart';
 
 final saludRepositoryProvider = Provider<SaludRepository>((ref) {

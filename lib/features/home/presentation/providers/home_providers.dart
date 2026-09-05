@@ -1,28 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/database/app_database.dart';
-import '../../../../core/services/image_service.dart';
-import '../../../bitacora/presentation/providers/bitacora_provider.dart';
-import '../../../ganado/data/ganado_repository_impl.dart';
 import '../../../ganado/domain/ganado_domain_constants.dart';
 import '../../../ganado/domain/ganado_extensions.dart';
 
-final ganadoRepositoryProvider = Provider<GanadoRepository>((ref) {
-  final db = ref.watch(appDatabaseProvider);
-  final imageService = ref.watch(imageServiceProvider);
-  final autoLogger = ref.watch(autoBitacoraLoggerProvider);
-  return GanadoRepository(
-    db.ganadoDao,
-    imageService,
-    autoBitacoraLogger: autoLogger,
-  );
-});
+// Re-export ganado-domain providers so existing imports keep working.
+import '../../../ganado/presentation/providers/ganado_providers.dart';
+export '../../../ganado/presentation/providers/ganado_providers.dart';
 
 final searchQueryProvider = StateProvider.autoDispose<String>((ref) => '');
-
-final allGanadoProvider = StreamProvider.autoDispose<List<GanadoData>>((ref) {
-  final repository = ref.watch(ganadoRepositoryProvider);
-  return repository.getAllGanado();
-});
 
 final filteredGanadoProvider = Provider.autoDispose<List<GanadoData>>((ref) {
   final allGanadoAsync = ref.watch(allGanadoProvider);

@@ -11,7 +11,7 @@ import '../../../../core/utils/snackbar_utils.dart';
 import '../../../../core/widgets/error_retry_widget.dart';
 import '../../../../core/widgets/skeleton_loading.dart';
 import '../../../ganado/domain/ganado_extensions.dart';
-import '../../../home/presentation/providers/home_providers.dart';
+import '../../../ganado/presentation/providers/ganado_providers.dart';
 import '../providers/lotes_providers.dart';
 
 class LoteDetailScreen extends ConsumerStatefulWidget {
@@ -326,8 +326,8 @@ class _LoteDetailScreenState extends ConsumerState<LoteDetailScreen> {
           TextButton(
             onPressed: () async {
               Navigator.pop(ctx);
-              final db = ref.read(appDatabaseProvider);
-              await db.lotesDao.deleteLote(widget.loteId);
+              final repository = ref.read(lotesRepositoryProvider);
+              await repository.deleteLote(widget.loteId);
               if (context.mounted) {
                 SnackbarUtils.showSuccess(context, 'Lote eliminado');
                 context.pop();
@@ -375,8 +375,8 @@ class _LoteDetailScreenState extends ConsumerState<LoteDetailScreen> {
           TextButton(
             onPressed: () async {
               Navigator.pop(ctx);
-              final db = ref.read(appDatabaseProvider);
-              await db.lotesDao
+              final repository = ref.read(lotesRepositoryProvider);
+              await repository
                   .removeAnimalFromLote(animal.id, widget.loteId);
               if (context.mounted) {
                 SnackbarUtils.showSuccess(context, 'Animal quitado del lote');
@@ -964,8 +964,8 @@ class _AnimalSelectorSheetState extends ConsumerState<_AnimalSelectorSheet> {
                       ? null
                       : () async {
                           setState(() => _saving = true);
-                          final db = ref.read(appDatabaseProvider);
-                          await db.lotesDao.assignAnimalsToLote(
+                          final repository = ref.read(lotesRepositoryProvider);
+                          await repository.assignAnimalsToLote(
                               _selected.toList(), widget.loteId);
                           if (context.mounted) {
                             Navigator.pop(context);

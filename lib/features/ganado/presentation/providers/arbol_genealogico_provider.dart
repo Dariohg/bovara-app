@@ -1,21 +1,21 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/database/app_database.dart';
-import '../../data/ganado_dao.dart';
+import '../../data/ganado_repository_impl.dart';
 import '../../domain/ganado_nodo.dart';
+import '../../../home/presentation/providers/home_providers.dart';
 
 final arbolGenealogicoProvider = FutureProvider.autoDispose
     .family<GanadoNodo?, int>((ref, id) async {
-  final db = ref.watch(appDatabaseProvider);
-  final dao = db.ganadoDao;
-  final animal = await dao.getGanadoByIdOnce(id);
+  final repository = ref.watch(ganadoRepositoryProvider);
+  final animal = await repository.getGanadoByIdOnce(id);
   if (animal == null) return null;
-  return _buildNodo(dao, animal,
+  return _buildNodo(repository, animal,
       ancestorDepth: 2, buildChildren: true, visited: {id});
 });
 
 Future<GanadoNodo> _buildNodo(
-  GanadoDao dao,
+  GanadoRepository repository,
   GanadoData animal, {
   required int ancestorDepth,
   required bool buildChildren,
@@ -29,10 +29,10 @@ Future<GanadoNodo> _buildNodo(
   if (ancestorDepth > 0) {
     final futures = await Future.wait([
       animal.madreId != null
-          ? dao.getGanadoByIdOnce(animal.madreId!)
+          ? repository.getGanadoByIdOnce(animal.madreId!)
           : Future.value(),
       animal.padreId != null
-          ? dao.getGanadoByIdOnce(animal.padreId!)
+          ? repository.getGanadoByIdOnce(animal.padreId!)
           : Future.value(),
     ]);
 
@@ -40,14 +40,14 @@ Future<GanadoNodo> _buildNodo(
     final padreData = futures[1];
 
     if (madreData != null && !visited.contains(madreData.id)) {
-      madreNodo = await _buildNodo(dao, madreData,
+      madreNodo = await _buildNodo(repository, madreData,
           ancestorDepth: ancestorDepth - 1,
           buildChildren: false,
           visited: {...visited, madreData.id});
     }
 
     if (padreData != null && !visited.contains(padreData.id)) {
-      padreNodo = await _buildNodo(dao, padreData,
+      padreNodo = await _buildNodo(repository, padreData,
           ancestorDepth: ancestorDepth - 1,
           buildChildren: false,
           visited: {...visited, padreData.id});
@@ -65,11 +65,11 @@ Future<GanadoNodo> _buildNodo(
   }
 
   if (buildChildren) {
-    final crias = await dao.getCriasByMadreId(animal.id);
+    final crias = await repository.getCriasByMadreId(animal.id);
     final filteredCrias =
         crias.where((c) => !visited.contains(c.id)).toList();
     final hijosResults = await Future.wait(
-      filteredCrias.map((c) => _buildNodo(dao, c,
+      filteredCrias.map((c) => _buildNodo(repository, c,
           ancestorDepth: 0,
           buildChildren: true,
           visited: {...visited, c.id})),

@@ -211,7 +211,7 @@ class GanadoRepository {
   Stream<List<Pesaje>> getPesajes(int ganadoId) =>
       _dao.watchPesajesPorAnimal(ganadoId);
 
-  Future<void> agregarPesaje({
+  Future<int> agregarPesaje({
     required int ganadoId,
     required double peso,
     required DateTime fecha,
@@ -228,6 +228,14 @@ class GanadoRepository {
   }
 
   Future<void> eliminarPesaje(int id) => _dao.deletePesaje(id);
+
+  Future<GanadoData?> getGanadoByIdOnce(int id) => _dao.getGanadoByIdOnce(id);
+
+  Future<List<GanadoData>> getCriasByMadreId(int madreId) =>
+      _dao.getCriasByMadreId(madreId);
+
+  Stream<List<GanadoData>> watchCriasByMadreId(int madreId) =>
+      _dao.watchCriasByMadreId(madreId);
 
   Future<void> actualizarPadres({
     required int childId,

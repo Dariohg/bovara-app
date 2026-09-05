@@ -580,7 +580,7 @@ class _AddMovimientoScreenState extends ConsumerState<AddMovimientoScreen> {
     setState(() => _isSaving = true);
 
     try {
-      final dao = ref.read(finanzasRepositoryProvider);
+      final repo = ref.read(finanzasRepositoryProvider);
       final monto = double.tryParse(_montoCtrl.text.replaceAll(',', '.'));
       if (monto == null || monto <= 0) return;
 
@@ -605,9 +605,9 @@ class _AddMovimientoScreenState extends ConsumerState<AddMovimientoScreen> {
       );
 
       if (_isEditing) {
-        await dao.updateMovimiento(companion);
+        await repo.updateMovimiento(companion);
       } else {
-        await dao.insertMovimiento(companion);
+        await repo.insertMovimiento(companion);
       }
 
       if (mounted) {
