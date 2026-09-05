@@ -121,13 +121,14 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                     );
                     final inicio = DateFormat(
                       'dd/MM/yyyy',
+                      'es_MX',
                     ).format(selected.fechaInicio);
                     final estado = selected.estado == 'activa'
                         ? 'En curso'
                         : 'Cerrado';
                     final fin = selected.fechaFin == null
                         ? null
-                        : DateFormat('dd/MM/yyyy').format(selected.fechaFin!);
+                        : DateFormat('dd/MM/yyyy', 'es_MX').format(selected.fechaFin!);
                     return InkWell(
                       onTap: () => _openLactanciasSheet(ref, lactancias),
                       borderRadius: BorderRadius.circular(AppRadius.md),
@@ -372,7 +373,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                       children: [
                         _StatItem(
                           label: 'Promedio',
-                          value: '${promedio.toStringAsFixed(1)} L',
+                          value: '${NumberFormat('#,##0.0', 'es_MX').format(promedio)} L',
                         ),
                         _Divider(),
                         _StatItem(label: 'Días ordeñados', value: '$diasOrde'),
@@ -441,7 +442,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                                     ),
                                   ),
                                   Text(
-                                    DateFormat('dd/MM').format(item.fecha),
+                                    DateFormat('dd/MM', 'es_MX').format(item.fecha),
                                     style: const TextStyle(
                                       fontSize: 11,
                                       color: AppColors.textTertiary,
@@ -544,9 +545,9 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
   }
 
   String _lactanciaRango(Lactancia l) {
-    final start = DateFormat('dd/MM/yyyy').format(l.fechaInicio);
+    final start = DateFormat('dd/MM/yyyy', 'es_MX').format(l.fechaInicio);
     if (l.fechaFin == null) return 'Desde $start';
-    final end = DateFormat('dd/MM/yyyy').format(l.fechaFin!);
+    final end = DateFormat('dd/MM/yyyy', 'es_MX').format(l.fechaFin!);
     return '$start - $end';
   }
 
@@ -765,7 +766,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.calendar_today_outlined, size: 20),
                   title: const Text('Fecha de inicio'),
-                  subtitle: Text(DateFormat('dd/MM/yyyy').format(fecha)),
+                  subtitle: Text(DateFormat('dd/MM/yyyy', 'es_MX').format(fecha)),
                   onTap: () async {
                     final picked = await showDatePicker(
                       context: context,
@@ -886,7 +887,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                 contentPadding: EdgeInsets.zero,
                 leading: const Icon(Icons.event_rounded, size: 20),
                 title: const Text('Fecha de cierre'),
-                subtitle: Text(DateFormat('dd/MM/yyyy').format(fechaCierre)),
+                subtitle: Text(DateFormat('dd/MM/yyyy', 'es_MX').format(fechaCierre)),
                 onTap: () async {
                   final picked = await showDatePicker(
                     context: context,
@@ -980,7 +981,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                       size: 20,
                     ),
                     title: const Text('Fecha'),
-                    subtitle: Text(DateFormat('dd/MM/yyyy').format(fecha)),
+                    subtitle: Text(DateFormat('dd/MM/yyyy', 'es_MX').format(fecha)),
                     trailing: const Icon(
                       Icons.edit_calendar_outlined,
                       size: 20,
@@ -1088,7 +1089,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                       size: 20,
                     ),
                     title: const Text('Fecha'),
-                    subtitle: Text(DateFormat('dd/MM/yyyy').format(fecha)),
+                    subtitle: Text(DateFormat('dd/MM/yyyy', 'es_MX').format(fecha)),
                     trailing: const Icon(
                       Icons.edit_calendar_outlined,
                       size: 20,

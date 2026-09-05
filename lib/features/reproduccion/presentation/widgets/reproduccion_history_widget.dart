@@ -321,7 +321,7 @@ class _CurrentStatusCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 4),
               child: Text(
-                'Revisar de nuevo: ${DateFormat('dd/MM/yyyy').format(status!.fechaSiguienteSugerida!)}',
+                'Revisar de nuevo: ${DateFormat('dd/MM/yyyy', 'es_MX').format(status!.fechaSiguienteSugerida!)}',
                 style: const TextStyle(
                   fontWeight: FontWeight.w600,
                   fontSize: 11,
@@ -370,7 +370,7 @@ class _NoActiveProcessCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.s4),
           if (!canStart && bloqueoHasta != null)
             Text(
-              'Puedes iniciar nuevo proceso desde el ${DateFormat('dd/MM/yyyy').format(bloqueoHasta!)} (descanso posparto).',
+              'Puedes iniciar nuevo proceso desde el ${DateFormat('dd/MM/yyyy', 'es_MX').format(bloqueoHasta!)} (descanso posparto).',
               style: const TextStyle(
                 fontSize: 12,
                 color: AppColors.textTertiary,
@@ -460,7 +460,7 @@ class _ActiveProcessCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.s4),
           Text(
-            'Iniciado: ${DateFormat('dd/MM/yyyy').format(proceso.inicio)}',
+            'Iniciado: ${DateFormat('dd/MM/yyyy', 'es_MX').format(proceso.inicio)}',
             style: const TextStyle(fontSize: 12, color: AppColors.textTertiary),
           ),
           if (pending != null) ...[
@@ -583,8 +583,8 @@ class _ClosedProcessRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final (icon, bg, fg, text) = _visual(proceso.outcome);
     final rango = proceso.fin == null
-        ? DateFormat('dd/MM/yyyy').format(proceso.inicio)
-        : '${DateFormat('dd/MM/yyyy').format(proceso.inicio)} - ${DateFormat('dd/MM/yyyy').format(proceso.fin!)}';
+        ? DateFormat('dd/MM/yyyy', 'es_MX').format(proceso.inicio)
+        : '${DateFormat('dd/MM/yyyy', 'es_MX').format(proceso.inicio)} - ${DateFormat('dd/MM/yyyy', 'es_MX').format(proceso.fin!)}';
 
     return InkWell(
       onTap: onTap,

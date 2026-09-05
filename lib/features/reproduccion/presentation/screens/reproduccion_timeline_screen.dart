@@ -176,8 +176,8 @@ class _ProcessCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final (icon, bg, fg, tag) = _visual(proceso.outcome);
     final rango = proceso.fin == null
-        ? 'Inicio: ${DateFormat('dd/MM/yyyy').format(proceso.inicio)}'
-        : '${DateFormat('dd/MM/yyyy').format(proceso.inicio)} - ${DateFormat('dd/MM/yyyy').format(proceso.fin!)}';
+        ? 'Inicio: ${DateFormat('dd/MM/yyyy', 'es_MX').format(proceso.inicio)}'
+        : '${DateFormat('dd/MM/yyyy', 'es_MX').format(proceso.inicio)} - ${DateFormat('dd/MM/yyyy', 'es_MX').format(proceso.fin!)}';
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -409,7 +409,7 @@ class _ProcessCard extends ConsumerWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(DateFormat('dd/MM/yyyy').format(fecha)),
+                      Text(DateFormat('dd/MM/yyyy', 'es_MX').format(fecha)),
                       const Icon(Icons.calendar_today_rounded, size: 18),
                     ],
                   ),
@@ -506,7 +506,7 @@ class _ProcessCard extends ConsumerWidget {
       builder: (ctx) => AlertDialog(
         title: const Text('Eliminar evento'),
         content: Text(
-          '¿Eliminar "$tipoLabel" del ${DateFormat('dd/MM/yyyy').format(evento.fechaEvento)}?',
+          '¿Eliminar "$tipoLabel" del ${DateFormat('dd/MM/yyyy', 'es_MX').format(evento.fechaEvento)}?',
         ),
         actions: [
           TextButton(
@@ -616,7 +616,7 @@ class _TimelinePhaseRow extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.only(top: 2),
                         child: Text(
-                          DateFormat('dd/MM/yyyy').format(phase.fecha),
+                          DateFormat('dd/MM/yyyy', 'es_MX').format(phase.fecha),
                           style: const TextStyle(
                             fontSize: 11,
                             color: AppColors.textTertiary,

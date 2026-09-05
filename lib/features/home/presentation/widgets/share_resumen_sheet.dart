@@ -42,7 +42,7 @@ class _ShareResumenContentState extends State<_ShareResumenContent> {
   _PeriodType? _loadingPeriod;
 
   String _formatRange(DateTime desde, DateTime hasta) {
-    final fmt = DateFormat('d MMM yyyy', 'es');
+    final fmt = DateFormat('d MMM yyyy', 'es_MX');
     return '${fmt.format(desde)} - ${fmt.format(hasta)}';
   }
 

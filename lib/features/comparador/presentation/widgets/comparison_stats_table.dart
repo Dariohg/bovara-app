@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../core/theme/app_theme.dart';
 import '../../../../features/ganado/domain/ganado_extensions.dart';
@@ -191,14 +192,14 @@ class ComparisonStatsTable extends StatelessWidget {
         'label': 'Peso actual',
         'values': animals.map((a) {
           final peso = a.pesoActual;
-          return peso != null ? '${peso.toStringAsFixed(1)} kg' : 'N/D';
+          return peso != null ? '${NumberFormat('#,##0.0', 'es_MX').format(peso)} kg' : 'N/D';
         }).toList(),
       },
       {
         'label': 'Ganancia diaria prom.',
         'values': animals.map((a) {
           final gdp = _calcularGananciaDiaria(a);
-          return gdp != null ? '${gdp.toStringAsFixed(2)} kg/d' : 'N/D';
+          return gdp != null ? '${NumberFormat('#,##0.00', 'es_MX').format(gdp)} kg/d' : 'N/D';
         }).toList(),
       },
       {

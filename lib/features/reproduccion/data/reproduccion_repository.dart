@@ -203,7 +203,7 @@ class ReproduccionRepository {
           id: ganadoId * 1000 + 100,
           titulo: 'Parto proximo en 7 dias',
           cuerpo:
-              'Prepara el area: parto estimado el ${DateFormat('dd/MM/yyyy').format(fechaParto)}',
+              'Prepara el area: parto estimado el ${DateFormat('dd/MM/yyyy', 'es_MX').format(fechaParto)}',
           fecha: aviso7Dias,
         );
       } catch (_) {

@@ -137,7 +137,7 @@ class _WeightHistoryWidgetState extends ConsumerState<WeightHistoryWidget> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            DateFormat('dd MMM yy').format(current.fecha),
+                            DateFormat('dd MMM yy', 'es_MX').format(current.fecha),
                             style: const TextStyle(
                               fontSize: 11,
                               color: AppColors.textTertiary,
@@ -189,7 +189,7 @@ class _WeightHistoryWidgetState extends ConsumerState<WeightHistoryWidget> {
                                   ),
                                   const SizedBox(width: 2),
                                   Text(
-                                    diff.abs().toStringAsFixed(1),
+                                    NumberFormat('#,##0.0', 'es_MX').format(diff.abs()),
                                     style: TextStyle(
                                       fontSize: 10,
                                       fontWeight: FontWeight.w700,
@@ -324,7 +324,7 @@ class _WeightHistoryWidgetState extends ConsumerState<WeightHistoryWidget> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(DateFormat('dd/MM/yyyy').format(selectedDate)),
+                        Text(DateFormat('dd/MM/yyyy', 'es_MX').format(selectedDate)),
                         const Icon(Icons.calendar_today_rounded, size: 18),
                       ],
                     ),
