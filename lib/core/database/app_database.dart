@@ -842,35 +842,37 @@ class AppDatabase extends _$AppDatabase {
 
       // v26: UNIQUE constraint en ganado_lotes + limpieza de huerfanos
       if (from < 26) {
-        // Eliminar duplicados existentes antes de crear el indice
-        await customStatement(
-          'DELETE FROM ganado_lotes WHERE id NOT IN '
-          '(SELECT MIN(id) FROM ganado_lotes GROUP BY ganado_id, lote_id)',
-        );
-        await customStatement(
-          'CREATE UNIQUE INDEX IF NOT EXISTS ganado_lotes_unique_idx '
-          'ON ganado_lotes (ganado_id, lote_id)',
-        );
-        // Limpieza de registros huerfanos de animales eliminados
-        await customStatement(
-          'DELETE FROM pesajes WHERE ganado_id NOT IN (SELECT id FROM ganado)',
-        );
-        await customStatement(
-          'DELETE FROM eventos_sanitarios WHERE ganado_id NOT IN (SELECT id FROM ganado)',
-        );
-        await customStatement(
-          'DELETE FROM eventos_reproductivos WHERE ganado_id NOT IN (SELECT id FROM ganado)',
-        );
-        await customStatement(
-          'DELETE FROM produccion_leche WHERE ganado_id NOT IN (SELECT id FROM ganado)',
-        );
-        await customStatement(
-          'DELETE FROM ganado_lotes WHERE ganado_id NOT IN (SELECT id FROM ganado)',
-        );
-        await customStatement(
-          'UPDATE movimientos_financieros SET ganado_id = NULL '
-          'WHERE ganado_id IS NOT NULL AND ganado_id NOT IN (SELECT id FROM ganado)',
-        );
+        await transaction(() async {
+          // Eliminar duplicados existentes antes de crear el indice
+          await customStatement(
+            'DELETE FROM ganado_lotes WHERE id NOT IN '
+            '(SELECT MIN(id) FROM ganado_lotes GROUP BY ganado_id, lote_id)',
+          );
+          await customStatement(
+            'CREATE UNIQUE INDEX IF NOT EXISTS ganado_lotes_unique_idx '
+            'ON ganado_lotes (ganado_id, lote_id)',
+          );
+          // Limpieza de registros huerfanos de animales eliminados
+          await customStatement(
+            'DELETE FROM pesajes WHERE ganado_id NOT IN (SELECT id FROM ganado)',
+          );
+          await customStatement(
+            'DELETE FROM eventos_sanitarios WHERE ganado_id NOT IN (SELECT id FROM ganado)',
+          );
+          await customStatement(
+            'DELETE FROM eventos_reproductivos WHERE ganado_id NOT IN (SELECT id FROM ganado)',
+          );
+          await customStatement(
+            'DELETE FROM produccion_leche WHERE ganado_id NOT IN (SELECT id FROM ganado)',
+          );
+          await customStatement(
+            'DELETE FROM ganado_lotes WHERE ganado_id NOT IN (SELECT id FROM ganado)',
+          );
+          await customStatement(
+            'UPDATE movimientos_financieros SET ganado_id = NULL '
+            'WHERE ganado_id IS NOT NULL AND ganado_id NOT IN (SELECT id FROM ganado)',
+          );
+        });
       }
     },
   );

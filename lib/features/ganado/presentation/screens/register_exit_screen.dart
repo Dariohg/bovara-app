@@ -275,7 +275,7 @@ class RegisterExitScreen extends ConsumerWidget {
                                   AutovalidateMode.onUserInteraction,
                               validator: (v) {
                                 final n = double.tryParse(v ?? '');
-                                if (n == null || n < 0 || n > 9999999) {
+                                if (n == null || n <= 0 || n > 9999999) {
                                   return 'Precio inválido';
                                 }
                                 return null;
@@ -335,7 +335,7 @@ class RegisterExitScreen extends ConsumerWidget {
                         autovalidateMode: AutovalidateMode.onUserInteraction,
                         validator: (v) {
                           final n = double.tryParse(v ?? '');
-                          if (n == null || n < 0 || n > 9999999) {
+                          if (n == null || n <= 0 || n > 9999999) {
                             return 'Precio inválido';
                           }
                           return null;
@@ -447,8 +447,9 @@ class RegisterExitScreen extends ConsumerWidget {
                   const SizedBox(height: AppSpacing.s16),
                   TextFormField(
                     maxLines: 3,
+                    maxLength: 500,
                     textCapitalization: TextCapitalization.sentences,
-                    decoration: _field('Observaciones Generales'),
+                    decoration: _field('Observaciones Generales').copyWith(counterText: ''),
                     onChanged: notifier.setObservaciones,
                   ),
                 ],
