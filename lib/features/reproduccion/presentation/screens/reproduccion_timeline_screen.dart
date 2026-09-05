@@ -55,12 +55,12 @@ class _ReproduccionTimelineScreenState
         ),
       ),
       body: eventosAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => Center(child: Semantics(label: 'Cargando', child: CircularProgressIndicator())),
         error: (_, __) =>
             const Center(child: Text('Error al cargar historial')),
         data: (eventos) {
           return criasAsync.when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => Center(child: Semantics(label: 'Cargando', child: CircularProgressIndicator())),
             error: (_, __) =>
                 const Center(child: Text('Error al cargar crias')),
             data: (crias) {

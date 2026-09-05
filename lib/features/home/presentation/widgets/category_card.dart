@@ -54,19 +54,22 @@ class _CategoryCardState extends State<CategoryCard>
   Widget build(BuildContext context) {
     final color = _typeColor;
 
-    return GestureDetector(
-      onTapDown: (_) {
-        HapticFeedback.lightImpact();
-        _ctrl.animateWith(SpringSimulation(_spring, 0, 1, 10));
-      },
-      onTapUp: (_) {
-        _ctrl.animateWith(SpringSimulation(_spring, 1, 0, -5));
-        final extra = (widget.category?.isEmpty ?? true) ? null : widget.category;
-        context.push(Routes.ganadoList, extra: extra);
-      },
-      onTapCancel: () =>
-          _ctrl.animateWith(SpringSimulation(_spring, 1, 0, 0)),
-      child: AnimatedBuilder(
+    return Semantics(
+      label: '${widget.title}, ${widget.count} animales',
+      button: true,
+      child: GestureDetector(
+        onTapDown: (_) {
+          HapticFeedback.lightImpact();
+          _ctrl.animateWith(SpringSimulation(_spring, 0, 1, 10));
+        },
+        onTapUp: (_) {
+          _ctrl.animateWith(SpringSimulation(_spring, 1, 0, -5));
+          final extra = (widget.category?.isEmpty ?? true) ? null : widget.category;
+          context.push(Routes.ganadoList, extra: extra);
+        },
+        onTapCancel: () =>
+            _ctrl.animateWith(SpringSimulation(_spring, 1, 0, 0)),
+        child: AnimatedBuilder(
         animation: _ctrl,
         builder: (_, child) => Transform.scale(
           scale: 1.0 - (_ctrl.value * 0.04),
@@ -124,6 +127,7 @@ class _CategoryCardState extends State<CategoryCard>
             ],
           ),
         ),
+      ),
       ),
     );
   }

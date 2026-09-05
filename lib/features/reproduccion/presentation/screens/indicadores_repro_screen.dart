@@ -31,6 +31,7 @@ class IndicadoresReproScreen extends ConsumerWidget {
         elevation: 0,
         surfaceTintColor: Colors.transparent,
         leading: IconButton(
+          tooltip: 'Regresar',
           icon: const Icon(
             Icons.arrow_back_rounded,
             color: AppColors.textPrimary,

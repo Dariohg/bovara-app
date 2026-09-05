@@ -39,6 +39,7 @@ class HistorialScreen extends ConsumerWidget {
           ),
         ),
         leading: IconButton(
+          tooltip: 'Regresar',
           icon: const Icon(Icons.arrow_back_rounded, color: AppColors.textPrimary),
           onPressed: () => context.pop(),
         ),
@@ -94,7 +95,7 @@ class HistorialScreen extends ConsumerWidget {
           // ── List ──────────────────────────────────────────────────────
           Expanded(
             child: isLoading
-                ? const Center(child: CircularProgressIndicator())
+                ? Center(child: Semantics(label: 'Cargando', child: CircularProgressIndicator()))
                 : items.isEmpty
                     ? _buildEmpty()
                     : ListView.separated(

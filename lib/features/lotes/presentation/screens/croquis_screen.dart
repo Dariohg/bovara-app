@@ -50,6 +50,7 @@ class _CroquisScreenState extends ConsumerState<CroquisScreen> {
           ),
         ),
         leading: IconButton(
+          tooltip: 'Regresar',
           icon: const Icon(Icons.arrow_back_rounded,
               color: AppColors.textPrimary),
           onPressed: () => context.pop(),

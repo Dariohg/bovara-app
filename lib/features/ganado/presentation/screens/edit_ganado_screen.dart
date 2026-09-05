@@ -195,9 +195,9 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
     });
 
     return ganadoAsync.when(
-      loading: () => const Scaffold(
+      loading: () => Scaffold(
         backgroundColor: AppColors.bg,
-        body: Center(child: CircularProgressIndicator(color: AppColors.accent)),
+        body: Center(child: Semantics(label: 'Cargando', child: CircularProgressIndicator(color: AppColors.accent))),
       ),
       error: (_, __) => const Scaffold(
         backgroundColor: AppColors.bg,
@@ -234,6 +234,7 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
               ),
             ),
             leading: IconButton(
+              tooltip: 'Regresar',
               icon: const Icon(Icons.arrow_back_rounded, color: AppColors.textPrimary),
               onPressed: () => context.pop(),
             ),
@@ -241,12 +242,15 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
               Padding(
                 padding: const EdgeInsets.only(right: 12),
                 child: state.isLoading
-                    ? const SizedBox(
+                    ? SizedBox(
                         width: 20,
                         height: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: AppColors.accent,
+                        child: Semantics(
+                          label: 'Cargando',
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: AppColors.accent,
+                          ),
                         ),
                       )
                     : ScaleTransition(

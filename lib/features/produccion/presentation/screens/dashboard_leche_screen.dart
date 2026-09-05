@@ -30,6 +30,7 @@ class DashboardLecheScreen extends ConsumerWidget {
         elevation: 0,
         scrolledUnderElevation: 0,
         leading: IconButton(
+          tooltip: 'Regresar',
           icon: const Icon(Icons.arrow_back_rounded, color: AppColors.textPrimary),
           onPressed: () => Navigator.of(context).pop(),
         ),
@@ -55,10 +56,13 @@ class DashboardLecheScreen extends ConsumerWidget {
           // Content
           Expanded(
             child: dataAsync.when(
-              loading: () => const Center(
-                child: CircularProgressIndicator(
-                  color: AppColors.info,
-                  strokeWidth: 2,
+              loading: () => Center(
+                child: Semantics(
+                  label: 'Cargando',
+                  child: CircularProgressIndicator(
+                    color: AppColors.info,
+                    strokeWidth: 2,
+                  ),
                 ),
               ),
               error: (err, _) => Center(

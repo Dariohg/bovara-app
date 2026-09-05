@@ -132,6 +132,7 @@ class _AddReproduccionEventScreenState extends ConsumerState<AddReproduccionEven
         title: const Text('Registro Reproductivo',
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
         leading: IconButton(
+          tooltip: 'Regresar',
           icon: const Icon(Icons.arrow_back_rounded, color: AppColors.textPrimary),
           onPressed: () => context.pop(),
         ),
@@ -330,8 +331,8 @@ class _AddReproduccionEventScreenState extends ConsumerState<AddReproduccionEven
                       ],
                     ),
                     child: _isLoading
-                        ? const Center(child: SizedBox(width: 22, height: 22,
-                            child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.5)))
+                        ? Center(child: SizedBox(width: 22, height: 22,
+                            child: Semantics(label: 'Cargando', child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.5))))
                         : const Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [

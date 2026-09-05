@@ -32,6 +32,7 @@ class FullScreenImageDialog extends StatelessWidget {
               child: Image.file(
                 File(imagePath),
                 fit: BoxFit.contain,
+                semanticLabel: 'Foto del animal',
               ),
             ),
           ),

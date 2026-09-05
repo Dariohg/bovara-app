@@ -322,13 +322,16 @@ class _GanadoListScreenState extends ConsumerState<GanadoListScreen> {
         if (index == 0) {
           return Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-            child: Text(
-              '${results.length} resultado${results.length == 1 ? '' : 's'}',
-              style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
-                color: AppColors.textTertiary,
-                letterSpacing: 0.4,
+            child: Semantics(
+              liveRegion: true,
+              child: Text(
+                '${results.length} resultado${results.length == 1 ? '' : 's'}',
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.textTertiary,
+                  letterSpacing: 0.4,
+                ),
               ),
             ),
           );

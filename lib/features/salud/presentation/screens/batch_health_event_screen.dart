@@ -106,6 +106,7 @@ class _BatchHealthEventScreenState
           ),
         ),
         leading: IconButton(
+          tooltip: _step == 1 ? 'Cerrar' : 'Regresar',
           icon: Icon(
             _step == 1 ? Icons.close_rounded : Icons.arrow_back_rounded,
             color: AppColors.textPrimary,
@@ -940,12 +941,15 @@ class _BatchBottomBar extends ConsumerWidget {
                   ),
                 ),
                 child: isLoading
-                    ? const SizedBox(
+                    ? SizedBox(
                         width: 20,
                         height: 20,
-                        child: CircularProgressIndicator(
-                          color: Colors.white,
-                          strokeWidth: 2.5,
+                        child: Semantics(
+                          label: 'Cargando',
+                          child: CircularProgressIndicator(
+                            color: Colors.white,
+                            strokeWidth: 2.5,
+                          ),
                         ),
                       )
                     : Text(

@@ -55,6 +55,7 @@ class _VaccineDatesScreenState extends ConsumerState<VaccineDatesScreen> {
           overflow: TextOverflow.ellipsis,
         ),
         leading: IconButton(
+          tooltip: 'Regresar',
           icon: const Icon(Icons.arrow_back_rounded, color: kVrPrimary),
           onPressed: () => Navigator.of(context).pop(),
         ),
@@ -64,8 +65,8 @@ class _VaccineDatesScreenState extends ConsumerState<VaccineDatesScreen> {
         ),
       ),
       body: datesAsync.when(
-        loading: () => const Center(
-          child: CircularProgressIndicator(color: kVrAccent, strokeWidth: 2),
+        loading: () => Center(
+          child: Semantics(label: 'Cargando', child: CircularProgressIndicator(color: kVrAccent, strokeWidth: 2)),
         ),
         error: (_, __) =>
             const Center(child: Text('Ocurrió un error. Intenta de nuevo.')),

@@ -36,6 +36,7 @@ class MilkChartScreen extends ConsumerWidget {
           ),
         ),
         leading: IconButton(
+          tooltip: 'Regresar',
           icon: const Icon(Icons.arrow_back_rounded, color: AppColors.textPrimary),
           onPressed: () => Navigator.of(context).pop(),
         ),
@@ -160,10 +161,13 @@ class MilkChartScreen extends ConsumerWidget {
                     registros: lactanciaData.registrosCiclo,
                   );
                 },
-                loading: () => const Center(
-                  child: CircularProgressIndicator(
-                    color: AppColors.tipoToro,
-                    strokeWidth: 2,
+                loading: () => Center(
+                  child: Semantics(
+                    label: 'Cargando',
+                    child: CircularProgressIndicator(
+                      color: AppColors.tipoToro,
+                      strokeWidth: 2,
+                    ),
                   ),
                 ),
                 error: (_, __) => const Center(

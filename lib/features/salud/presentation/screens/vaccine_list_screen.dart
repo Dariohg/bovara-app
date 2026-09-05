@@ -126,8 +126,8 @@ class _ProductListState extends ConsumerState<_ProductList> {
     final icon = kVrTipoIcons[tipoFilter] ?? Icons.medical_services_outlined;
 
     return listAsync.when(
-      loading: () => const Center(
-        child: CircularProgressIndicator(color: kVrAccent, strokeWidth: 2),
+      loading: () => Center(
+        child: Semantics(label: 'Cargando', child: CircularProgressIndicator(color: kVrAccent, strokeWidth: 2)),
       ),
       error: (_, __) =>
           const Center(child: Text('Ocurrió un error. Intenta de nuevo.')),
@@ -741,7 +741,7 @@ class _LoteDetailScreen extends ConsumerWidget {
         ),
       ),
       body: animalsAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => Center(child: Semantics(label: 'Cargando', child: CircularProgressIndicator())),
         error: (_, __) =>
             const Center(child: Text('No se pudo cargar el detalle del lote')),
         data: (animales) {

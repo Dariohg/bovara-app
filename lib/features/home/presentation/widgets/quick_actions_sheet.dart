@@ -461,12 +461,15 @@ class _QuickPesoContentState extends ConsumerState<_QuickPesoContent> {
                   elevation: 0,
                 ),
                 child: _isSaving
-                    ? const SizedBox(
+                    ? SizedBox(
                         width: 22,
                         height: 22,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2.5,
-                          color: Colors.white,
+                        child: Semantics(
+                          label: 'Cargando',
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2.5,
+                            color: Colors.white,
+                          ),
                         ),
                       )
                     : const Text(
@@ -845,12 +848,15 @@ class _QuickNotaContentState extends ConsumerState<_QuickNotaContent> {
                   elevation: 0,
                 ),
                 child: _isSaving
-                    ? const SizedBox(
+                    ? SizedBox(
                         width: 22,
                         height: 22,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2.5,
-                          color: Colors.white,
+                        child: Semantics(
+                          label: 'Cargando',
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2.5,
+                            color: Colors.white,
+                          ),
                         ),
                       )
                     : const Text(
