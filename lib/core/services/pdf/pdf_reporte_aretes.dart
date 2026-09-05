@@ -41,7 +41,7 @@ Future<void> generarReporteEstadoAretes(List<GanadoData> ganadoList) async {
             children: [
               pw.Text('Reporte de Identificación (Aretes)',
                   style: pw.TextStyle(fontSize: 22, fontWeight: pw.FontWeight.bold, color: kPrimary)),
-              pw.Text(DateFormat('dd/MM/yyyy').format(DateTime.now()),
+              pw.Text(DateFormat('dd/MM/yyyy', 'es_MX').format(DateTime.now()),
                   style: const pw.TextStyle(fontSize: 12, color: PdfColors.grey700)),
             ],
           ),

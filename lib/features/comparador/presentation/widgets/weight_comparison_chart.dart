@@ -335,7 +335,7 @@ class WeightComparisonChart extends StatelessWidget {
                 return Padding(
                   padding: const EdgeInsets.only(top: 10),
                   child: Text(
-                    DateFormat('d MMM').format(date),
+                    DateFormat('d MMM', 'es_MX').format(date),
                     style: const TextStyle(
                       color: AppColors.textMuted,
                       fontSize: 10,
@@ -403,7 +403,7 @@ class WeightComparisonChart extends StatelessWidget {
                     : '';
 
                 return LineTooltipItem(
-                  '${spot.y.toStringAsFixed(1)} kg',
+                  '${NumberFormat('#,##0.0', 'es_MX').format(spot.y)} kg',
                   TextStyle(
                     color: color,
                     fontWeight: FontWeight.bold,

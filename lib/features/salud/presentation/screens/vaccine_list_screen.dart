@@ -411,6 +411,7 @@ class _ProductListState extends ConsumerState<_ProductList> {
                                         child: Text(
                                           DateFormat(
                                             'dd/MM/yyyy',
+                                            'es_MX',
                                           ).format(fecha),
                                         ),
                                       ),
@@ -456,6 +457,7 @@ class _ProductListState extends ConsumerState<_ProductList> {
                                               ? 'Sin recordatorio'
                                               : DateFormat(
                                                   'dd/MM/yyyy',
+                                                  'es_MX',
                                                 ).format(proxima!),
                                         ),
                                       ),
@@ -680,7 +682,7 @@ class _LoteTile extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    '${DateFormat('dd/MM/yyyy').format(lote.fecha)} • ${lote.totalAnimales} animales',
+                    '${DateFormat('dd/MM/yyyy', 'es_MX').format(lote.fecha)} • ${lote.totalAnimales} animales',
                     style: const TextStyle(fontSize: 12, color: kVrSec),
                   ),
                   if ((lote.dosis ?? '').trim().isNotEmpty ||
@@ -690,7 +692,7 @@ class _LoteTile extends StatelessWidget {
                         if ((lote.dosis ?? '').trim().isNotEmpty)
                           'Dosis: ${lote.dosis} ml',
                         if (lote.proximaDosis != null)
-                          'Próxima: ${DateFormat('dd/MM/yyyy').format(lote.proximaDosis!)}',
+                          'Próxima: ${DateFormat('dd/MM/yyyy', 'es_MX').format(lote.proximaDosis!)}',
                       ].join(' • '),
                       style: const TextStyle(fontSize: 11, color: kVrMuted),
                     ),
@@ -830,7 +832,7 @@ class _LoteSummaryCard extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    '${lote.tipo} • ${DateFormat('dd/MM/yyyy').format(lote.fecha)}',
+                    '${lote.tipo} • ${DateFormat('dd/MM/yyyy', 'es_MX').format(lote.fecha)}',
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
@@ -858,7 +860,7 @@ class _LoteSummaryCard extends StatelessWidget {
                 Text(
                   lote.proximaDosis == null
                       ? 'Sin próxima dosis'
-                      : 'Próxima dosis: ${DateFormat('dd/MM/yyyy').format(lote.proximaDosis!)}',
+                      : 'Próxima dosis: ${DateFormat('dd/MM/yyyy', 'es_MX').format(lote.proximaDosis!)}',
                   style: const TextStyle(fontSize: 12, color: kVrSec),
                 ),
                 if ((lote.observaciones ?? '').trim().isNotEmpty)

@@ -494,7 +494,7 @@ class _InfoSection extends StatelessWidget {
           _InfoRow(
             icon: Icons.calendar_today_rounded,
             label: 'Creacion',
-            value: DateFormat('dd/MM/yyyy').format(lote.fechaCreacion),
+            value: DateFormat('dd/MM/yyyy', 'es_MX').format(lote.fechaCreacion),
           ),
           if (lote.notas != null && lote.notas!.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.s8),

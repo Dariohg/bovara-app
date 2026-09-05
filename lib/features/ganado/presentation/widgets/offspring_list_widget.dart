@@ -245,6 +245,7 @@ class OffspringListWidget extends StatelessWidget {
                             child: Text(
                               DateFormat(
                                 'dd/MM/yy',
+                                'es_MX',
                               ).format(cria.fechaNacimiento!),
                               style: const TextStyle(
                                 fontSize: 11,

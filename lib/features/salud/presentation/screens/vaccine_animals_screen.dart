@@ -60,7 +60,7 @@ class _VaccineAnimalsScreenState extends ConsumerState<VaccineAnimalsScreen> {
               overflow: TextOverflow.ellipsis,
             ),
             Text(
-              DateFormat('dd/MM/yyyy').format(widget.fecha),
+              DateFormat('dd/MM/yyyy', 'es_MX').format(widget.fecha),
               style: const TextStyle(
                 fontSize: 12,
                 color: kVrSec,

@@ -152,7 +152,7 @@ class BackupService {
         'checksum': exportChecksum,
       };
 
-      final timestamp = DateFormat('yyyyMMdd').format(DateTime.now());
+      final timestamp = DateFormat('yyyyMMdd', 'es_MX').format(DateTime.now());
       final zipName = 'bovara_hato_$timestamp.bovara';
 
       // Build in system temp (always writable, no permission needed)
@@ -340,7 +340,7 @@ class BackupService {
 
       final identifier = (animal.nombre ?? animal.numeroArete ?? 'animal')
           .replaceAll(RegExp(r'[^a-zA-Z0-9_\-]'), '_');
-      final timestamp = DateFormat('yyyyMMdd').format(DateTime.now());
+      final timestamp = DateFormat('yyyyMMdd', 'es_MX').format(DateTime.now());
       final zipName = 'bovara_animal_${identifier}_$timestamp.bovara';
       final tempDir = await getTemporaryDirectory();
       final zipPath = p.join(tempDir.path, zipName);
@@ -455,7 +455,7 @@ class BackupService {
       final fileSize = await File(filePath).length();
       if (fileSize > 500 * 1024 * 1024) {
         throw Exception(
-          'El archivo es demasiado grande (${(fileSize / 1024 / 1024).toStringAsFixed(0)} MB). '
+          'El archivo es demasiado grande (${NumberFormat('#,##0', 'es_MX').format(fileSize / 1024 / 1024)} MB). '
           'Máximo permitido: 500 MB.',
         );
       }
@@ -563,7 +563,7 @@ class BackupService {
   ) async {
     final totalAnimales = manifest?['totalAnimales'] as int? ?? 0;
     final fechaStr = manifest?['fecha'] != null
-        ? DateFormat('dd/MM/yyyy HH:mm').format(_parseDate(manifest!['fecha']))
+        ? DateFormat('dd/MM/yyyy HH:mm', 'es_MX').format(_parseDate(manifest!['fecha']))
         : 'Desconocida';
 
     final opcion = await showDialog<String>(

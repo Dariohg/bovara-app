@@ -227,7 +227,7 @@ class MilkChartScreen extends ConsumerWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(DateFormat('dd/MM/yyyy').format(fecha)),
+                      Text(DateFormat('dd/MM/yyyy', 'es_MX').format(fecha)),
                       const Icon(Icons.calendar_today_rounded, size: 18),
                     ],
                   ),

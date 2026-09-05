@@ -23,7 +23,7 @@ class AutoBitacoraLogger {
 
     final animal = await _db.ganadoDao.getGanadoByIdOnce(ganadoId);
     final tag = _animalTag(ganadoId, animal);
-    final fechaLabel = DateFormat('dd/MM/yyyy').format(fechaEvento);
+    final fechaLabel = DateFormat('dd/MM/yyyy', 'es_MX').format(fechaEvento);
     final note = StringBuffer()
       ..writeln(tag)
       ..writeln('Fecha: $fechaLabel');
@@ -66,7 +66,7 @@ class AutoBitacoraLogger {
         .map((id) => _animalTag(id, byId[id]))
         .toList(growable: false);
     final extra = normalizedIds.length - tags.length;
-    final fechaLabel = DateFormat('dd/MM/yyyy').format(fechaEvento);
+    final fechaLabel = DateFormat('dd/MM/yyyy', 'es_MX').format(fechaEvento);
     final pendientesOriginales = (ganadoIdsPendientesOriginales ?? ganadoIds)
         .toSet();
     final aplicados = normalizedIds.toSet();
@@ -154,7 +154,7 @@ class AutoBitacoraLogger {
   }) async {
     final animal = await _db.ganadoDao.getGanadoByIdOnce(ganadoId);
     final tag = _animalTag(ganadoId, animal);
-    final fechaLabel = DateFormat('dd/MM/yyyy').format(fechaEvento);
+    final fechaLabel = DateFormat('dd/MM/yyyy', 'es_MX').format(fechaEvento);
     final tipo = tipoEvento.toLowerCase();
 
     final note = StringBuffer()
@@ -168,7 +168,7 @@ class AutoBitacoraLogger {
         note.writeln('Tipo de venta: ${tipoVenta!.trim()}');
       }
       if (precioTotal != null) {
-        note.writeln('Monto: ${precioTotal.toStringAsFixed(2)}');
+        note.writeln('Monto: ${NumberFormat('#,##0.00', 'es_MX').format(precioTotal)}');
       }
       if ((comprador ?? '').trim().isNotEmpty) {
         note.writeln('Comprador: ${comprador!.trim()}');

@@ -138,7 +138,7 @@ class _IndicadoresBody extends StatelessWidget {
               Expanded(
                 child: _KpiCard(
                   label: 'Tasa de concepcion',
-                  value: data.tasaConcepcion.toStringAsFixed(1),
+                  value: NumberFormat('#,##0.0', 'es_MX').format(data.tasaConcepcion),
                   suffix: '%',
                   valueColor: _colorForConcepcion(data.tasaConcepcion),
                   badgeText: _badgeTextConcepcion(data.tasaConcepcion),
@@ -150,7 +150,7 @@ class _IndicadoresBody extends StatelessWidget {
                 child: _KpiCard(
                   label: 'Dias abiertos prom.',
                   value: data.diasAbiertosPromedio > 0
-                      ? data.diasAbiertosPromedio.toStringAsFixed(0)
+                      ? NumberFormat('#,##0', 'es_MX').format(data.diasAbiertosPromedio)
                       : '--',
                   suffix: data.diasAbiertosPromedio > 0 ? ' d' : null,
                   valueColor:
@@ -170,7 +170,7 @@ class _IndicadoresBody extends StatelessWidget {
                 child: _KpiCard(
                   label: 'Intervalo entre partos',
                   value: data.intervaloEntrePartos > 0
-                      ? data.intervaloEntrePartos.toStringAsFixed(0)
+                      ? NumberFormat('#,##0', 'es_MX').format(data.intervaloEntrePartos)
                       : '--',
                   suffix: data.intervaloEntrePartos > 0 ? ' d' : null,
                   valueColor: _colorForIEP(data.intervaloEntrePartos),
@@ -182,7 +182,7 @@ class _IndicadoresBody extends StatelessWidget {
               Expanded(
                 child: _KpiCard(
                   label: 'Tasa de abortos',
-                  value: data.tasaAbortos.toStringAsFixed(1),
+                  value: NumberFormat('#,##0.0', 'es_MX').format(data.tasaAbortos),
                   suffix: '%',
                   valueColor: _colorForAbortos(data.tasaAbortos),
                   badgeText: _badgeTextAbortos(data.tasaAbortos),
@@ -219,7 +219,7 @@ class _IndicadoresBody extends StatelessWidget {
                 child: _MiniStatCard(
                   label: 'Serv/concep.',
                   value: data.serviciosPorConcepcion > 0
-                      ? data.serviciosPorConcepcion.toStringAsFixed(1)
+                      ? NumberFormat('#,##0.0', 'es_MX').format(data.serviciosPorConcepcion)
                       : '--',
                   color: AppColors.info,
                 ),
@@ -526,7 +526,7 @@ class _ProximoPartoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fmt = DateFormat('dd/MM/yyyy');
+    final fmt = DateFormat('dd/MM/yyyy', 'es_MX');
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),

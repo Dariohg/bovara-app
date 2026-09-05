@@ -77,7 +77,7 @@ class WeightChartWidget extends StatelessWidget {
                     const Icon(Icons.trending_up, size: 16, color: mainColor),
                     const SizedBox(width: AppSpacing.s4),
                     Text(
-                      '${(sorted.last.peso - sorted.first.peso).toStringAsFixed(1)} kg',
+                      '${NumberFormat('#,##0.0', 'es_MX').format(sorted.last.peso - sorted.first.peso)} kg',
                       style: const TextStyle(color: mainColor, fontWeight: FontWeight.bold, fontSize: 12),
                     ),
                   ],
@@ -120,7 +120,7 @@ class WeightChartWidget extends StatelessWidget {
                             return Padding(
                               padding: const EdgeInsets.only(top: 10.0),
                               child: Text(
-                                DateFormat('d MMM').format(sorted[index].fecha),
+                                DateFormat('d MMM', 'es_MX').format(sorted[index].fecha),
                                 style: const TextStyle(color: AppColors.textMuted, fontSize: 11, fontWeight: FontWeight.w500),
                               ),
                             );
@@ -194,7 +194,7 @@ class WeightChartWidget extends StatelessWidget {
                           const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14),
                           children: [
                             TextSpan(
-                              text: DateFormat('dd MMMM yyyy').format(data.fecha),
+                              text: DateFormat('dd MMMM yyyy', 'es_MX').format(data.fecha),
                               style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 10, fontWeight: FontWeight.normal),
                             ),
                           ],

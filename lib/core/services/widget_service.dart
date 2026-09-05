@@ -1,4 +1,5 @@
 import 'package:home_widget/home_widget.dart';
+import 'package:intl/intl.dart';
 import '../database/app_database.dart';
 
 class WidgetService {
@@ -96,20 +97,6 @@ class WidgetService {
 
   static String _formatDate(DateTime dt) {
     // formato: "22 ago 14:30"
-    const meses = [
-      'ene',
-      'feb',
-      'mar',
-      'abr',
-      'may',
-      'jun',
-      'jul',
-      'ago',
-      'sep',
-      'oct',
-      'nov',
-      'dic',
-    ];
-    return '${dt.day} ${meses[dt.month - 1]} ${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}';
+    return DateFormat('d MMM HH:mm', 'es_MX').format(dt);
   }
 }

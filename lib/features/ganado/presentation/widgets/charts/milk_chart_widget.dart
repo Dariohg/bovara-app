@@ -105,7 +105,7 @@ class _MilkChartWidgetState extends State<MilkChartWidget> {
                     ),
                   ),
                   Text(
-                    'Promedio diario: ${promedioDiario.toStringAsFixed(1)} L',
+                    'Promedio diario: ${NumberFormat('#,##0.0', 'es_MX').format(promedioDiario)} L',
                     style: const TextStyle(
                       fontSize: 13,
                       color: AppColors.textTertiary,
@@ -141,7 +141,7 @@ class _MilkChartWidgetState extends State<MilkChartWidget> {
                     ),
                     const SizedBox(width: AppSpacing.s4),
                     Text(
-                      'Máx visible: ${maxVisible.toStringAsFixed(1)} L',
+                      'Máx visible: ${NumberFormat('#,##0.0', 'es_MX').format(maxVisible)} L',
                       style: const TextStyle(
                         color: AppColors.tipoToro,
                         fontWeight: FontWeight.bold,
@@ -212,7 +212,7 @@ class _MilkChartWidgetState extends State<MilkChartWidget> {
                         return Padding(
                           padding: const EdgeInsets.only(top: 8),
                           child: Text(
-                            DateFormat('d/M').format(item.fechaFin),
+                            DateFormat('d/M', 'es_MX').format(item.fechaFin),
                             style: const TextStyle(
                               color: AppColors.textMuted,
                               fontSize: 10,
@@ -273,8 +273,8 @@ class _MilkChartWidgetState extends State<MilkChartWidget> {
                         final point = displaySeries[index];
 
                         final title = point.isGrouped
-                            ? '${point.valueLitros.toStringAsFixed(1)} L prom.'
-                            : '${point.valueLitros.toStringAsFixed(1)} L';
+                            ? '${NumberFormat('#,##0.0', 'es_MX').format(point.valueLitros)} L prom.'
+                            : '${NumberFormat('#,##0.0', 'es_MX').format(point.valueLitros)} L';
                         final subtitle = _tooltipSubtitle(point, _mode);
 
                         return LineTooltipItem(
@@ -442,11 +442,11 @@ List<_ChartPoint> _bucketSeries(List<_ChartPoint> points, int maxPoints) {
 }
 
 String _tooltipSubtitle(_ChartPoint point, _MilkChartDetailMode mode) {
-  final start = DateFormat('d MMM', 'es').format(point.fechaInicio);
-  final end = DateFormat('d MMM', 'es').format(point.fechaFin);
+  final start = DateFormat('d MMM', 'es_MX').format(point.fechaInicio);
+  final end = DateFormat('d MMM', 'es_MX').format(point.fechaFin);
 
   if (!point.isGrouped) {
-    return DateFormat('EEEE d MMM', 'es').format(point.fechaInicio);
+    return DateFormat('EEEE d MMM', 'es_MX').format(point.fechaInicio);
   }
 
   switch (mode) {

@@ -430,7 +430,7 @@ class RegisterExitScreen extends ConsumerWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            DateFormat('dd/MM/yyyy').format(state.fechaEvento),
+                            DateFormat('dd/MM/yyyy', 'es_MX').format(state.fechaEvento),
                             style: const TextStyle(
                               fontSize: 14,
                               color: AppColors.textPrimary,

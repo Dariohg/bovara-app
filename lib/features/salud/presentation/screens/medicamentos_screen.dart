@@ -439,7 +439,7 @@ class _MedicamentoTile extends StatelessWidget {
                     ),
                     const SizedBox(width: AppSpacing.s4),
                     Text(
-                      'Registrado: ${DateFormat('dd MMM yyyy').format(med.fechaRegistro)}',
+                      'Registrado: ${DateFormat('dd MMM yyyy', 'es_MX').format(med.fechaRegistro)}',
                       style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
                     ),
                   ],

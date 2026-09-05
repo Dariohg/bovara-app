@@ -351,7 +351,7 @@ class _HealthCard extends StatelessWidget {
 
           // ── Fecha ──────────────────────────────────────────────
           Text(
-            DateFormat('d MMM yyyy').format(evento.fecha),
+            DateFormat('d MMM yyyy', 'es_MX').format(evento.fecha),
             style: const TextStyle(
               fontSize: 10,
               color: AppColors.textMuted,

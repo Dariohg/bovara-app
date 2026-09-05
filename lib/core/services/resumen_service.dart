@@ -235,7 +235,7 @@ class ResumenService {
   // ── Text summary (WhatsApp-friendly) ─────────────────────────────────────
 
   String generateText(ResumenData data) {
-    final df = DateFormat('dd/MM/yyyy');
+    final df = DateFormat('dd/MM/yyyy', 'es_MX');
     final nf = NumberFormat('#,##0.0', 'es_MX');
     final moneyFmt = NumberFormat('\$#,##0.00', 'es_MX');
 
@@ -321,10 +321,10 @@ class ResumenService {
   // ── PDF summary ──────────────────────────────────────────────────────────
 
   Future<String> generatePdf(ResumenData data) async {
-    final df = DateFormat('dd/MM/yyyy');
+    final df = DateFormat('dd/MM/yyyy', 'es_MX');
     final nf = NumberFormat('#,##0.0', 'es_MX');
     final moneyFmt = NumberFormat('\$#,##0.00', 'es_MX');
-    final dateStr = DateFormat('dd/MM/yyyy HH:mm').format(DateTime.now());
+    final dateStr = DateFormat('dd/MM/yyyy HH:mm', 'es_MX').format(DateTime.now());
 
     final doc = pw.Document();
 
@@ -474,7 +474,7 @@ class ResumenService {
     );
 
     final fileName =
-        'Bovara_Resumen_${DateFormat('yyyyMMdd').format(data.desde)}_${DateFormat('yyyyMMdd').format(data.hasta)}.pdf';
+        'Bovara_Resumen_${DateFormat('yyyyMMdd', 'es_MX').format(data.desde)}_${DateFormat('yyyyMMdd', 'es_MX').format(data.hasta)}.pdf';
     return savePdf(doc, fileName);
   }
 

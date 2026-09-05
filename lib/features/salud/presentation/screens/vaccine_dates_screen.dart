@@ -163,7 +163,7 @@ class _VaccineDatesScreenState extends ConsumerState<VaccineDatesScreen> {
                               child: Text(
                                 DateFormat(
                                   'EEEE d \'de\' MMMM yyyy',
-                                  'es',
+                                  'es_MX',
                                 ).format(date),
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w600,

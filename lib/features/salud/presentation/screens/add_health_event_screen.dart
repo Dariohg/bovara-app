@@ -401,7 +401,7 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                                 children: [
                                   Expanded(
                                     child: Text(
-                                      DateFormat('dd/MM/yyyy').format(_fecha),
+                                      DateFormat('dd/MM/yyyy', 'es_MX').format(_fecha),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
@@ -457,6 +457,7 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                                       _proximaDosis != null
                                           ? DateFormat(
                                               'dd/MM/yyyy',
+                                              'es_MX',
                                             ).format(_proximaDosis!)
                                           : 'Sin recordatorio',
                                       maxLines: 1,

@@ -341,7 +341,7 @@ class MilkComparisonChart extends StatelessWidget {
                 return Padding(
                   padding: const EdgeInsets.only(top: 10),
                   child: Text(
-                    DateFormat('d MMM').format(date),
+                    DateFormat('d MMM', 'es_MX').format(date),
                     style: const TextStyle(
                       color: AppColors.textMuted,
                       fontSize: 10,
@@ -362,7 +362,7 @@ class MilkComparisonChart extends StatelessWidget {
                   return const SizedBox.shrink();
                 }
                 return Text(
-                  value.toStringAsFixed(1),
+                  NumberFormat('#,##0.0', 'es_MX').format(value),
                   style: const TextStyle(
                     color: AppColors.textMuted,
                     fontSize: 11,
@@ -408,7 +408,7 @@ class MilkComparisonChart extends StatelessWidget {
                     : '';
 
                 return LineTooltipItem(
-                  '${spot.y.toStringAsFixed(1)} L',
+                  '${NumberFormat('#,##0.0', 'es_MX').format(spot.y)} L',
                   TextStyle(
                     color: color,
                     fontWeight: FontWeight.bold,
