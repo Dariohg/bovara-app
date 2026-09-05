@@ -63,7 +63,7 @@ class HistorialScreen extends ConsumerWidget {
                       .read(finanzasFiltroHistorialProvider.notifier)
                       .state = 'todos',
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: AppSpacing.s8),
                 _FilterChip(
                   label: 'Ingresos',
                   isSelected: filtro == 'ingresos',
@@ -72,7 +72,7 @@ class HistorialScreen extends ConsumerWidget {
                       .read(finanzasFiltroHistorialProvider.notifier)
                       .state = 'ingresos',
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: AppSpacing.s8),
                 _FilterChip(
                   label: 'Gastos',
                   isSelected: filtro == 'gastos',
@@ -101,7 +101,7 @@ class HistorialScreen extends ConsumerWidget {
                     : ListView.separated(
                         padding: const EdgeInsets.fromLTRB(16, 12, 16, 80),
                         itemCount: items.length,
-                        separatorBuilder: (_, __) => const SizedBox(height: 8),
+                        separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.s8),
                         itemBuilder: (context, index) {
                           final item = items[index];
                           return _HistorialTile(
@@ -150,7 +150,7 @@ class HistorialScreen extends ConsumerWidget {
               size: 30,
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.s16),
           const Text(
             'Sin movimientos',
             style: TextStyle(
@@ -159,7 +159,7 @@ class HistorialScreen extends ConsumerWidget {
               color: AppColors.textPrimary,
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSpacing.s4),
           const Text(
             'No hay movimientos registrados en este periodo',
             style: TextStyle(fontSize: 13, color: AppColors.textMuted),
@@ -381,7 +381,7 @@ class _HistorialTile extends StatelessWidget {
             ),
             child: Icon(icon, size: 20, color: catColor),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSpacing.s12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -447,7 +447,7 @@ class _HistorialTile extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSpacing.s8),
           Text(
             '$sign${currencyFull.format(item.monto)}',
             style: TextStyle(

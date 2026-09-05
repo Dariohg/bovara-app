@@ -59,7 +59,7 @@ class FinanzasScreen extends ConsumerWidget {
             ),
             onPressed: () => context.push(Routes.finanzasHistorial),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSpacing.s8),
         ],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
@@ -72,11 +72,11 @@ class FinanzasScreen extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: const [
             _PeriodoSelector(),
-            SizedBox(height: 16),
+            SizedBox(height: AppSpacing.s16),
             _StatCardsGrid(),
-            SizedBox(height: 24),
+            SizedBox(height: AppSpacing.s24),
             _ChartSection(),
-            SizedBox(height: 24),
+            SizedBox(height: AppSpacing.s24),
             _UltimosMovimientosSection(),
           ],
         ),
@@ -328,15 +328,15 @@ class _ChartSection extends ConsumerWidget {
               letterSpacing: -0.3,
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSpacing.s4),
           Row(
             children: [
               _LegendDot(color: AppColors.accent, label: 'Ingresos'),
-              const SizedBox(width: 16),
+              const SizedBox(width: AppSpacing.s16),
               _LegendDot(color: AppColors.danger, label: 'Gastos'),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.s16),
           chartAsync.when(
             loading: () => SizedBox(
               height: 200,
@@ -394,7 +394,7 @@ class _LegendDot extends StatelessWidget {
             shape: BoxShape.circle,
           ),
         ),
-        const SizedBox(width: 4),
+        const SizedBox(width: AppSpacing.s4),
         Text(
           label,
           style: const TextStyle(
@@ -568,7 +568,7 @@ class _UltimosMovimientosSection extends ConsumerWidget {
             ),
           ],
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppSpacing.s12),
         if (items.isEmpty)
           Container(
             width: double.infinity,
@@ -585,7 +585,7 @@ class _UltimosMovimientosSection extends ConsumerWidget {
                   size: 40,
                   color: AppColors.textDisabled,
                 ),
-                SizedBox(height: 8),
+                SizedBox(height: AppSpacing.s8),
                 Text(
                   'Sin movimientos en este periodo',
                   style: TextStyle(
@@ -643,7 +643,7 @@ class _MovimientoListTile extends StatelessWidget {
             ),
             child: Icon(icon, size: 20, color: catColor),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSpacing.s12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -669,7 +669,7 @@ class _MovimientoListTile extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSpacing.s8),
           Text(
             '$sign${currencyFull.format(item.monto)}',
             style: TextStyle(

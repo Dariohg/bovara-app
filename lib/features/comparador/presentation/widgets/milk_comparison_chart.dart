@@ -63,7 +63,7 @@ class MilkComparisonChart extends StatelessWidget {
           // Leyenda
           _buildLeyenda(),
 
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.s16),
 
           // Nota para animales con pocos registros
           if (animalesSinProduccion.isNotEmpty)
@@ -89,7 +89,7 @@ class MilkComparisonChart extends StatelessWidget {
                       size: 16,
                       color: AppColors.warning,
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AppSpacing.s8),
                     Expanded(
                       child: Text(
                         '${animalesSinProduccion.map((a) => a.ganado.nombre ?? "Sin nombre").join(", ")}: menos de 2 registros de producción.',

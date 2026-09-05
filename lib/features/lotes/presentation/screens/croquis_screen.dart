@@ -86,7 +86,7 @@ class _CroquisScreenState extends ConsumerState<CroquisScreen> {
                     color:
                         _editMode ? AppColors.accent : AppColors.textSecondary,
                   ),
-                  const SizedBox(width: 4),
+                  const SizedBox(width: AppSpacing.s4),
                   Text(
                     _editMode ? 'Listo' : 'Editar',
                     style: TextStyle(
@@ -277,7 +277,7 @@ class _CroquisScreenState extends ConsumerState<CroquisScreen> {
                           letterSpacing: 0.4,
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: AppSpacing.s8),
                       SizedBox(
                         height: 44,
                         child: ListView.builder(
@@ -318,7 +318,7 @@ class _CroquisScreenState extends ConsumerState<CroquisScreen> {
                                           size: 16,
                                           color:
                                               AppColors.accent),
-                                      const SizedBox(width: 4),
+                                      const SizedBox(width: AppSpacing.s4),
                                       Text(
                                         p.nombre,
                                         style: const TextStyle(
@@ -496,9 +496,9 @@ class _CroquisScreenState extends ConsumerState<CroquisScreen> {
                 value:
                     '$animalCount animal${animalCount == 1 ? '' : 'es'}'),
             if (lotes.isNotEmpty) ...[
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSpacing.s8),
               const Divider(color: AppColors.border),
-              const SizedBox(height: 4),
+              const SizedBox(height: AppSpacing.s4),
               ...lotes.map((l) => Padding(
                     padding: const EdgeInsets.only(bottom: 4),
                     child: Row(

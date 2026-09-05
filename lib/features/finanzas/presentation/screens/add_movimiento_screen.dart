@@ -110,7 +110,7 @@ class _AddMovimientoScreenState extends ConsumerState<AddMovimientoScreen> {
             children: [
               // ── Tipo toggle ──────────────────────────────────────────
               const _SectionLabel('Tipo de Movimiento'),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               Row(
                 children: [
                   Expanded(
@@ -128,7 +128,7 @@ class _AddMovimientoScreenState extends ConsumerState<AddMovimientoScreen> {
                       },
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: AppSpacing.s12),
                   Expanded(
                     child: _TypeOption(
                       title: 'Gasto',
@@ -146,11 +146,11 @@ class _AddMovimientoScreenState extends ConsumerState<AddMovimientoScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSpacing.s24),
 
               // ── Categoría ────────────────────────────────────────────
               const _SectionLabel('Categoria'),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
@@ -186,11 +186,11 @@ class _AddMovimientoScreenState extends ConsumerState<AddMovimientoScreen> {
                   );
                 }).toList(),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSpacing.s24),
 
               // ── Monto ────────────────────────────────────────────────
               const _SectionLabel('Monto'),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               _FormGroup(
                 child: TextFormField(
                   controller: _montoCtrl,
@@ -222,11 +222,11 @@ class _AddMovimientoScreenState extends ConsumerState<AddMovimientoScreen> {
                   },
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSpacing.s24),
 
               // ── Fecha ────────────────────────────────────────────────
               const _SectionLabel('Fecha'),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               _FormGroup(
                 child: InkWell(
                   onTap: _pickDate,
@@ -259,11 +259,11 @@ class _AddMovimientoScreenState extends ConsumerState<AddMovimientoScreen> {
                   ),
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSpacing.s24),
 
               // ── Descripción ──────────────────────────────────────────
               const _SectionLabel('Descripcion'),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               _FormGroup(
                 child: TextFormField(
                   controller: _descripcionCtrl,
@@ -277,11 +277,11 @@ class _AddMovimientoScreenState extends ConsumerState<AddMovimientoScreen> {
                   },
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSpacing.s24),
 
               // ── Animal (opcional) ────────────────────────────────────
               const _SectionLabel('Animal (opcional)'),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               _FormGroup(
                 child: InkWell(
                   onTap: _pickAnimal,
@@ -332,11 +332,11 @@ class _AddMovimientoScreenState extends ConsumerState<AddMovimientoScreen> {
                   ),
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSpacing.s24),
 
               // ── Proveedor / Comprador ────────────────────────────────
               _SectionLabel(isIngreso ? 'Comprador (opcional)' : 'Proveedor (opcional)'),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               _FormGroup(
                 child: TextFormField(
                   controller: _proveedorCtrl,
@@ -351,11 +351,11 @@ class _AddMovimientoScreenState extends ConsumerState<AddMovimientoScreen> {
                   ),
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSpacing.s24),
 
               // ── Notas ────────────────────────────────────────────────
               const _SectionLabel('Notas (opcional)'),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               _FormGroup(
                 child: TextFormField(
                   controller: _notasCtrl,
@@ -364,7 +364,7 @@ class _AddMovimientoScreenState extends ConsumerState<AddMovimientoScreen> {
                   decoration: _fieldDecor('Notas adicionales'),
                 ),
               ),
-              const SizedBox(height: 32),
+              const SizedBox(height: AppSpacing.s32),
 
               // ── Botón guardar ────────────────────────────────────────
               SizedBox(

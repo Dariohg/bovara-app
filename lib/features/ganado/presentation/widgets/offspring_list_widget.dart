@@ -162,7 +162,7 @@ class OffspringListWidget extends StatelessWidget {
                   ? const AlwaysScrollableScrollPhysics()
                   : const NeverScrollableScrollPhysics(),
               itemCount: sortedCrias.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 8),
+              separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.s8),
               itemBuilder: (context, index) {
                 final cria = sortedCrias[index];
                 final hasImage =
@@ -207,7 +207,7 @@ class OffspringListWidget extends StatelessWidget {
                                 : _AvatarFallback(sexo: cria.sexo),
                           ),
                         ),
-                        const SizedBox(width: 12),
+                        const SizedBox(width: AppSpacing.s12),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -253,7 +253,7 @@ class OffspringListWidget extends StatelessWidget {
                               ),
                             ),
                           ),
-                        const SizedBox(width: 8),
+                        const SizedBox(width: AppSpacing.s8),
                         const Icon(
                           Icons.chevron_right_rounded,
                           color: AppColors.textDisabled,

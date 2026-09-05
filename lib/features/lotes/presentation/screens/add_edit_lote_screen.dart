@@ -270,7 +270,7 @@ class _AddEditLoteScreenState extends ConsumerState<AddEditLoteScreen> {
               children: [
                 // ── Nombre ─────────────────────────────────────────────────
                 const _SectionLabel(text: 'Nombre del lote'),
-                const SizedBox(height: 8),
+                const SizedBox(height: AppSpacing.s8),
                 TextFormField(
                   controller: _nombreCtrl,
                   onChanged: (_) => setState(() {}),
@@ -285,7 +285,7 @@ class _AddEditLoteScreenState extends ConsumerState<AddEditLoteScreen> {
                   validator: (v) =>
                       (v == null || v.trim().isEmpty) ? 'Requerido' : null,
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: AppSpacing.s24),
 
                 // ── Proposito ──────────────────────────────────────────────
                 const _SectionLabel(text: 'Proposito'),
@@ -345,7 +345,7 @@ class _AddEditLoteScreenState extends ConsumerState<AddEditLoteScreen> {
                     );
                   }).toList(),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: AppSpacing.s24),
 
                 // ── Color ──────────────────────────────────────────────────
                 const _SectionLabel(text: 'Color identificador'),
@@ -392,11 +392,11 @@ class _AddEditLoteScreenState extends ConsumerState<AddEditLoteScreen> {
                     );
                   }).toList(),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: AppSpacing.s24),
 
                 // ── Potrero ────────────────────────────────────────────────
                 const _SectionLabel(text: 'Potrero (opcional)'),
-                const SizedBox(height: 8),
+                const SizedBox(height: AppSpacing.s8),
                 potrerosAsync.when(
                   loading: () => const LinearProgressIndicator(),
                   error: (_, __) => const Text('Error al cargar potreros'),
@@ -448,11 +448,11 @@ class _AddEditLoteScreenState extends ConsumerState<AddEditLoteScreen> {
                     );
                   },
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: AppSpacing.s24),
 
                 // ── Notas ──────────────────────────────────────────────────
                 const _SectionLabel(text: 'Notas (opcional)'),
-                const SizedBox(height: 8),
+                const SizedBox(height: AppSpacing.s8),
                 TextFormField(
                   controller: _notasCtrl,
                   maxLines: 4,
@@ -467,7 +467,7 @@ class _AddEditLoteScreenState extends ConsumerState<AddEditLoteScreen> {
                     alignLabelWithHint: true,
                   ),
                 ),
-                const SizedBox(height: 32),
+                const SizedBox(height: AppSpacing.s32),
 
                 // ── Save button ────────────────────────────────────────────
                 SizedBox(
@@ -509,7 +509,7 @@ class _AddEditLoteScreenState extends ConsumerState<AddEditLoteScreen> {
                           ),
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.s16),
               ],
             ),
           ),

@@ -51,7 +51,7 @@ class EventoTile extends StatelessWidget {
               ),
               child: Icon(evento.icon, color: evento.color, size: 22),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppSpacing.s12),
             // Info
             Expanded(
               child: Column(
@@ -96,7 +96,7 @@ class EventoTile extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppSpacing.s8),
             // Badge de categoria
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),

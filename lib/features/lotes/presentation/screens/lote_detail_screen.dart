@@ -126,7 +126,7 @@ class _LoteDetailScreenState extends ConsumerState<LoteDetailScreen> {
               ),
             ],
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSpacing.s8),
         ],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
@@ -156,12 +156,12 @@ class _LoteDetailScreenState extends ConsumerState<LoteDetailScreen> {
                                 ? potrerosMap[displayLote.potreroId]
                                 : null,
                           ),
-                          const SizedBox(height: 24),
+                          const SizedBox(height: AppSpacing.s24),
                           const Divider(
                               height: 1,
                               thickness: 1,
                               color: AppColors.border),
-                          const SizedBox(height: 20),
+                          const SizedBox(height: AppSpacing.s20),
 
                           // ── Animals section ──────────────────────────────
                           Row(
@@ -197,7 +197,7 @@ class _LoteDetailScreenState extends ConsumerState<LoteDetailScreen> {
                                       Icon(Icons.add_rounded,
                                           size: 16,
                                           color: AppColors.accent),
-                                      SizedBox(width: 4),
+                                      SizedBox(width: AppSpacing.s4),
                                       Text(
                                         'Agregar',
                                         style: TextStyle(
@@ -212,7 +212,7 @@ class _LoteDetailScreenState extends ConsumerState<LoteDetailScreen> {
                               ),
                             ],
                           ),
-                          const SizedBox(height: 12),
+                          const SizedBox(height: AppSpacing.s12),
                           animalesAsync.when(
                             loading: () =>
                                 const SkeletonList(count: 3),
@@ -242,7 +242,7 @@ class _LoteDetailScreenState extends ConsumerState<LoteDetailScreen> {
                                           size: 32,
                                           color:
                                               AppColors.textDisabled),
-                                      SizedBox(height: 8),
+                                      SizedBox(height: AppSpacing.s8),
                                       Text(
                                         'No hay animales asignados',
                                         style: TextStyle(
@@ -252,7 +252,7 @@ class _LoteDetailScreenState extends ConsumerState<LoteDetailScreen> {
                                               AppColors.textTertiary,
                                         ),
                                       ),
-                                      SizedBox(height: 4),
+                                      SizedBox(height: AppSpacing.s4),
                                       Text(
                                         'Toca "Agregar" para asignar animales a este lote.',
                                         textAlign: TextAlign.center,
@@ -484,20 +484,20 @@ class _InfoSection extends StatelessWidget {
             label: 'Proposito',
             value: _propositoLabel(lote.proposito),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.s8),
           _InfoRow(
             icon: Icons.fence_rounded,
             label: 'Potrero',
             value: potrero?.nombre ?? 'Sin asignar',
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.s8),
           _InfoRow(
             icon: Icons.calendar_today_rounded,
             label: 'Creacion',
             value: DateFormat('dd/MM/yyyy').format(lote.fechaCreacion),
           ),
           if (lote.notas != null && lote.notas!.isNotEmpty) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.s8),
             _InfoRow(
               icon: Icons.notes_rounded,
               label: 'Notas',
@@ -527,7 +527,7 @@ class _InfoRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Icon(icon, size: 16, color: AppColors.textMuted),
-        const SizedBox(width: 8),
+        const SizedBox(width: AppSpacing.s8),
         SizedBox(
           width: 80,
           child: Text(
@@ -644,7 +644,7 @@ class _AnimalTile extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        const SizedBox(width: AppSpacing.s8),
                         Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 7, vertical: 2),
@@ -735,7 +735,7 @@ class _AnimalSelectorSheetState extends ConsumerState<_AnimalSelectorSheet> {
               borderRadius: BorderRadius.circular(2),
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.s16),
 
           // Title
           Padding(
@@ -764,7 +764,7 @@ class _AnimalSelectorSheetState extends ConsumerState<_AnimalSelectorSheet> {
               ],
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.s12),
 
           // Search
           Padding(
@@ -793,7 +793,7 @@ class _AnimalSelectorSheetState extends ConsumerState<_AnimalSelectorSheet> {
               ),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.s12),
 
           // List
           Expanded(
@@ -825,7 +825,7 @@ class _AnimalSelectorSheetState extends ConsumerState<_AnimalSelectorSheet> {
                       children: [
                         const Icon(Icons.search_off_rounded,
                             size: 36, color: AppColors.textDisabled),
-                        const SizedBox(height: 8),
+                        const SizedBox(height: AppSpacing.s8),
                         Text(
                           _search.isNotEmpty
                               ? 'Sin resultados'

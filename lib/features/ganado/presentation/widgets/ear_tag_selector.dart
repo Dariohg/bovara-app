@@ -25,12 +25,12 @@ class EarTagSelector extends StatelessWidget {
           'Identificación Visual (Aretes)',
           style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: AppSpacing.s4),
         const Text(
           'Toca para activar o desactivar según el animal',
           style: TextStyle(fontSize: 12, color: AppColors.textTertiary),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppSpacing.s12),
         Row(
           children: [
             Expanded(
@@ -43,7 +43,7 @@ class EarTagSelector extends StatelessWidget {
                 onTap: onToggleBoton,
               ),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppSpacing.s12),
             Expanded(
               child: _EarTagItem(
                 isActive: hasBandera,
@@ -111,7 +111,7 @@ class _EarTagItem extends StatelessWidget {
                 color: isActive ? color : AppColors.textMuted,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.s8),
             Text(
               label,
               style: TextStyle(

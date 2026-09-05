@@ -33,7 +33,7 @@ class ErrorRetryWidget extends StatelessWidget {
                 size: 28,
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.s16),
             Text(
               message,
               textAlign: TextAlign.center,
@@ -44,7 +44,7 @@ class ErrorRetryWidget extends StatelessWidget {
                 height: 1.4,
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSpacing.s20),
             SizedBox(
               width: 160,
               child: OutlinedButton.icon(

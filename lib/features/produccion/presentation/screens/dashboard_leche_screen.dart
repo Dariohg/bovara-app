@@ -73,7 +73,7 @@ class DashboardLecheScreen extends ConsumerWidget {
                     children: [
                       const Icon(Icons.error_outline_rounded,
                           size: 48, color: AppColors.textMuted),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: AppSpacing.s12),
                       Text(
                         'Error al cargar datos',
                         style: const TextStyle(
@@ -82,7 +82,7 @@ class DashboardLecheScreen extends ConsumerWidget {
                           color: AppColors.textSecondary,
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: AppSpacing.s8),
                       TextButton(
                         onPressed: () => ref.invalidate(dashboardLecheProvider),
                         child: const Text('Reintentar'),
@@ -102,11 +102,11 @@ class DashboardLecheScreen extends ConsumerWidget {
                     children: [
                       // KPI cards
                       _KpiGrid(data: data),
-                      const SizedBox(height: 20),
+                      const SizedBox(height: AppSpacing.s20),
 
                       // Production chart
                       _ProductionChart(data: data, ref: ref),
-                      const SizedBox(height: 20),
+                      const SizedBox(height: AppSpacing.s20),
 
                       // Ranking
                       _RankingSection(ranking: data.ranking),
@@ -207,7 +207,7 @@ class _EmptyState extends StatelessWidget {
                 color: AppColors.info,
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.s16),
             const Text(
               'No hay registros de produccion\nlechera en este periodo',
               textAlign: TextAlign.center,
@@ -218,7 +218,7 @@ class _EmptyState extends StatelessWidget {
                 height: 1.4,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.s8),
             const Text(
               'Registra ordenas desde el perfil de cada vaca',
               textAlign: TextAlign.center,
@@ -417,7 +417,7 @@ class _ProductionChart extends StatelessWidget {
               color: AppColors.textPrimary,
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSpacing.s4),
           Text(
             useDiario ? 'Produccion diaria' : 'Produccion mensual',
             style: const TextStyle(
@@ -425,7 +425,7 @@ class _ProductionChart extends StatelessWidget {
               color: AppColors.textMuted,
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.s16),
           SizedBox(
             height: 220,
             child: useDiario
@@ -788,7 +788,7 @@ class _RankingSection extends StatelessWidget {
                 color: Color(0xFFFF8F00),
               ),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppSpacing.s8),
             const Text(
               'Ranking de vacas',
               style: TextStyle(
@@ -799,7 +799,7 @@ class _RankingSection extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppSpacing.s12),
         ...ranking.asMap().entries.map((entry) {
           final index = entry.key;
           final vaca = entry.value;
@@ -883,7 +883,7 @@ class _RankingItem extends StatelessWidget {
                           ),
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: AppSpacing.s12),
 
                 // Name and details
                 Expanded(
@@ -936,7 +936,7 @@ class _RankingItem extends StatelessWidget {
                   ],
                 ),
 
-                const SizedBox(width: 4),
+                const SizedBox(width: AppSpacing.s4),
                 const Icon(
                   Icons.chevron_right_rounded,
                   size: 18,

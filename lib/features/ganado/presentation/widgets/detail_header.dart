@@ -243,7 +243,7 @@ class _AreteBadge extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(icon, size: 12, color: color),
-          const SizedBox(width: 4),
+          const SizedBox(width: AppSpacing.s4),
           Text(
             label,
             style: const TextStyle(

@@ -73,7 +73,7 @@ class CalendarioScreen extends ConsumerWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 4),
+              const SizedBox(width: AppSpacing.s4),
             ],
           ),
 
@@ -82,7 +82,7 @@ class CalendarioScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 4),
+                const SizedBox(height: AppSpacing.s4),
 
                 // Navegacion de mes
                 _MonthNavigator(
@@ -100,7 +100,7 @@ class CalendarioScreen extends ConsumerWidget {
                     ref.read(calendarioDiaProvider.notifier).state = null;
                   },
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: AppSpacing.s12),
 
                 // Calendario grid
                 eventosAsync.when(
@@ -122,7 +122,7 @@ class CalendarioScreen extends ConsumerWidget {
                     },
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.s16),
 
                 // Leyenda / Filtros de categorias
                 _CategoriaFilters(
@@ -145,7 +145,7 @@ class CalendarioScreen extends ConsumerWidget {
                         null;
                   },
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: AppSpacing.s20),
 
                 // Eventos del dia seleccionado
                 _EventosDiaSection(
@@ -198,7 +198,7 @@ class _MonthNavigator extends StatelessWidget {
             icon: Icons.chevron_left_rounded,
             onTap: onPrevious,
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSpacing.s8),
           Expanded(
             child: Text(
               capitalLabel,
@@ -211,7 +211,7 @@ class _MonthNavigator extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSpacing.s8),
           _NavButton(
             icon: Icons.chevron_right_rounded,
             onTap: onNext,
@@ -282,7 +282,7 @@ class _CategoriaFilters extends StatelessWidget {
                 ),
               ),
               if (hasFiltros) ...[
-                const SizedBox(width: 8),
+                const SizedBox(width: AppSpacing.s8),
                 GestureDetector(
                   onTap: onClearAll,
                   child: Container(
@@ -308,7 +308,7 @@ class _CategoriaFilters extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSpacing.s8),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -412,7 +412,7 @@ class _EventosDiaSection extends StatelessWidget {
                   letterSpacing: -0.3,
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: AppSpacing.s8),
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 8,
@@ -494,7 +494,7 @@ class _EventosDiaSection extends StatelessWidget {
               size: 32,
               color: AppColors.textDisabled.withValues(alpha: 0.6),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.s8),
             const Text(
               'Sin eventos este dia',
               style: TextStyle(

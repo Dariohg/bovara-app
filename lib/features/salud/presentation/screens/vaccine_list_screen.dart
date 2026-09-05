@@ -665,7 +665,7 @@ class _LoteTile extends StatelessWidget {
                 icon: icon,
               ),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppSpacing.s12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

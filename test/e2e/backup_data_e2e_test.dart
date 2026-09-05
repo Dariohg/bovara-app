@@ -1,15 +1,8 @@
 import 'package:bovara_multiplatform/core/database/app_database.dart';
-import 'package:bovara_multiplatform/features/ganado/data/ganado_repository_impl.dart';
 import 'package:bovara_multiplatform/features/ganado/domain/ganado_domain_constants.dart';
-import 'package:bovara_multiplatform/features/salud/data/salud_repository.dart';
-import 'package:bovara_multiplatform/features/reproduccion/data/reproduccion_repository.dart';
-import 'package:bovara_multiplatform/features/produccion/data/produccion_repository.dart';
-import 'package:bovara_multiplatform/features/bitacora/data/bitacora_repository.dart';
 import 'package:drift/drift.dart' show Value;
-import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'helpers/fake_image_service.dart';
 import 'helpers/test_db.dart';
 import 'helpers/test_data.dart';
 

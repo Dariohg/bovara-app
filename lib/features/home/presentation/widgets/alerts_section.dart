@@ -252,7 +252,7 @@ class _AlertsContent extends ConsumerWidget {
                                       padding: const EdgeInsets.all(12),
                                       itemCount: liveAlerts.length,
                                       separatorBuilder: (_, __) =>
-                                          const SizedBox(height: 8),
+                                          const SizedBox(height: AppSpacing.s8),
                                       itemBuilder: (context, i) =>
                                           _AlertInboxTile(
                                             alerta: liveAlerts[i],
@@ -316,7 +316,7 @@ class _AlertPreviewCard extends ConsumerWidget {
                     child: Icon(meta.icon, size: 16, color: meta.accent),
                   ),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: AppSpacing.s8),
                 Expanded(
                   child: Text(
                     _AlertUi.shortType(alerta),
@@ -343,7 +343,7 @@ class _AlertPreviewCard extends ConsumerWidget {
                 letterSpacing: -0.2,
               ),
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: AppSpacing.s4),
             Text(
               _AlertUi.mainDetail(alerta),
               maxLines: 2,
@@ -364,7 +364,7 @@ class _AlertPreviewCard extends ConsumerWidget {
                     color: AppColors.textTertiary,
                   ),
                 ),
-                const SizedBox(width: 4),
+                const SizedBox(width: AppSpacing.s4),
                 Expanded(
                   child: Text(
                     _AlertUi.fullDateLabel(alerta.fecha),
@@ -453,7 +453,7 @@ class _AlertInboxTile extends ConsumerWidget {
                     child: Icon(meta.icon, size: 15, color: meta.accent),
                   ),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: AppSpacing.s8),
                 Expanded(
                   child: Text(
                     alerta.titulo,
@@ -467,7 +467,7 @@ class _AlertInboxTile extends ConsumerWidget {
                 _Tag(text: meta.shortDateLabel, color: meta.accent),
               ],
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.s8),
             Wrap(
               spacing: 6,
               runSpacing: 6,
@@ -477,7 +477,7 @@ class _AlertInboxTile extends ConsumerWidget {
                 _SoftTag(label: _AlertUi.fullDateLabel(alerta.fecha)),
               ],
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.s8),
             Text(
               _AlertUi.mainDetail(alerta),
               style: const TextStyle(
@@ -486,7 +486,7 @@ class _AlertInboxTile extends ConsumerWidget {
                 height: 1.35,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.s8),
             Row(
               children: [
                 TextButton.icon(
@@ -826,7 +826,7 @@ class _AlertActions {
                           color: AppColors.textPrimary,
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: AppSpacing.s4),
                       Text(
                         'Pendientes de este lote: ${alerta.ganadoIds.length} • Seleccionados: ${seleccionados.length}',
                         style: const TextStyle(
@@ -834,7 +834,7 @@ class _AlertActions {
                           color: AppColors.textTertiary,
                         ),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: AppSpacing.s12),
                       Semantics(
                         label: 'Buscar animal',
                         textField: true,
@@ -866,7 +866,7 @@ class _AlertActions {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: AppSpacing.s8),
                       Row(
                         children: [
                           TextButton(
@@ -877,7 +877,7 @@ class _AlertActions {
                             ),
                             child: const Text('Seleccionar todos'),
                           ),
-                          const SizedBox(width: 8),
+                          const SizedBox(width: AppSpacing.s8),
                           TextButton(
                             onPressed: () =>
                                 setStateModal(() => seleccionados = <int>{}),
@@ -885,7 +885,7 @@ class _AlertActions {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: AppSpacing.s4),
                       Expanded(
                         child: filtrados.isEmpty
                             ? const Center(
@@ -934,7 +934,7 @@ class _AlertActions {
                                 },
                               ),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: AppSpacing.s8),
                       Row(
                         children: [
                           Expanded(

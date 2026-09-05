@@ -26,14 +26,10 @@ void main() {
   // ---------------------------------------------------------------------------
   group('Ganado — DB constraint violations', () {
     late AppDatabase db;
-    late GanadoRepository repository;
-    late TestData data;
 
     setUp(() {
       db = createTestDb();
       db.customStatement('PRAGMA foreign_keys = ON');
-      repository = GanadoRepository(db.ganadoDao, FakeImageService());
-      data = TestData(db);
     });
 
     tearDown(() async => await db.close());

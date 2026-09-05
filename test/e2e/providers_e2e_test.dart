@@ -2,12 +2,8 @@ import 'package:bovara_multiplatform/core/database/app_database.dart';
 import 'package:bovara_multiplatform/features/ganado/domain/ganado_domain_constants.dart';
 import 'package:bovara_multiplatform/features/home/presentation/providers/home_providers.dart';
 import 'package:bovara_multiplatform/features/ganado/presentation/providers/ganado_list_provider.dart';
-import 'package:drift/drift.dart' show Value;
-import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'helpers/test_db.dart';
-import 'helpers/test_data.dart';
 
 GanadoData _ganado({
   required int id,

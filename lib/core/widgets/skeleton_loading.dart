@@ -69,7 +69,7 @@ class SkeletonListTile extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppSpacing.s12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -82,7 +82,7 @@ class SkeletonListTile extends StatelessWidget {
                         borderRadius: BorderRadius.circular(6),
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: AppSpacing.s8),
                     Container(
                       height: 12,
                       width: 160,
@@ -206,7 +206,7 @@ class SkeletonDetailHeader extends StatelessWidget {
                       borderRadius: BorderRadius.circular(6),
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpacing.s16),
                   ...List.generate(4, (_) => Padding(
                     padding: const EdgeInsets.only(bottom: 12),
                     child: Row(
@@ -219,7 +219,7 @@ class SkeletonDetailHeader extends StatelessWidget {
                             shape: BoxShape.circle,
                           ),
                         ),
-                        const SizedBox(width: 12),
+                        const SizedBox(width: AppSpacing.s12),
                         Expanded(
                           child: Container(
                             height: 14,

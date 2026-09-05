@@ -95,7 +95,7 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(Icons.add_rounded, color: Colors.white, size: 16),
-                      SizedBox(width: 4),
+                      SizedBox(width: AppSpacing.s4),
                       Text(
                         'Nueva',
                         style: TextStyle(
@@ -214,7 +214,7 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
                   ),
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppSpacing.s12),
               Expanded(
                 flex: 2,
                 child: ElevatedButton.icon(
@@ -288,7 +288,7 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
                             padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
                             itemCount: visibles.length,
                             separatorBuilder: (_, __) =>
-                                const SizedBox(height: 12),
+                                const SizedBox(height: AppSpacing.s12),
                             itemBuilder: (context, index) {
                               final item = visibles[index];
                               return _NoteCard(
@@ -390,7 +390,7 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
                   ),
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: AppSpacing.s8),
               InkWell(
                 onTap: () => _openFiltersSheet(
                   total: total,
@@ -416,7 +416,7 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
             ],
           ),
           if (_tipoFiltro != 'todas' || _moduloFiltro != 'todos') ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.s8),
             Align(
               alignment: Alignment.centerLeft,
               child: Wrap(
@@ -511,7 +511,7 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
                       color: AppColors.textSecondary,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: AppSpacing.s8),
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
@@ -543,7 +543,7 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
                     ],
                   ),
                 ],
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.s16),
                 Row(
                   children: [
                     Expanded(
@@ -694,7 +694,7 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
             ),
             child: Icon(icon, color: AppColors.accent, size: 30),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.s16),
           Text(
             title,
             style: const TextStyle(
@@ -703,7 +703,7 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
               color: AppColors.textPrimary,
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSpacing.s4),
           Text(
             subtitle,
             style: const TextStyle(fontSize: 13, color: AppColors.textTertiary),
@@ -770,10 +770,12 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
               Navigator.pop(ctx);
               try {
                 await ref.read(bitacoraRepoProvider).deleteNota(id);
-                if (context.mounted) SnackbarUtils.showSuccess(context, 'Nota eliminada');
+                if (!mounted) return;
+                SnackbarUtils.showSuccess(context, 'Nota eliminada');
               } catch (e, st) {
                 AppLogger.error(e, st, 'Bitacora.deleteNota');
-                if (context.mounted) SnackbarUtils.showError(context, 'Error al eliminar la nota');
+                if (!mounted) return;
+                SnackbarUtils.showError(context, 'Error al eliminar la nota');
               }
             },
             style: TextButton.styleFrom(foregroundColor: Colors.red),
@@ -870,7 +872,7 @@ class _NoteCard extends StatelessWidget {
                               size: 11,
                               color: AppColors.textMuted,
                             ),
-                            const SizedBox(width: 4),
+                            const SizedBox(width: AppSpacing.s4),
                             Text(
                               '${isAuto ? 'Evento' : 'Creada'}: $fecha',
                               style: const TextStyle(

@@ -79,7 +79,7 @@ class StatsCard extends StatelessWidget {
                         value: activos,
                         color: const Color(0xFF69F0AE),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: AppSpacing.s8),
                       _StatPill(
                         label: 'Ventas',
                         value: vendidos,

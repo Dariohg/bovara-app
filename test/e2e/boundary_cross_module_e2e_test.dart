@@ -228,7 +228,7 @@ void main() {
         () async {
       final vacaId = await data.insertVaca(nombre: 'WhitespaceProducto');
 
-      final id = await db.saludDao.insertEvento(
+      final _ = await db.saludDao.insertEvento(
         EventosSanitariosCompanion(
           ganadoId: Value(vacaId),
           fecha: Value(DateTime(2026, 6, 1)),
@@ -926,7 +926,7 @@ void main() {
     test(
         '28. Animal with estado=vendido still appears in unfiltered queries',
         () async {
-      final activoId = await data.insertVaca(nombre: 'Activa');
+      await data.insertVaca(nombre: 'Activa');
       final vendidoId = await data.insertVaca(nombre: 'Vendida');
 
       await ganadoRepo.registrarSalida(
@@ -994,12 +994,10 @@ void main() {
 
   group('Aggregation with mixed/edge data', () {
     late AppDatabase db;
-    late GanadoRepository ganadoRepo;
     late TestData data;
 
     setUp(() {
       db = createTestDb();
-      ganadoRepo = GanadoRepository(db.ganadoDao, FakeImageService());
       data = TestData(db);
     });
 

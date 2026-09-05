@@ -296,7 +296,7 @@ class _LabeledGroup extends StatelessWidget {
             letterSpacing: 0.8,
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSpacing.s8),
         Row(mainAxisSize: MainAxisSize.min, children: children),
       ],
     );
@@ -326,7 +326,7 @@ class _ParentRow extends StatelessWidget {
         hasMadre
             ? _GanadoNodeCard(animal: nodo.madre!.animal)
             : const _UnknownParentCard(label: 'Madre'),
-        const SizedBox(width: 32),
+        const SizedBox(width: AppSpacing.s32),
         if (hasPadre)
           _GanadoNodeCard(animal: nodo.padre!.animal)
         else if (hasExt)
@@ -690,10 +690,10 @@ class _FocalCard extends ConsumerWidget {
               style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
             ),
           ],
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.s8),
           _TipoBadge(tipo: animal.tipo),
           if (animal.edad != null) ...[
-            const SizedBox(height: 4),
+            const SizedBox(height: AppSpacing.s4),
             Text(
               animal.edad!,
               style: const TextStyle(fontSize: 10, color: AppColors.textMuted),
@@ -701,7 +701,7 @@ class _FocalCard extends ConsumerWidget {
             ),
           ],
           if (animal.estado != 'activo') ...[
-            const SizedBox(height: 4),
+            const SizedBox(height: AppSpacing.s4),
             _EstadoBadge(estado: animal.estado),
           ],
           const SizedBox(height: 6),
@@ -1138,7 +1138,7 @@ class _HintRow extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Icon(icon, size: 15, color: Colors.white.withValues(alpha: 0.7)),
-        const SizedBox(width: 8),
+        const SizedBox(width: AppSpacing.s8),
         Text(
           text,
           style: const TextStyle(
