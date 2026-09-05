@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:intl/intl.dart';
+import '../../../core/services/app_logger.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/services/notification_service.dart';
 import '../../bitacora/data/auto_bitacora_logger.dart';
@@ -412,7 +413,8 @@ class SaludRepository {
         ganadoIdsPendientesOriginales: ganadoIdsPendientesOriginales,
         registradoDesdeAlertaHome: registradoDesdeAlertaHome,
       );
-    } catch (_) {
+    } catch (e, st) {
+      AppLogger.error(e, st, 'SaludRepository.registrarEventoLote.bitacora');
       // Nunca bloquear el registro sanitario por bitácora automática.
     }
     return insertedIds;

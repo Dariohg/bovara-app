@@ -452,6 +452,9 @@ class SettingsScreen extends ConsumerWidget {
               child: FutureBuilder<String>(
                 future: rootBundle.loadString('assets/privacy_policy.md'),
                 builder: (_, snapshot) {
+                  if (snapshot.hasError) {
+                    return const Center(child: Text('No se pudo cargar la política de privacidad.'));
+                  }
                   if (!snapshot.hasData) {
                     return Center(child: Semantics(label: 'Cargando', child: CircularProgressIndicator()));
                   }

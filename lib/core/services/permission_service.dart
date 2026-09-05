@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 import '../theme/app_theme.dart';
+import 'app_logger.dart';
 
 class PermissionService {
   // ─────────────────────────────────────────────────────────────────────────
@@ -38,13 +39,18 @@ class PermissionService {
       if (!confirmed) return false;
     }
 
-    final result = await Permission.camera.request();
-    if (result.isGranted) return true;
+    try {
+      final result = await Permission.camera.request();
+      if (result.isGranted) return true;
 
-    // Fallback iOS: en ciertas versiones/escenarios el estado puede quedar
-    // inconsistente justo después de aceptar el prompt.
-    if (Platform.isIOS && !result.isPermanentlyDenied) return true;
-    return false;
+      // Fallback iOS: en ciertas versiones/escenarios el estado puede quedar
+      // inconsistente justo después de aceptar el prompt.
+      if (Platform.isIOS && !result.isPermanentlyDenied) return true;
+      return false;
+    } catch (e, st) {
+      AppLogger.error(e, st, 'PermissionService.camera');
+      return false;
+    }
   }
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -84,8 +90,13 @@ class PermissionService {
       if (!confirmed) return false;
     }
 
-    final result = await Permission.photos.request();
-    return result.isGranted || result.isLimited;
+    try {
+      final result = await Permission.photos.request();
+      return result.isGranted || result.isLimited;
+    } catch (e, st) {
+      AppLogger.error(e, st, 'PermissionService.galeria');
+      return false;
+    }
   }
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -111,8 +122,13 @@ class PermissionService {
       if (!confirmed) return false;
     }
 
-    final result = await Permission.notification.request();
-    return result.isGranted;
+    try {
+      final result = await Permission.notification.request();
+      return result.isGranted;
+    } catch (e, st) {
+      AppLogger.error(e, st, 'PermissionService.notificaciones');
+      return false;
+    }
   }
 
   // ─────────────────────────────────────────────────────────────────────────
