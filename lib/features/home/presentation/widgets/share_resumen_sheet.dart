@@ -143,7 +143,7 @@ class _ShareResumenContentState extends State<_ShareResumenContent> {
                       size: 20,
                       color: AppColors.accent,
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AppSpacing.s8),
                     const Text(
                       'Compartir Resumen',
                       style: TextStyle(
@@ -184,7 +184,7 @@ class _ShareResumenContentState extends State<_ShareResumenContent> {
                 onTap: () => _handleTap(_PeriodType.custom),
               ),
 
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSpacing.s8),
             ],
           ),
         ),

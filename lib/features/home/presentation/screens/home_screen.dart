@@ -63,7 +63,7 @@ class HomeScreen extends ConsumerWidget {
                 ),
                 onPressed: () => context.push(Routes.settings),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: AppSpacing.s8),
             ],
           ),
 
@@ -74,25 +74,25 @@ class HomeScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppSpacing.s4),
 
                   // Buscador
                   _SearchBar(
                     onChanged: (val) =>
                         ref.read(searchQueryProvider.notifier).state = val,
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: AppSpacing.s20),
 
                   // Alertas
                   const AlertsSection(),
 
                   // Stats + Categorías
                   const _HomeStatsSection(),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: AppSpacing.s24),
 
                   // Herramientas
                   const _SaludToolsSection(),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: AppSpacing.s24),
 
                   // Ganado reciente
                   const _RecentGanadoSection(),
@@ -227,7 +227,7 @@ class _HomeStatsSection extends ConsumerWidget {
             vendidos: stats['vendidos'] ?? 0,
           ),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: AppSpacing.s20),
         SectionHeader(
           title: 'Categorías',
           icon: Icons.category_rounded,
@@ -493,7 +493,7 @@ class _ActionCardState extends State<_ActionCard>
                 ),
                 child: Icon(widget.icon, size: 22, color: widget.color),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSpacing.s8),
               Text(
                 widget.title,
                 textAlign: TextAlign.center,
@@ -614,7 +614,7 @@ class _EmptyState extends StatelessWidget {
         child: const Column(
           children: [
             Icon(Icons.pets_rounded, size: 48, color: AppColors.textDisabled),
-            SizedBox(height: 12),
+            SizedBox(height: AppSpacing.s12),
             Text(
               'Aún no hay ganado registrado',
               style: TextStyle(
@@ -623,7 +623,7 @@ class _EmptyState extends StatelessWidget {
                 color: AppColors.textSecondary,
               ),
             ),
-            SizedBox(height: 4),
+            SizedBox(height: AppSpacing.s4),
             Text(
               'Toca el botón + para agregar el primero',
               style: TextStyle(fontSize: 13, color: AppColors.textMuted),

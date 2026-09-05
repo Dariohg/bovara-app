@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-import '../utils/app_logger.dart';
+import 'app_logger.dart';
 
 class ImageService {
   /// Comprime y copia la imagen a Documents/.
@@ -37,12 +37,7 @@ class ImageService {
       );
       return result?.path ?? (await file.copy(permanentPath)).path;
     } catch (e, st) {
-      AppLogger.error(
-        'ImageService.procesarImagen',
-        'Compression failed, falling back to copy',
-        error: e,
-        stackTrace: st,
-      );
+      AppLogger.error(e, st, 'ImageService.procesarImagen');
       return (await file.copy(permanentPath)).path;
     }
   }

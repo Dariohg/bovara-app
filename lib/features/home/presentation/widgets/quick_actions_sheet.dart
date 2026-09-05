@@ -102,7 +102,7 @@ void showQuickActionsSheet(BuildContext context, WidgetRef ref) {
               _showQuickNotaSheet(context, ref);
             },
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.s8),
         ],
       ),
     ),
@@ -290,7 +290,7 @@ class _QuickPesoContentState extends ConsumerState<_QuickPesoContent> {
                 color: AppColors.textPrimary,
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.s16),
 
             // Animal search or selected chip
             if (_selectedAnimal == null) ...[
@@ -321,7 +321,7 @@ class _QuickPesoContentState extends ConsumerState<_QuickPesoContent> {
                 ),
               ),
               if (filtered.isNotEmpty) ...[
-                const SizedBox(height: 8),
+                const SizedBox(height: AppSpacing.s8),
                 ...filtered.map((animal) => InkWell(
                       onTap: () {
                         setState(() {
@@ -375,7 +375,7 @@ class _QuickPesoContentState extends ConsumerState<_QuickPesoContent> {
                   children: [
                     const Icon(Icons.pets_rounded,
                         size: 18, color: AppColors.accent),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AppSpacing.s8),
                     Expanded(
                       child: Text(
                         '${_selectedAnimal!.nombre ?? 'Sin nombre'} — ${_selectedAnimal!.numeroArete ?? 'Sin arete'}',
@@ -396,7 +396,7 @@ class _QuickPesoContentState extends ConsumerState<_QuickPesoContent> {
               ),
             ],
 
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.s16),
 
             // Peso input
             TextField(
@@ -441,7 +441,7 @@ class _QuickPesoContentState extends ConsumerState<_QuickPesoContent> {
               ),
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSpacing.s20),
 
             // Save button
             SizedBox(
@@ -572,7 +572,7 @@ class _AnimalPickerContentState extends ConsumerState<_AnimalPickerContent> {
                 color: AppColors.textPrimary,
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.s16),
 
             // Search field
             TextField(
@@ -604,7 +604,7 @@ class _AnimalPickerContentState extends ConsumerState<_AnimalPickerContent> {
             ),
 
             if (filtered.isNotEmpty) ...[
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSpacing.s8),
               ...filtered.map((animal) => InkWell(
                     onTap: () => widget.onSelected(animal.id),
                     borderRadius: BorderRadius.circular(AppRadius.sm),
@@ -651,7 +651,7 @@ class _AnimalPickerContentState extends ConsumerState<_AnimalPickerContent> {
                     ),
                   )),
             ] else if (_searchQuery.length >= 2) ...[
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSpacing.s24),
               const Center(
                 child: Text(
                   'Sin resultados',
@@ -661,10 +661,10 @@ class _AnimalPickerContentState extends ConsumerState<_AnimalPickerContent> {
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSpacing.s16),
             ],
 
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.s8),
           ],
         ),
       ),
@@ -767,7 +767,7 @@ class _QuickNotaContentState extends ConsumerState<_QuickNotaContent> {
                 color: AppColors.textPrimary,
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.s16),
 
             // Titulo field
             TextField(
@@ -796,7 +796,7 @@ class _QuickNotaContentState extends ConsumerState<_QuickNotaContent> {
               ),
             ),
 
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpacing.s12),
 
             // Contenido field
             TextField(
@@ -828,7 +828,7 @@ class _QuickNotaContentState extends ConsumerState<_QuickNotaContent> {
               ),
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSpacing.s20),
 
             // Save button
             SizedBox(

@@ -7,7 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
 
 import '../database/app_database.dart';
-import '../utils/app_logger.dart';
+import 'app_logger.dart';
 import '../../features/ganado/domain/ganado_domain_constants.dart';
 import '../../features/home/presentation/providers/home_providers.dart';
 
@@ -18,8 +18,8 @@ class LegacyMigrationService {
 
   Future<MigrationResult> migrateFromLegacyBackup(File zipFile) async {
     AppLogger.info(
-      'LegacyMigrationService',
       'Iniciando migración legacy V8 (mapeo 1 a 1).',
+      'LegacyMigrationService',
     );
     int importedGanado = 0;
     final List<String> errors = [];
@@ -73,8 +73,8 @@ class LegacyMigrationService {
         'ganado',
       );
       AppLogger.info(
-        'LegacyMigrationService',
         'Procesando ${oldGanadoList.length} registros legacy.',
+        'LegacyMigrationService',
       );
 
       final ganadoRepo = ref.read(ganadoRepositoryProvider);
@@ -210,12 +210,7 @@ class LegacyMigrationService {
         }
       }
     } catch (e, s) {
-      AppLogger.error(
-        'LegacyMigrationService',
-        'Error fatal en migración legacy',
-        error: e,
-        stackTrace: s,
-      );
+      AppLogger.error(e, s, 'LegacyMigrationService');
       return MigrationResult(success: false, message: 'Error: $e');
     } finally {
       await oldDb?.close();

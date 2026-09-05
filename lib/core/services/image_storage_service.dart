@@ -6,7 +6,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import '../database/app_database.dart';
-import '../utils/app_logger.dart';
+import 'app_logger.dart';
 
 class ImageStorageResult {
   final int repairedPaths;
@@ -107,18 +107,13 @@ class ImageStorageService {
           deletedFiles++;
         }
       } catch (e, st) {
-        AppLogger.error(
-          'ImageStorageService.optimizeAndRepair',
-          'Failed to delete old file: $oldPath',
-          error: e,
-          stackTrace: st,
-        );
+        AppLogger.error(e, st, 'ImageStorageService.optimizeAndRepair');
       }
     }
 
     AppLogger.info(
-      'ImageStorageService',
       'Optimización completada: repaired=$repairedPaths optimized=$optimizedFiles deleted=$deletedFiles',
+      'ImageStorageService',
     );
 
     return ImageStorageResult(
@@ -214,12 +209,7 @@ class ImageStorageService {
           await sourceFile.copy(canonicalPath);
         }
       } catch (e, st) {
-        AppLogger.error(
-          'ImageStorageService._migratePath',
-          'Compression failed, falling back to copy',
-          error: e,
-          stackTrace: st,
-        );
+        AppLogger.error(e, st, 'ImageStorageService._migratePath');
         await sourceFile.copy(canonicalPath);
       }
       optimized = true;

@@ -13,7 +13,7 @@ import 'package:intl/intl.dart';
 
 import '../database/app_database.dart';
 import '../theme/app_theme.dart';
-import '../utils/app_logger.dart';
+import 'app_logger.dart';
 import '../utils/snackbar_utils.dart';
 import '../../features/ganado/domain/ganado_domain_constants.dart';
 import 'backup_contract_utils.dart';
@@ -259,12 +259,7 @@ class BackupService {
         ),
       );
     } catch (e, s) {
-      AppLogger.error(
-        'BackupService.exportarBackup',
-        'Error exportando hato',
-        error: e,
-        stackTrace: s,
-      );
+      AppLogger.error(e, s, 'BackupService.exportarBackup');
       if (context.mounted) Navigator.of(context).pop();
       if (context.mounted) {
         SnackbarUtils.showError(context, 'Error al generar respaldo. Intenta de nuevo.');
@@ -408,12 +403,7 @@ class BackupService {
         XFile(zipPath),
       ], text: 'Ficha de ${animal.nombre ?? animal.numeroArete} — Bovara');
     } catch (e, s) {
-      AppLogger.error(
-        'BackupService.exportarAnimalIndividual',
-        'Error exportando animal',
-        error: e,
-        stackTrace: s,
-      );
+      AppLogger.error(e, s, 'BackupService.exportarAnimalIndividual');
       if (context.mounted) Navigator.of(context).pop();
       if (context.mounted) {
         SnackbarUtils.showError(context, 'Error al exportar el animal. Intenta de nuevo.');
@@ -554,12 +544,7 @@ class BackupService {
         SnackbarUtils.showError(context, 'Formato de archivo no reconocido');
       }
     } catch (e, s) {
-      AppLogger.error(
-        'BackupService.importarBackup',
-        'Error leyendo archivo de respaldo',
-        error: e,
-        stackTrace: s,
-      );
+      AppLogger.error(e, s, 'BackupService.importarBackup');
       if (context.mounted) {
         SnackbarUtils.showError(context, 'No se pudo leer el archivo. Verifica que sea un respaldo válido.');
       }
@@ -782,12 +767,7 @@ class BackupService {
         'Importación completada. Imágenes restauradas: $restoredImages',
       );
     } catch (e, s) {
-      AppLogger.error(
-        'BackupService._importarHatoReemplazar',
-        'Error restaurando hato',
-        error: e,
-        stackTrace: s,
-      );
+      AppLogger.error(e, s, 'BackupService._importarHatoReemplazar');
 
       // Rollback best-effort si ya hubo reemplazo de DB
       try {
@@ -984,12 +964,7 @@ class BackupService {
         'Fusión completa: $insertados importados, $omitidos omitidos (duplicados)',
       );
     } catch (e, s) {
-      AppLogger.error(
-        'BackupService._importarHatoFusionar',
-        'Error fusionando hato',
-        error: e,
-        stackTrace: s,
-      );
+      AppLogger.error(e, s, 'BackupService._importarHatoFusionar');
       if (context.mounted) Navigator.of(context).pop();
       if (context.mounted) {
         SnackbarUtils.showError(context, 'Error al fusionar los datos. Intenta de nuevo.');
@@ -1282,12 +1257,7 @@ class BackupService {
         "${fusionarConExistente ? 'Animal actualizado' : 'Animal importado'}: $registros registros",
       );
     } catch (e, s) {
-      AppLogger.error(
-        'BackupService._importarAnimalDesdeJson',
-        'Error importando animal',
-        error: e,
-        stackTrace: s,
-      );
+      AppLogger.error(e, s, 'BackupService._importarAnimalDesdeJson');
       if (context.mounted) Navigator.of(context).pop();
       if (context.mounted) {
         SnackbarUtils.showError(context, 'Error al importar el animal. Intenta de nuevo.');

@@ -122,7 +122,7 @@ class _ReproduccionTimelineScreenState
                       const SizedBox(height: 10),
                   ],
                   if (hasMore || canCollapse) ...[
-                    const SizedBox(height: 8),
+                    const SizedBox(height: AppSpacing.s8),
                     Row(
                       children: [
                         if (hasMore)
@@ -282,7 +282,7 @@ class _ProcessCard extends ConsumerWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.s8),
             ...List.generate(proceso.fases.length, (idx) {
               final phase = proceso.fases[idx];
               final isLast = idx == proceso.fases.length - 1;
@@ -302,7 +302,7 @@ class _ProcessCard extends ConsumerWidget {
               );
             }),
             if (proceso.outcome == ReproCycleOutcome.partoExitoso) ...[
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSpacing.s8),
               Wrap(
                 spacing: 6,
                 runSpacing: 6,
@@ -416,7 +416,7 @@ class _ProcessCard extends ConsumerWidget {
                 ),
               ),
               if (hasResultado) ...[
-                const SizedBox(height: 12),
+                const SizedBox(height: AppSpacing.s12),
                 DropdownButtonFormField<String>(
                   initialValue: resultado,
                   decoration: const InputDecoration(
@@ -434,7 +434,7 @@ class _ProcessCard extends ConsumerWidget {
                   onChanged: (v) => setLocal(() => resultado = v),
                 ),
               ],
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               TextField(
                 controller: noteCtrl,
                 maxLines: 3,
@@ -593,7 +593,7 @@ class _TimelinePhaseRow extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: 4),
+          const SizedBox(width: AppSpacing.s4),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.only(bottom: 10),
@@ -646,7 +646,7 @@ class _TimelinePhaseRow extends StatelessWidget {
                                 child: Row(
                                   children: [
                                     Icon(Icons.edit_outlined, size: 18),
-                                    SizedBox(width: 8),
+                                    SizedBox(width: AppSpacing.s8),
                                     Text('Editar'),
                                   ],
                                 ),
@@ -658,7 +658,7 @@ class _TimelinePhaseRow extends StatelessWidget {
                                   children: [
                                     Icon(Icons.delete_outline_rounded,
                                         size: 18, color: Colors.red),
-                                    SizedBox(width: 8),
+                                    SizedBox(width: AppSpacing.s8),
                                     Text('Eliminar',
                                         style: TextStyle(color: Colors.red)),
                                   ],

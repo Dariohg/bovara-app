@@ -297,7 +297,7 @@ class _HealthCard extends StatelessWidget {
                 ),
             ],
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.s8),
 
           // ── Producto ───────────────────────────────────────────
           Text(
@@ -326,7 +326,7 @@ class _HealthCard extends StatelessWidget {
             ),
           ],
 
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.s8),
 
           // ── Tipo badge ─────────────────────────────────────────
           Container(

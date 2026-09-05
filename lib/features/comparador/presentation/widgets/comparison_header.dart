@@ -58,7 +58,7 @@ class ComparisonHeader extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: AppSpacing.s8),
                 // Nombre
                 Text(
                   nombre,

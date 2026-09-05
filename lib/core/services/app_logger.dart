@@ -55,4 +55,12 @@ class AppLogger {
     final label = tag != null ? '[$tag] ' : '';
     debugPrint('INFO $label$message');
   }
+
+  /// Alias for [warning] with positional (scope, message) signature.
+  ///
+  /// Kept for backward compatibility with callers that used the legacy
+  /// `AppLogger.warn(scope, message)` API.
+  static void warn(String scope, String message) {
+    warning(message, scope);
+  }
 }

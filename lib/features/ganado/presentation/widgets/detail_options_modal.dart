@@ -116,7 +116,7 @@ void showDetailOptionsModal({
                 _showDeleteConfirmation(context, ganado.id, ref);
               },
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.s8),
           ],
         ),
       );

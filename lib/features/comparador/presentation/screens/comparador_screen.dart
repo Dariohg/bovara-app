@@ -57,7 +57,7 @@ class ComparadorScreen extends ConsumerWidget {
                       size: 16,
                       color: AppColors.accent,
                     ),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: AppSpacing.s4),
                     Text(
                       'Cambiar (${selectedIds.length})',
                       style: const TextStyle(
@@ -70,7 +70,7 @@ class ComparadorScreen extends ConsumerWidget {
                 ),
               ),
             ),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSpacing.s8),
         ],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
@@ -102,7 +102,7 @@ class ComparadorScreen extends ConsumerWidget {
                       size: 40,
                       color: AppColors.danger,
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: AppSpacing.s12),
                     const Text(
                       'Error al cargar datos',
                       style: TextStyle(
@@ -111,7 +111,7 @@ class ComparadorScreen extends ConsumerWidget {
                         color: AppColors.textTertiary,
                       ),
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: AppSpacing.s4),
                     Text(
                       error.toString(),
                       style: const TextStyle(
@@ -120,7 +120,7 @@ class ComparadorScreen extends ConsumerWidget {
                       ),
                       textAlign: TextAlign.center,
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: AppSpacing.s16),
                     TextButton(
                       onPressed: () => ref.invalidate(comparadorDataProvider),
                       child: const Text('Reintentar'),
@@ -152,7 +152,7 @@ class ComparadorScreen extends ConsumerWidget {
                 size: 36,
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSpacing.s20),
             const Text(
               'Compara tus animales',
               style: TextStyle(
@@ -161,7 +161,7 @@ class ComparadorScreen extends ConsumerWidget {
                 color: AppColors.textPrimary,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.s8),
             const Text(
               'Selecciona hasta 3 animales para comparar sus pesos, producción, datos de salud y más.',
               style: TextStyle(
@@ -171,7 +171,7 @@ class ComparadorScreen extends ConsumerWidget {
               ),
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: AppSpacing.s24),
             SizedBox(
               width: double.infinity,
               height: 48,
@@ -213,24 +213,24 @@ class ComparadorScreen extends ConsumerWidget {
         children: [
           // Header con avatares
           ComparisonHeader(animals: data.animals),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.s16),
 
           // Tabla de datos generales
           ComparisonStatsTable(animals: data.animals),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.s16),
 
           // Gráfica de peso
           WeightComparisonChart(animals: data.animals),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.s16),
 
           // Gráfica de producción lechera (solo si aplica)
           if (data.hasProduccion)
             MilkComparisonChart(animals: data.animals),
 
-          if (data.hasProduccion) const SizedBox(height: 16),
+          if (data.hasProduccion) const SizedBox(height: AppSpacing.s16),
 
           // Espacio inferior para scroll cómodo
-          const SizedBox(height: 24),
+          const SizedBox(height: AppSpacing.s24),
         ],
       ),
     );

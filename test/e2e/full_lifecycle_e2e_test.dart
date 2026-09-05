@@ -7,7 +7,6 @@ import 'package:bovara_multiplatform/features/produccion/data/produccion_reposit
 import 'package:bovara_multiplatform/features/bitacora/data/bitacora_repository.dart';
 import 'package:bovara_multiplatform/features/bitacora/data/auto_bitacora_logger.dart';
 import 'package:drift/drift.dart' show Value;
-import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'helpers/fake_image_service.dart';
 import 'helpers/test_db.dart';

@@ -28,7 +28,7 @@ Future<void> generarYCompartirFicha(
         mainAxisSize: MainAxisSize.min,
         children: [
           LinearProgressIndicator(color: AppColors.accent),
-          SizedBox(height: 20),
+          SizedBox(height: AppSpacing.s20),
           Text('Generando ficha PDF...', textAlign: TextAlign.center),
         ],
       ),

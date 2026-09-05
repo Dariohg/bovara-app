@@ -82,7 +82,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                   'Cada ciclo de lactancia corresponde a una cría.',
                   style: TextStyle(fontSize: 12, color: AppColors.textTertiary),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: AppSpacing.s8),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
@@ -108,7 +108,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                       ),
                   ],
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: AppSpacing.s8),
                 lactanciasAsync.when(
                   loading: () => const SizedBox.shrink(),
                   error: (_, __) => const SizedBox.shrink(),
@@ -578,7 +578,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
             height: MediaQuery.of(ctx).size.height * 0.72,
             child: Column(
               children: [
-                const SizedBox(height: 8),
+                const SizedBox(height: AppSpacing.s8),
                 Container(
                   width: 38,
                   height: 4,
@@ -899,7 +899,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                   }
                 },
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: AppSpacing.s4),
               const Text(
                 'Después podrás iniciar otro ciclo cuando lo necesites.',
                 style: TextStyle(fontSize: 11, color: AppColors.textTertiary),
@@ -972,7 +972,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                       errorText: errorText,
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: AppSpacing.s12),
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(
@@ -1080,7 +1080,7 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
                       errorText: errorText,
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: AppSpacing.s12),
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(

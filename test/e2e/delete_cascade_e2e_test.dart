@@ -1,14 +1,9 @@
 import 'package:bovara_multiplatform/core/database/app_database.dart';
-import 'package:bovara_multiplatform/features/ganado/data/ganado_repository_impl.dart';
-import 'package:bovara_multiplatform/features/ganado/domain/ganado_domain_constants.dart';
 import 'package:bovara_multiplatform/features/salud/data/salud_repository.dart';
 import 'package:bovara_multiplatform/features/reproduccion/data/reproduccion_repository.dart';
 import 'package:bovara_multiplatform/features/produccion/data/produccion_repository.dart';
-import 'package:drift/drift.dart' show Value;
-import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'helpers/fake_image_service.dart';
 import 'helpers/test_db.dart';
 import 'helpers/test_data.dart';
 
@@ -16,7 +11,6 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   late AppDatabase db;
-  late GanadoRepository ganadoRepo;
   late SaludRepository saludRepo;
   late ReproduccionRepository reproRepo;
   late ProduccionRepository produccionRepo;
@@ -27,7 +21,6 @@ void main() {
     // Enable foreign keys so CASCADE and SET NULL constraints work in tests.
     // The production _openConnection() sets this PRAGMA, but forTesting() does not.
     db.customStatement('PRAGMA foreign_keys = ON');
-    ganadoRepo = GanadoRepository(db.ganadoDao, FakeImageService());
     saludRepo = SaludRepository(db.saludDao);
     reproRepo = ReproduccionRepository(db.reproduccionDao);
     produccionRepo = ProduccionRepository(db.produccionDao);

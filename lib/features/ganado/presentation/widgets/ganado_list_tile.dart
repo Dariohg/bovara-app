@@ -102,7 +102,7 @@ class _GanadoListTileState extends State<GanadoListTile>
                 ),
               ),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppSpacing.s12),
 
             // Info
             Expanded(

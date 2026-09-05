@@ -294,7 +294,7 @@ class _PesajeRapidoScreenState extends ConsumerState<PesajeRapidoScreen> {
             ),
             onPressed: _pickSessionDate,
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSpacing.s8),
         ],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
@@ -617,7 +617,7 @@ class _PesajeRapidoScreenState extends ConsumerState<PesajeRapidoScreen> {
                           ? AppColors.textTertiary
                           : AppColors.textMuted,
                     ),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: AppSpacing.s4),
                     Text(
                       _lastPeso != null
                           ? 'Ultimo peso: ${_lastPeso!.toStringAsFixed(1)} kg'

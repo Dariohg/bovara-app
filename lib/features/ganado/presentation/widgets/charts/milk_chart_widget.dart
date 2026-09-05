@@ -139,7 +139,7 @@ class _MilkChartWidgetState extends State<MilkChartWidget> {
                       size: 14,
                       color: AppColors.tipoToro,
                     ),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: AppSpacing.s4),
                     Text(
                       'Máx visible: ${maxVisible.toStringAsFixed(1)} L',
                       style: const TextStyle(

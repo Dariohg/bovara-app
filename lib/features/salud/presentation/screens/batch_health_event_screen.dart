@@ -210,7 +210,7 @@ class _BatchHealthEventScreenState
                         borderRadius: BorderRadius.circular(2),
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AppSpacing.s8),
                     Text(
                       entry.key,
                       style: const TextStyle(
@@ -219,7 +219,7 @@ class _BatchHealthEventScreenState
                         color: AppColors.textPrimary,
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AppSpacing.s8),
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 8,
@@ -334,7 +334,7 @@ class _BatchHealthEventScreenState
                       size: 18,
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: AppSpacing.s12),
                   Expanded(
                     child: Text(
                       _selectedMedicamento!.nombre,
@@ -371,7 +371,7 @@ class _BatchHealthEventScreenState
               letterSpacing: -0.3,
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.s12),
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -408,7 +408,7 @@ class _BatchHealthEventScreenState
               );
             }).toList(),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.s20),
 
           // Dosis
           Container(
@@ -466,7 +466,7 @@ class _BatchHealthEventScreenState
                     ),
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.s16),
 
                 LayoutBuilder(
                   builder: (context, constraints) {
@@ -615,7 +615,7 @@ class _BatchHealthEventScreenState
                       return Column(
                         children: [
                           fechaAplicacionField,
-                          const SizedBox(height: 12),
+                          const SizedBox(height: AppSpacing.s12),
                           proximaDosisField,
                         ],
                       );
@@ -624,7 +624,7 @@ class _BatchHealthEventScreenState
                     return Row(
                       children: [
                         Expanded(child: fechaAplicacionField),
-                        const SizedBox(width: 12),
+                        const SizedBox(width: AppSpacing.s12),
                         Expanded(child: proximaDosisField),
                       ],
                     );
@@ -644,7 +644,7 @@ class _BatchHealthEventScreenState
                       ),
                     ),
                   ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.s16),
 
                 TextFormField(
                   controller: _obsCtrl,
@@ -923,7 +923,7 @@ class _BatchBottomBar extends ConsumerWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppSpacing.s12),
           ],
           Expanded(
             child: SizedBox(

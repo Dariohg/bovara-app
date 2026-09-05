@@ -119,7 +119,7 @@ class _GanadoListScreenState extends ConsumerState<GanadoListScreen> {
               _statusMenuItem('muerto',  'Muertos',  AppColors.danger),
             ],
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSpacing.s12),
         ],
       ),
       body: Column(
@@ -172,7 +172,7 @@ class _GanadoListScreenState extends ConsumerState<GanadoListScreen> {
 
                 // Chips — solo cuando no hay búsqueda activa
                 if (!isSearching) ...[
-                  const SizedBox(height: 12),
+                  const SizedBox(height: AppSpacing.s12),
                   SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
                     child: Row(
@@ -182,7 +182,7 @@ class _GanadoListScreenState extends ConsumerState<GanadoListScreen> {
                           isSelected: currentCategory == null,
                           onTap: () => categoryNotifier.state = null,
                         ),
-                        const SizedBox(width: 8),
+                        const SizedBox(width: AppSpacing.s8),
                         ...filterTags.map((tag) => Padding(
                           padding: const EdgeInsets.only(right: 8),
                           child: _CategoryChip(
@@ -296,7 +296,7 @@ class _GanadoListScreenState extends ConsumerState<GanadoListScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(Icons.search_off_rounded, size: 40, color: AppColors.textDisabled),
-            SizedBox(height: 12),
+            SizedBox(height: AppSpacing.s12),
             Text(
               'Sin resultados',
               style: TextStyle(
@@ -305,7 +305,7 @@ class _GanadoListScreenState extends ConsumerState<GanadoListScreen> {
                 color: AppColors.textTertiary,
               ),
             ),
-            SizedBox(height: 4),
+            SizedBox(height: AppSpacing.s4),
             Text(
               'Intenta con otro nombre o arete',
               style: TextStyle(fontSize: 13, color: AppColors.textMuted),

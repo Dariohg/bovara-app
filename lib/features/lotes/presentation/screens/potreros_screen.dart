@@ -83,7 +83,7 @@ class PotrerosScreen extends ConsumerWidget {
                         size: 30,
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: AppSpacing.s16),
                     const Text(
                       'Sin potreros creados',
                       style: TextStyle(
@@ -288,7 +288,7 @@ class _PotreroCard extends StatelessWidget {
                 color: tipoColor,
               ),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppSpacing.s12),
 
             // Info
             Expanded(
@@ -310,7 +310,7 @@ class _PotreroCard extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: AppSpacing.s8),
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 7, vertical: 2),
@@ -330,7 +330,7 @@ class _PotreroCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppSpacing.s4),
                   Row(
                     children: [
                       if (potrero.superficie != null) ...[
@@ -344,7 +344,7 @@ class _PotreroCard extends StatelessWidget {
                             color: AppColors.textTertiary,
                           ),
                         ),
-                        const SizedBox(width: 12),
+                        const SizedBox(width: AppSpacing.s12),
                       ],
                       if (potrero.capacidad != null) ...[
                         const Icon(Icons.pets_rounded,
@@ -357,7 +357,7 @@ class _PotreroCard extends StatelessWidget {
                             color: AppColors.textTertiary,
                           ),
                         ),
-                        const SizedBox(width: 12),
+                        const SizedBox(width: AppSpacing.s12),
                       ],
                       const Icon(Icons.inventory_2_outlined,
                           size: 13, color: AppColors.textMuted),
@@ -533,7 +533,7 @@ class _AddEditPotreroSheetState extends ConsumerState<_AddEditPotreroSheet> {
                   ),
                 ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: AppSpacing.s20),
 
               // Title
               Text(
@@ -545,7 +545,7 @@ class _AddEditPotreroSheetState extends ConsumerState<_AddEditPotreroSheet> {
                   letterSpacing: -0.3,
                 ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: AppSpacing.s20),
 
               // Nombre
               TextFormField(
@@ -562,7 +562,7 @@ class _AddEditPotreroSheetState extends ConsumerState<_AddEditPotreroSheet> {
                 validator: (v) =>
                     (v == null || v.trim().isEmpty) ? 'Requerido' : null,
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSpacing.s16),
 
               // Tipo
               const Text(
@@ -574,7 +574,7 @@ class _AddEditPotreroSheetState extends ConsumerState<_AddEditPotreroSheet> {
                   letterSpacing: 0.4,
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSpacing.s8),
               Row(
                 children: _tipoOptions.map((opt) {
                   final (value, label, icon) = opt;
@@ -610,7 +610,7 @@ class _AddEditPotreroSheetState extends ConsumerState<_AddEditPotreroSheet> {
                                   color: isSelected
                                       ? AppColors.accent
                                       : AppColors.textMuted),
-                              const SizedBox(height: 4),
+                              const SizedBox(height: AppSpacing.s4),
                               Text(
                                 label,
                                 style: TextStyle(
@@ -631,7 +631,7 @@ class _AddEditPotreroSheetState extends ConsumerState<_AddEditPotreroSheet> {
                   );
                 }).toList(),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSpacing.s16),
 
               // Superficie & Capacidad
               Row(
@@ -651,7 +651,7 @@ class _AddEditPotreroSheetState extends ConsumerState<_AddEditPotreroSheet> {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: AppSpacing.s12),
                   Expanded(
                     child: TextFormField(
                       controller: _capacidadCtrl,
@@ -671,7 +671,7 @@ class _AddEditPotreroSheetState extends ConsumerState<_AddEditPotreroSheet> {
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSpacing.s16),
 
               // Notas
               TextFormField(
@@ -689,7 +689,7 @@ class _AddEditPotreroSheetState extends ConsumerState<_AddEditPotreroSheet> {
                   alignLabelWithHint: true,
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSpacing.s24),
 
               // Save
               SizedBox(

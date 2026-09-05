@@ -236,7 +236,7 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
             children: [
               // 1. TIPO
               const _SectionLabel('Tipo de Aplicación'),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
@@ -251,11 +251,11 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                     )
                     .toList(),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSpacing.s24),
 
               // 2. MEDICAMENTO
               const _SectionLabel('Producto / Medicamento'),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               _productoCtrl.text.isEmpty
                   ? _FormGroup(
                       child: InkWell(
@@ -282,7 +282,7 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                                 color: AppColors.textTertiary,
                                 size: 20,
                               ),
-                              SizedBox(width: 8),
+                              SizedBox(width: AppSpacing.s8),
                               Text(
                                 'Seleccionar medicamento',
                                 style: TextStyle(
@@ -312,7 +312,7 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                               size: 18,
                             ),
                           ),
-                          const SizedBox(width: 12),
+                          const SizedBox(width: AppSpacing.s12),
                           Expanded(
                             child: Text(
                               _productoCtrl.text,
@@ -345,11 +345,11 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                         ],
                       ),
                     ),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSpacing.s24),
 
               // 3. DOSIS Y FECHAS
               const _SectionLabel('Dosis y Fechas'),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               _FormGroup(
                 child: Column(
                   children: [
@@ -372,7 +372,7 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                       ).copyWith(suffixText: 'ml'),
                       validator: FormValidators.positiveNumber,
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: AppSpacing.s16),
                     LayoutBuilder(
                       builder: (context, constraints) {
                         final isNarrow = constraints.maxWidth < 430;
@@ -483,7 +483,7 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                           return Column(
                             children: [
                               children[0],
-                              const SizedBox(height: 12),
+                              const SizedBox(height: AppSpacing.s12),
                               children[1],
                             ],
                           );
@@ -492,7 +492,7 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                         return Row(
                           children: [
                             Expanded(child: children[0]),
-                            const SizedBox(width: 12),
+                            const SizedBox(width: AppSpacing.s12),
                             Expanded(child: children[1]),
                           ],
                         );
@@ -515,11 +515,11 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                   ],
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSpacing.s24),
 
               // 4. OBSERVACIONES
               const _SectionLabel('Observaciones'),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               _FormGroup(
                 child: TextFormField(
                   controller: _obsCtrl,
@@ -534,7 +534,7 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                   maxLines: 3,
                 ),
               ),
-              const SizedBox(height: 32),
+              const SizedBox(height: AppSpacing.s32),
 
               // BOTÓN GUARDAR
               GestureDetector(
@@ -594,7 +594,7 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                                 color: Colors.white,
                                 size: 20,
                               ),
-                              SizedBox(width: 8),
+                              SizedBox(width: AppSpacing.s8),
                               Text(
                                 'Guardar Aplicación',
                                 style: TextStyle(

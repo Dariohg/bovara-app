@@ -47,7 +47,7 @@ class GanadoListItem extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppSpacing.s12),
 
             // Textos
             Expanded(

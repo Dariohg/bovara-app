@@ -75,7 +75,7 @@ class WeightChartWidget extends StatelessWidget {
                 child: Row(
                   children: [
                     const Icon(Icons.trending_up, size: 16, color: mainColor),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: AppSpacing.s4),
                     Text(
                       '${(sorted.last.peso - sorted.first.peso).toStringAsFixed(1)} kg',
                       style: const TextStyle(color: mainColor, fontWeight: FontWeight.bold, fontSize: 12),

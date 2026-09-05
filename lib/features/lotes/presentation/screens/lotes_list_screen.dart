@@ -111,7 +111,7 @@ class _LotesListScreenState extends ConsumerState<LotesListScreen> {
               ),
             ],
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSpacing.s8),
         ],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
@@ -337,7 +337,7 @@ class _LoteCard extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppSpacing.s12),
 
             // Info
             Expanded(
@@ -359,7 +359,7 @@ class _LoteCard extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: AppSpacing.s8),
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 8, vertical: 2),
@@ -378,13 +378,13 @@ class _LoteCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppSpacing.s4),
                   Row(
                     children: [
                       if (potrero != null) ...[
                         const Icon(Icons.fence_rounded,
                             size: 13, color: AppColors.textMuted),
-                        const SizedBox(width: 4),
+                        const SizedBox(width: AppSpacing.s4),
                         Text(
                           potrero!.nombre,
                           style: const TextStyle(
@@ -392,11 +392,11 @@ class _LoteCard extends StatelessWidget {
                             color: AppColors.textTertiary,
                           ),
                         ),
-                        const SizedBox(width: 12),
+                        const SizedBox(width: AppSpacing.s12),
                       ],
                       const Icon(Icons.pets_rounded,
                           size: 13, color: AppColors.textMuted),
-                      const SizedBox(width: 4),
+                      const SizedBox(width: AppSpacing.s4),
                       Text(
                         '$animalCount animal${animalCount == 1 ? '' : 'es'}',
                         style: const TextStyle(
@@ -451,7 +451,7 @@ class _EmptyState extends StatelessWidget {
                 size: 30,
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.s16),
             Text(
               hasFilter ? 'Sin lotes en esta categoria' : 'Sin lotes creados',
               style: const TextStyle(

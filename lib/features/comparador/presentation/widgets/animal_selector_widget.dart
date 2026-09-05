@@ -71,7 +71,7 @@ class _AnimalSelectorSheetState extends ConsumerState<_AnimalSelectorSheet> {
               ),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.s12),
 
           // Titulo
           Padding(
@@ -203,7 +203,7 @@ class _AnimalSelectorSheetState extends ConsumerState<_AnimalSelectorSheet> {
                           size: 40,
                           color: AppColors.textDisabled,
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: AppSpacing.s12),
                         const Text(
                           'Sin resultados',
                           style: TextStyle(
@@ -212,7 +212,7 @@ class _AnimalSelectorSheetState extends ConsumerState<_AnimalSelectorSheet> {
                             color: AppColors.textTertiary,
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        const SizedBox(height: AppSpacing.s4),
                         Text(
                           _query.isNotEmpty
                               ? 'Intenta con otro nombre o arete'
@@ -383,7 +383,7 @@ class _AnimalCheckTile extends StatelessWidget {
                     : null,
               ),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppSpacing.s12),
 
             // Info del animal
             Expanded(
@@ -411,7 +411,7 @@ class _AnimalCheckTile extends StatelessWidget {
                         ),
                       ),
                       if (ganado.edad != null) ...[
-                        const SizedBox(width: 8),
+                        const SizedBox(width: AppSpacing.s8),
                         Container(
                           width: 3,
                           height: 3,
@@ -420,7 +420,7 @@ class _AnimalCheckTile extends StatelessWidget {
                             shape: BoxShape.circle,
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        const SizedBox(width: AppSpacing.s8),
                         Flexible(
                           child: Text(
                             ganado.edad!,

@@ -117,7 +117,7 @@ class _SplashScreenState extends State<SplashScreen>
                       height: size.width * 0.38,
                     ),
                   ),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: AppSpacing.s32),
                   const Text(
                     'BOVARA',
                     style: TextStyle(
@@ -127,7 +127,7 @@ class _SplashScreenState extends State<SplashScreen>
                       letterSpacing: 10,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: AppSpacing.s8),
                   Text(
                     'Gestión Ganadera',
                     style: TextStyle(
