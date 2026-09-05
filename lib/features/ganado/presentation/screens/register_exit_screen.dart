@@ -136,6 +136,7 @@ class RegisterExitScreen extends ConsumerWidget {
           ),
         ),
         leading: IconButton(
+          tooltip: 'Regresar',
           icon: const Icon(Icons.arrow_back_rounded, color: AppColors.textPrimary),
           onPressed: () => context.pop(),
         ),
@@ -561,13 +562,16 @@ class _ConfirmButtonState extends State<_ConfirmButton>
                   ],
           ),
           child: widget.isLoading
-              ? const Center(
+              ? Center(
                   child: SizedBox(
                     width: 22,
                     height: 22,
-                    child: CircularProgressIndicator(
-                      color: Colors.white,
-                      strokeWidth: 2.5,
+                    child: Semantics(
+                      label: 'Cargando',
+                      child: CircularProgressIndicator(
+                        color: Colors.white,
+                        strokeWidth: 2.5,
+                      ),
                     ),
                   ),
                 )

@@ -130,42 +130,46 @@ class _AnimalSelectorSheetState extends ConsumerState<_AnimalSelectorSheet> {
                 borderRadius: BorderRadius.circular(AppRadius.md),
                 border: Border.all(color: AppColors.border),
               ),
-              child: TextField(
-                controller: _searchCtrl,
-                onChanged: (v) => setState(() => _query = v.toLowerCase()),
-                style: const TextStyle(
-                  fontSize: 14,
-                  color: AppColors.textPrimary,
-                ),
-                decoration: InputDecoration(
-                  hintText: 'Buscar por nombre o arete...',
-                  hintStyle: const TextStyle(
-                    color: AppColors.textMuted,
+              child: Semantics(
+                label: 'Buscar por nombre o arete',
+                textField: true,
+                child: TextField(
+                  controller: _searchCtrl,
+                  onChanged: (v) => setState(() => _query = v.toLowerCase()),
+                  style: const TextStyle(
                     fontSize: 14,
+                    color: AppColors.textPrimary,
                   ),
-                  prefixIcon: const Icon(
-                    Icons.search_rounded,
-                    color: AppColors.textMuted,
-                    size: 20,
-                  ),
-                  suffixIcon: _query.isNotEmpty
-                      ? GestureDetector(
-                          onTap: () {
-                            _searchCtrl.clear();
-                            setState(() => _query = '');
-                          },
-                          child: const Icon(
-                            Icons.close_rounded,
-                            color: AppColors.textMuted,
-                            size: 18,
-                          ),
-                        )
-                      : null,
-                  border: InputBorder.none,
-                  isDense: true,
-                  contentPadding: const EdgeInsets.symmetric(
-                    vertical: 12,
-                    horizontal: 4,
+                  decoration: InputDecoration(
+                    hintText: 'Buscar por nombre o arete...',
+                    hintStyle: const TextStyle(
+                      color: AppColors.textMuted,
+                      fontSize: 14,
+                    ),
+                    prefixIcon: const Icon(
+                      Icons.search_rounded,
+                      color: AppColors.textMuted,
+                      size: 20,
+                    ),
+                    suffixIcon: _query.isNotEmpty
+                        ? GestureDetector(
+                            onTap: () {
+                              _searchCtrl.clear();
+                              setState(() => _query = '');
+                            },
+                            child: const Icon(
+                              Icons.close_rounded,
+                              color: AppColors.textMuted,
+                              size: 18,
+                            ),
+                          )
+                        : null,
+                    border: InputBorder.none,
+                    isDense: true,
+                    contentPadding: const EdgeInsets.symmetric(
+                      vertical: 12,
+                      horizontal: 4,
+                    ),
                   ),
                 ),
               ),
@@ -253,10 +257,13 @@ class _AnimalSelectorSheetState extends ConsumerState<_AnimalSelectorSheet> {
                   },
                 );
               },
-              loading: () => const Center(
-                child: CircularProgressIndicator(
-                  color: AppColors.accent,
-                  strokeWidth: 2,
+              loading: () => Center(
+                child: Semantics(
+                  label: 'Cargando',
+                  child: CircularProgressIndicator(
+                    color: AppColors.accent,
+                    strokeWidth: 2,
+                  ),
                 ),
               ),
               error: (_, __) => const Center(
@@ -353,24 +360,28 @@ class _AnimalCheckTile extends StatelessWidget {
         child: Row(
           children: [
             // Checkbox
-            Container(
-              width: 22,
-              height: 22,
-              decoration: BoxDecoration(
-                color: isSelected ? AppColors.accent : Colors.transparent,
-                borderRadius: BorderRadius.circular(6),
-                border: Border.all(
-                  color: isSelected ? AppColors.accent : AppColors.border,
-                  width: isSelected ? 0 : 1.5,
+            Semantics(
+              label: 'Seleccionar animal',
+              checked: isSelected,
+              child: Container(
+                width: 22,
+                height: 22,
+                decoration: BoxDecoration(
+                  color: isSelected ? AppColors.accent : Colors.transparent,
+                  borderRadius: BorderRadius.circular(6),
+                  border: Border.all(
+                    color: isSelected ? AppColors.accent : AppColors.border,
+                    width: isSelected ? 0 : 1.5,
+                  ),
                 ),
+                child: isSelected
+                    ? const Icon(
+                        Icons.check_rounded,
+                        color: Colors.white,
+                        size: 16,
+                      )
+                    : null,
               ),
-              child: isSelected
-                  ? const Icon(
-                      Icons.check_rounded,
-                      color: Colors.white,
-                      size: 16,
-                    )
-                  : null,
             ),
             const SizedBox(width: 12),
 

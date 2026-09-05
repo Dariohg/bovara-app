@@ -75,8 +75,8 @@ class ArbolGenealogicoScreen extends ConsumerWidget {
         ),
       ),
       body: arbolAsync.when(
-        loading: () => const Center(
-          child: CircularProgressIndicator(color: AppColors.accent, strokeWidth: 2),
+        loading: () => Center(
+          child: Semantics(label: 'Cargando', child: const CircularProgressIndicator(color: AppColors.accent, strokeWidth: 2)),
         ),
         error: (err, _) => Center(
           child: Text('Error al cargar árbol: $err',
@@ -474,7 +474,7 @@ class _BezierBranchPainter extends CustomPainter {
         ),
         textDirection: TextDirection.ltr,
         textAlign: TextAlign.center,
-        textScaler: TextScaler.noScaling,
+        textScaler: const TextScaler.linear(1.0),
       )..layout(maxWidth: pillW - 6);
 
       tp.paint(canvas, Offset(midX - tp.width / 2, midY - tp.height / 2));

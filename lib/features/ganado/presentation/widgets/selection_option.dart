@@ -45,8 +45,12 @@ class _SelectionOptionState extends State<SelectionOption>
     final color = widget.selectedColor;
 
     return Expanded(
-      child: GestureDetector(
-        onTapDown: (_) {
+      child: Semantics(
+        label: widget.title,
+        selected: widget.isSelected,
+        button: true,
+        child: GestureDetector(
+          onTapDown: (_) {
           HapticFeedback.selectionClick();
           _ctrl.animateWith(SpringSimulation(_spring, 0, 1, 10));
         },
@@ -105,6 +109,7 @@ class _SelectionOptionState extends State<SelectionOption>
             ),
           ),
         ),
+      ),
       ),
     );
   }

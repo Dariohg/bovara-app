@@ -91,6 +91,7 @@ class _AddMovimientoScreenState extends ConsumerState<AddMovimientoScreen> {
           ),
         ),
         leading: IconButton(
+          tooltip: 'Regresar',
           icon: const Icon(Icons.arrow_back_rounded, color: AppColors.textPrimary),
           onPressed: () => context.pop(),
         ),
@@ -371,12 +372,15 @@ class _AddMovimientoScreenState extends ConsumerState<AddMovimientoScreen> {
                 child: ElevatedButton.icon(
                   onPressed: _isSaving ? null : _save,
                   icon: _isSaving
-                      ? const SizedBox(
+                      ? SizedBox(
                           width: 20,
                           height: 20,
-                          child: CircularProgressIndicator(
-                            color: Colors.white,
-                            strokeWidth: 2,
+                          child: Semantics(
+                            label: 'Cargando',
+                            child: CircularProgressIndicator(
+                              color: Colors.white,
+                              strokeWidth: 2,
+                            ),
                           ),
                         )
                       : const Icon(Icons.save_rounded, size: 20),

@@ -84,10 +84,13 @@ class ComparadorScreen extends ConsumerWidget {
                 if (data == null) return _buildEmptyState(context, ref);
                 return _buildComparison(context, ref, data);
               },
-              loading: () => const Center(
-                child: CircularProgressIndicator(
-                  color: AppColors.accent,
-                  strokeWidth: 2,
+              loading: () => Center(
+                child: Semantics(
+                  label: 'Cargando',
+                  child: CircularProgressIndicator(
+                    color: AppColors.accent,
+                    strokeWidth: 2,
+                  ),
                 ),
               ),
               error: (error, _) => Center(

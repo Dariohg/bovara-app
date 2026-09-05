@@ -65,6 +65,7 @@ class _LoteDetailScreenState extends ConsumerState<LoteDetailScreen> {
           ),
         ),
         leading: IconButton(
+          tooltip: 'Regresar',
           icon: const Icon(Icons.arrow_back_rounded,
               color: AppColors.textPrimary),
           onPressed: () => context.pop(),
@@ -984,12 +985,15 @@ class _AnimalSelectorSheetState extends ConsumerState<_AnimalSelectorSheet> {
                     elevation: 0,
                   ),
                   child: _saving
-                      ? const SizedBox(
+                      ? SizedBox(
                           width: 20,
                           height: 20,
-                          child: CircularProgressIndicator(
-                            color: Colors.white,
-                            strokeWidth: 2,
+                          child: Semantics(
+                            label: 'Cargando',
+                            child: CircularProgressIndicator(
+                              color: Colors.white,
+                              strokeWidth: 2,
+                            ),
                           ),
                         )
                       : Text(

@@ -222,15 +222,18 @@ class _AddEditLoteScreenState extends ConsumerState<AddEditLoteScreen> {
           ),
           actions: [
             if (_saving)
-              const Padding(
-                padding: EdgeInsets.only(right: 16),
+              Padding(
+                padding: const EdgeInsets.only(right: 16),
                 child: Center(
                   child: SizedBox(
                     width: 18,
                     height: 18,
-                    child: CircularProgressIndicator(
-                      color: AppColors.accent,
-                      strokeWidth: 2,
+                    child: Semantics(
+                      label: 'Cargando',
+                      child: CircularProgressIndicator(
+                        color: AppColors.accent,
+                        strokeWidth: 2,
+                      ),
                     ),
                   ),
                 ),
@@ -257,7 +260,7 @@ class _AddEditLoteScreenState extends ConsumerState<AddEditLoteScreen> {
           ],
         ),
         body: _loading
-          ? const Center(child: CircularProgressIndicator(color: AppColors.accent))
+          ? Center(child: Semantics(label: 'Cargando', child: CircularProgressIndicator(color: AppColors.accent)))
           : SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           child: Form(
@@ -485,12 +488,15 @@ class _AddEditLoteScreenState extends ConsumerState<AddEditLoteScreen> {
                       ),
                     ),
                     child: _saving
-                        ? const SizedBox(
+                        ? SizedBox(
                             width: 22,
                             height: 22,
-                            child: CircularProgressIndicator(
-                              color: Colors.white,
-                              strokeWidth: 2,
+                            child: Semantics(
+                              label: 'Cargando',
+                              child: CircularProgressIndicator(
+                                color: Colors.white,
+                                strokeWidth: 2,
+                              ),
                             ),
                           )
                         : Text(

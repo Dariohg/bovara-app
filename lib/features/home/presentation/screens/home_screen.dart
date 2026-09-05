@@ -162,12 +162,15 @@ class _SearchBarState extends State<_SearchBar> {
           ),
         ],
       ),
-      child: TextField(
-        controller: _ctrl,
-        onChanged: widget.onChanged,
-        style: const TextStyle(fontSize: 14, color: AppColors.textPrimary),
-        decoration: InputDecoration(
-          hintText: 'Buscar por nombre o arete…',
+      child: Semantics(
+        label: 'Buscar por nombre o arete',
+        textField: true,
+        child: TextField(
+          controller: _ctrl,
+          onChanged: widget.onChanged,
+          style: const TextStyle(fontSize: 14, color: AppColors.textPrimary),
+          decoration: InputDecoration(
+            hintText: 'Buscar por nombre o arete…',
           hintStyle: const TextStyle(color: AppColors.textMuted, fontSize: 14),
           prefixIcon: const Icon(
             Icons.search_rounded,
@@ -196,6 +199,7 @@ class _SearchBarState extends State<_SearchBar> {
             horizontal: 4,
           ),
         ),
+      ),
       ),
     );
   }
@@ -597,33 +601,36 @@ class _EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(top: 8),
-      padding: const EdgeInsets.all(32),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(AppRadius.xl),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: const Column(
-        children: [
-          Icon(Icons.pets_rounded, size: 48, color: AppColors.textDisabled),
-          SizedBox(height: 12),
-          Text(
-            'Aún no hay ganado registrado',
-            style: TextStyle(
-              fontWeight: FontWeight.w600,
-              fontSize: 15,
-              color: AppColors.textSecondary,
+    return Semantics(
+      label: 'No hay ganado registrado. Toca el botón para agregar tu primer animal.',
+      child: Container(
+        margin: const EdgeInsets.only(top: 8),
+        padding: const EdgeInsets.all(32),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(AppRadius.xl),
+          border: Border.all(color: AppColors.border),
+        ),
+        child: const Column(
+          children: [
+            Icon(Icons.pets_rounded, size: 48, color: AppColors.textDisabled),
+            SizedBox(height: 12),
+            Text(
+              'Aún no hay ganado registrado',
+              style: TextStyle(
+                fontWeight: FontWeight.w600,
+                fontSize: 15,
+                color: AppColors.textSecondary,
+              ),
             ),
-          ),
-          SizedBox(height: 4),
-          Text(
-            'Toca el botón + para agregar el primero',
-            style: TextStyle(fontSize: 13, color: AppColors.textMuted),
-            textAlign: TextAlign.center,
-          ),
-        ],
+            SizedBox(height: 4),
+            Text(
+              'Toca el botón + para agregar el primero',
+              style: TextStyle(fontSize: 13, color: AppColors.textMuted),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
       ),
     );
   }

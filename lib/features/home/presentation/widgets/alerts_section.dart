@@ -74,14 +74,16 @@ class _AlertsContent extends ConsumerWidget {
                       : const Color(0xFF0F766E).withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(AppRadius.md),
                 ),
-                child: Icon(
-                  hasUrgentes
-                      ? Icons.warning_amber_rounded
-                      : Icons.notifications_active_outlined,
-                  size: 18,
-                  color: hasUrgentes
-                      ? AppColors.danger
-                      : const Color(0xFF0F766E),
+                child: ExcludeSemantics(
+                  child: Icon(
+                    hasUrgentes
+                        ? Icons.warning_amber_rounded
+                        : Icons.notifications_active_outlined,
+                    size: 18,
+                    color: hasUrgentes
+                        ? AppColors.danger
+                        : const Color(0xFF0F766E),
+                  ),
                 ),
               ),
               const SizedBox(width: 10),
@@ -170,10 +172,13 @@ class _AlertsContent extends ConsumerWidget {
                   builder: (context, ref, _) {
                     final async = ref.watch(alertasActivasProvider);
                     return async.when(
-                      loading: () => const Center(
-                        child: CircularProgressIndicator(
-                          color: AppColors.accent,
-                          strokeWidth: 2,
+                      loading: () => Center(
+                        child: Semantics(
+                          label: 'Cargando',
+                          child: CircularProgressIndicator(
+                            color: AppColors.accent,
+                            strokeWidth: 2,
+                          ),
                         ),
                       ),
                       error: (_, __) => const Center(
@@ -307,7 +312,9 @@ class _AlertPreviewCard extends ConsumerWidget {
                     color: meta.accent.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(9),
                   ),
-                  child: Icon(meta.icon, size: 16, color: meta.accent),
+                  child: ExcludeSemantics(
+                    child: Icon(meta.icon, size: 16, color: meta.accent),
+                  ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
@@ -350,10 +357,12 @@ class _AlertPreviewCard extends ConsumerWidget {
             const SizedBox(height: 7),
             Row(
               children: [
-                const Icon(
-                  Icons.event_outlined,
-                  size: 14,
-                  color: AppColors.textTertiary,
+                const ExcludeSemantics(
+                  child: Icon(
+                    Icons.event_outlined,
+                    size: 14,
+                    color: AppColors.textTertiary,
+                  ),
                 ),
                 const SizedBox(width: 4),
                 Expanded(
@@ -440,7 +449,9 @@ class _AlertInboxTile extends ConsumerWidget {
                     color: meta.accent.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(AppRadius.sm),
                   ),
-                  child: Icon(meta.icon, size: 15, color: meta.accent),
+                  child: ExcludeSemantics(
+                    child: Icon(meta.icon, size: 15, color: meta.accent),
+                  ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
@@ -824,31 +835,35 @@ class _AlertActions {
                         ),
                       ),
                       const SizedBox(height: 12),
-                      TextField(
-                        decoration: InputDecoration(
-                          hintText: 'Buscar por arete o nombre...',
-                          prefixIcon: const Icon(
-                            Icons.search_rounded,
-                            size: 20,
-                          ),
-                          isDense: true,
-                          filled: true,
-                          fillColor: AppColors.surface,
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(AppRadius.md),
-                            borderSide: const BorderSide(
-                              color: AppColors.border,
+                      Semantics(
+                        label: 'Buscar animal',
+                        textField: true,
+                        child: TextField(
+                          decoration: InputDecoration(
+                            hintText: 'Buscar por arete o nombre...',
+                            prefixIcon: const Icon(
+                              Icons.search_rounded,
+                              size: 20,
+                            ),
+                            isDense: true,
+                            filled: true,
+                            fillColor: AppColors.surface,
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(AppRadius.md),
+                              borderSide: const BorderSide(
+                                color: AppColors.border,
+                              ),
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(AppRadius.md),
+                              borderSide: const BorderSide(
+                                color: AppColors.border,
+                              ),
                             ),
                           ),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(AppRadius.md),
-                            borderSide: const BorderSide(
-                              color: AppColors.border,
-                            ),
+                          onChanged: (v) => setStateModal(
+                            () => search = v.toLowerCase().trim(),
                           ),
-                        ),
-                        onChanged: (v) => setStateModal(
-                          () => search = v.toLowerCase().trim(),
                         ),
                       ),
                       const SizedBox(height: 8),
