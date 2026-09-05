@@ -201,6 +201,7 @@ class AddGanadoBasicFields extends StatelessWidget {
                     state.fechaNacimiento != null
                         ? DateFormat(
                             'dd/MM/yyyy',
+                            'es_MX',
                           ).format(state.fechaNacimiento!)
                         : 'Seleccionar fecha',
                     style: TextStyle(

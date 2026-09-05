@@ -155,7 +155,7 @@ class _PesajeRapidoScreenState extends ConsumerState<PesajeRapidoScreen> {
       if (mounted) {
         SnackbarUtils.showSuccess(
           context,
-          'Peso registrado: ${peso.toStringAsFixed(1)} kg',
+          'Peso registrado: ${NumberFormat('#,##0.0', 'es_MX').format(peso)} kg',
         );
       }
 
@@ -227,7 +227,7 @@ class _PesajeRapidoScreenState extends ConsumerState<PesajeRapidoScreen> {
   @override
   Widget build(BuildContext context) {
     final allGanadoAsync = ref.watch(allGanadoProvider);
-    final dateFormat = DateFormat('dd MMM yyyy', 'es');
+    final dateFormat = DateFormat('dd MMM yyyy', 'es_MX');
 
     return Scaffold(
       backgroundColor: AppColors.bg,
@@ -620,7 +620,7 @@ class _PesajeRapidoScreenState extends ConsumerState<PesajeRapidoScreen> {
                     const SizedBox(width: AppSpacing.s4),
                     Text(
                       _lastPeso != null
-                          ? 'Ultimo peso: ${_lastPeso!.toStringAsFixed(1)} kg'
+                          ? 'Ultimo peso: ${NumberFormat('#,##0.0', 'es_MX').format(_lastPeso!)} kg'
                           : 'Sin pesajes previos',
                       style: TextStyle(
                         fontSize: 12,
@@ -865,7 +865,7 @@ class _PesajeRapidoScreenState extends ConsumerState<PesajeRapidoScreen> {
         borderRadius: BorderRadius.circular(AppRadius.sm),
       ),
       child: Text(
-        '${isPositive ? "+" : ""}${diff.toStringAsFixed(1)} kg vs anterior',
+        '${isPositive ? "+" : ""}${NumberFormat('#,##0.0', 'es_MX').format(diff)} kg vs anterior',
         style: TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.w600,
@@ -990,7 +990,7 @@ class _PesajeRapidoScreenState extends ConsumerState<PesajeRapidoScreen> {
                 ),
                 const SizedBox(width: AppSpacing.s8),
                 Text(
-                  'Peso promedio: ${_promedioPeso().toStringAsFixed(1)} kg',
+                  'Peso promedio: ${NumberFormat('#,##0.0', 'es_MX').format(_promedioPeso())} kg',
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
@@ -1025,7 +1025,7 @@ class _PesajeRapidoScreenState extends ConsumerState<PesajeRapidoScreen> {
         ),
         content: Text(
           'Se eliminara el pesaje de ${entry.animal.displayTitle()} '
-          '(${entry.peso.toStringAsFixed(1)} kg). Esta accion no se puede deshacer.',
+          '(${NumberFormat('#,##0.0', 'es_MX').format(entry.peso)} kg). Esta accion no se puede deshacer.',
           style: const TextStyle(fontSize: 14, color: AppColors.textSecondary),
         ),
         actions: [
@@ -1229,7 +1229,7 @@ class _SessionPesajeTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final timeFormat = DateFormat('HH:mm');
+    final timeFormat = DateFormat('HH:mm', 'es_MX');
 
     return Padding(
       padding: const EdgeInsets.symmetric(
@@ -1275,7 +1275,7 @@ class _SessionPesajeTile extends StatelessWidget {
             ),
           ),
           Text(
-            '${entry.peso.toStringAsFixed(1)} kg',
+            '${NumberFormat('#,##0.0', 'es_MX').format(entry.peso)} kg',
             style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w700,

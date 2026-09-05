@@ -226,7 +226,7 @@ class _AddReproduccionEventScreenState extends ConsumerState<AddReproduccionEven
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(DateFormat('dd/MM/yyyy').format(_fechaEvento),
+                            Text(DateFormat('dd/MM/yyyy', 'es_MX').format(_fechaEvento),
                                 style: const TextStyle(fontSize: 14, color: AppColors.textPrimary)),
                             const Icon(Icons.arrow_drop_down_rounded, color: AppColors.textTertiary),
                           ],
@@ -280,7 +280,7 @@ class _AddReproduccionEventScreenState extends ConsumerState<AddReproduccionEven
                               style: TextStyle(color: AppColors.tipoVaca, fontSize: 12, fontWeight: FontWeight.w500)),
                           const SizedBox(height: 2),
                           Text(
-                            DateFormat('dd/MM/yyyy').format(_fechaProbableParto!),
+                            DateFormat('dd/MM/yyyy', 'es_MX').format(_fechaProbableParto!),
                             style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16,
                                 color: AppColors.tipoVaca, letterSpacing: -0.3),
                           ),
@@ -376,7 +376,7 @@ class _AddReproduccionEventScreenState extends ConsumerState<AddReproduccionEven
           await NotificationService.programar(
             id: widget.ganadoId * 1000 + 100,
             titulo: 'Parto próximo en 7 días',
-            cuerpo: 'Prepara el área — parto estimado el ${DateFormat('dd/MM/yyyy').format(_fechaProbableParto!)}',
+            cuerpo: 'Prepara el área — parto estimado el ${DateFormat('dd/MM/yyyy', 'es_MX').format(_fechaProbableParto!)}',
             fecha: aviso7Dias,
           );
         }

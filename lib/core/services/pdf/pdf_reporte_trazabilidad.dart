@@ -21,8 +21,8 @@ Future<String> generarReporteTrazabilidad(
   final db = ref.read(appDatabaseProvider);
   final font = await PdfGoogleFonts.openSansRegular();
   final fontBold = await PdfGoogleFonts.openSansBold();
-  final dateStr = DateFormat('dd/MM/yyyy HH:mm').format(DateTime.now());
-  final dateFmt = DateFormat('dd/MM/yyyy');
+  final dateStr = DateFormat('dd/MM/yyyy HH:mm', 'es_MX').format(DateTime.now());
+  final dateFmt = DateFormat('dd/MM/yyyy', 'es_MX');
   final desdeStr = dateFmt.format(desde);
   final hastaStr = dateFmt.format(hasta);
 
@@ -99,7 +99,7 @@ Future<String> generarReporteTrazabilidad(
       ),
       theme: pw.ThemeData.withFont(base: font, bold: fontBold),
       footer: (ctx) =>
-          buildFooter(ctx, DateFormat('dd/MM/yyyy').format(DateTime.now())),
+          buildFooter(ctx, DateFormat('dd/MM/yyyy', 'es_MX').format(DateTime.now())),
       build: (ctx) => [
         // ── HEADER ──────────────────────────────────────────────────
         _trazabilidadHeader(desdeStr, hastaStr, dateStr),
@@ -302,10 +302,10 @@ Future<String> generarReporteTrazabilidad(
                 animalStr,
                 e.comprador ?? '--',
                 e.pesoFinal != null
-                    ? e.pesoFinal!.toStringAsFixed(1)
+                    ? NumberFormat('#,##0.0', 'es_MX').format(e.pesoFinal!)
                     : '--',
                 e.precioTotal != null
-                    ? '\$${e.precioTotal!.toStringAsFixed(2)}'
+                    ? '\$${NumberFormat('#,##0.00', 'es_MX').format(e.precioTotal!)}'
                     : '--',
               ];
             }).toList(),
@@ -373,7 +373,7 @@ Future<String> generarReporteTrazabilidad(
   );
 
   final fileName =
-      'Bovara_Trazabilidad_${DateFormat('yyyyMMdd').format(desde)}_${DateFormat('yyyyMMdd').format(hasta)}.pdf';
+      'Bovara_Trazabilidad_${DateFormat('yyyyMMdd', 'es_MX').format(desde)}_${DateFormat('yyyyMMdd', 'es_MX').format(hasta)}.pdf';
   return savePdf(doc, fileName);
 }
 

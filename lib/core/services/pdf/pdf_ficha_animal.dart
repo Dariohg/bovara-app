@@ -90,7 +90,7 @@ Future<String> generarFichaAnimal(int ganadoId, WidgetRef ref) async {
     if (await f.exists()) profileImg = pw.MemoryImage(await f.readAsBytes());
   }
 
-  final dateStr     = DateFormat('dd/MM/yyyy').format(DateTime.now());
+  final dateStr     = DateFormat('dd/MM/yyyy', 'es_MX').format(DateTime.now());
   final displayName = animal.nombre
       ?? (animal.numeroArete != null ? '#${animal.numeroArete}' : animal.tipo);
   final edadStr     = calcularEdadStr(animal.fechaNacimiento);
@@ -139,7 +139,7 @@ Future<String> generarFichaAnimal(int ganadoId, WidgetRef ref) async {
         buildKpiRow([
           buildKpiBox(
             'Peso actual',
-            pesoActual != null ? '${pesoActual.toStringAsFixed(0)} kg' : '--',
+            pesoActual != null ? '${NumberFormat('#,##0', 'es_MX').format(pesoActual)} kg' : '--',
             kPrimary,
           ),
           buildKpiBox('Vacunas', '$totalVacunas', kKpiBlue),
@@ -147,7 +147,7 @@ Future<String> generarFichaAnimal(int ganadoId, WidgetRef ref) async {
             buildKpiBox(
               'Prod. prom.',
               promedioLeche != null
-                  ? '${promedioLeche.toStringAsFixed(1)} L/d'
+                  ? '${NumberFormat('#,##0.0', 'es_MX').format(promedioLeche)} L/día'
                   : '--',
               kKpiTeal,
             ),
@@ -155,7 +155,7 @@ Future<String> generarFichaAnimal(int ganadoId, WidgetRef ref) async {
           buildKpiBox(
             'Costo directo',
             costoDirecto > 0
-                ? '\$${costoDirecto.toStringAsFixed(0)}'
+                ? '\$${NumberFormat('#,##0', 'es_MX').format(costoDirecto)}'
                 : '\$0',
             kKpiPurple,
           ),
@@ -199,8 +199,8 @@ Future<String> generarFichaAnimal(int ganadoId, WidgetRef ref) async {
           pw.TableHelper.fromTextArray(
             headers: ['Fecha', 'Peso (kg)', 'Notas'],
             data: pesajes.map((p) => [
-              DateFormat('dd/MM/yyyy').format(p.fecha),
-              p.peso.toStringAsFixed(1),
+              DateFormat('dd/MM/yyyy', 'es_MX').format(p.fecha),
+              NumberFormat('#,##0.0', 'es_MX').format(p.peso),
               p.notas ?? '',
             ]).toList(),
             headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10, color: kWhite),
@@ -221,7 +221,7 @@ Future<String> generarFichaAnimal(int ganadoId, WidgetRef ref) async {
             : pw.TableHelper.fromTextArray(
                 headers: ['Fecha', 'Medicamento', 'Tipo', 'Origen'],
                 data: vacunas.map((v) => [
-                  DateFormat('dd/MM/yyyy').format(v.fecha),
+                  DateFormat('dd/MM/yyyy', 'es_MX').format(v.fecha),
                   v.producto,
                   v.tipo,
                   v.esLote ? 'Lote' : 'Individual',
@@ -243,7 +243,7 @@ Future<String> generarFichaAnimal(int ganadoId, WidgetRef ref) async {
             : pw.TableHelper.fromTextArray(
                 headers: ['Fecha', 'Tipo de evento', 'Observaciones'],
                 data: reproduccion.map((r) => [
-                  DateFormat('dd/MM/yyyy').format(r.fechaEvento),
+                  DateFormat('dd/MM/yyyy', 'es_MX').format(r.fechaEvento),
                   r.tipoEvento,
                   r.observaciones ?? '',
                 ]).toList(),
@@ -264,8 +264,8 @@ Future<String> generarFichaAnimal(int ganadoId, WidgetRef ref) async {
               : pw.TableHelper.fromTextArray(
                   headers: ['Fecha', 'Litros'],
                   data: produccion.map((pr) => [
-                    DateFormat('dd/MM/yyyy').format(pr.fecha),
-                    pr.litros.toStringAsFixed(1),
+                    DateFormat('dd/MM/yyyy', 'es_MX').format(pr.fecha),
+                    NumberFormat('#,##0.0', 'es_MX').format(pr.litros),
                   ]).toList(),
                   headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10, color: kWhite),
                   headerDecoration: const pw.BoxDecoration(color: kPrimary),
@@ -298,7 +298,7 @@ Future<String> generarFichaAnimal(int ganadoId, WidgetRef ref) async {
 
   final identifier = (animal.nombre ?? animal.numeroArete ?? 'animal')
       .replaceAll(RegExp(r'[^a-zA-Z0-9_\-]'), '_');
-  final fileName = 'ficha_${identifier}_${DateFormat('yyyyMMdd').format(DateTime.now())}.pdf';
+  final fileName = 'ficha_${identifier}_${DateFormat('yyyyMMdd', 'es_MX').format(DateTime.now())}.pdf';
   return savePdf(doc, fileName);
 }
 
@@ -327,7 +327,7 @@ Future<void> generarFichaMejorada({
   String promedioLeche = 'N/A';
   if (animal.sexo == 'hembra' && produccion != null && produccion.isNotEmpty) {
     final double total = produccion.fold(0.0, (sum, item) => sum + item.litros);
-    promedioLeche = '${(total / produccion.length).toStringAsFixed(1)} Lts/día';
+    promedioLeche = '${NumberFormat('#,##0.0', 'es_MX').format(total / produccion.length)} L/día';
   }
 
   final List<pw.Widget> fotosWidgets = [];
@@ -351,7 +351,7 @@ Future<void> generarFichaMejorada({
                 width: double.infinity,
                 color: PdfColors.grey900,
                 padding: const pw.EdgeInsets.all(2),
-                child: pw.Text(DateFormat('dd/MM/yy').format(f.fechaCaptura),
+                child: pw.Text(DateFormat('dd/MM/yy', 'es_MX').format(f.fechaCaptura),
                     style: const pw.TextStyle(color: kWhite, fontSize: 8), textAlign: pw.TextAlign.center),
               ),
             ),
@@ -432,7 +432,7 @@ Future<void> generarFichaMejorada({
             ])),
             pw.SizedBox(width: 20),
             pw.Expanded(child: pw.Column(children: [
-              buildLegacyInfoRow('Nacimiento', animal.fechaNacimiento != null ? DateFormat('dd/MM/yyyy').format(animal.fechaNacimiento!) : '-'),
+              buildLegacyInfoRow('Nacimiento', animal.fechaNacimiento != null ? DateFormat('dd/MM/yyyy', 'es_MX').format(animal.fechaNacimiento!) : '-'),
               buildLegacyInfoRow('Padre', padreInfo),
               buildLegacyInfoRow('Madre', madreInfo),
               buildLegacyInfoRow('Id. Visual', infoAretes),
@@ -459,7 +459,7 @@ Future<void> generarFichaMejorada({
             else
               pw.TableHelper.fromTextArray(
                 headers: ['Fecha', 'Producto'],
-                data: vacunas.take(10).map((v) => [DateFormat('dd/MM/yy').format(v.fecha), v.producto]).toList(),
+                data: vacunas.take(10).map((v) => [DateFormat('dd/MM/yy', 'es_MX').format(v.fecha), v.producto]).toList(),
                 headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9, color: kWhite),
                 headerDecoration: const pw.BoxDecoration(color: kAccent),
                 cellStyle: const pw.TextStyle(fontSize: 9),
@@ -473,7 +473,7 @@ Future<void> generarFichaMejorada({
             else
               pw.TableHelper.fromTextArray(
                 headers: ['Fecha', 'Kg'],
-                data: pesajes.take(10).map((p) => [DateFormat('dd/MM/yy').format(p.fecha), '${p.peso}']).toList(),
+                data: pesajes.take(10).map((p) => [DateFormat('dd/MM/yy', 'es_MX').format(p.fecha), '${p.peso}']).toList(),
                 headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9, color: kWhite),
                 headerDecoration: const pw.BoxDecoration(color: kAccent),
                 cellStyle: const pw.TextStyle(fontSize: 9),
@@ -571,7 +571,7 @@ pw.Widget _fichaBasicInfo(
     ['Estado',  animal.estado.toUpperCase()],
   ];
   final rightCol = [
-    ['Nacimiento', animal.fechaNacimiento != null ? DateFormat('dd/MM/yyyy').format(animal.fechaNacimiento!) : '--'],
+    ['Nacimiento', animal.fechaNacimiento != null ? DateFormat('dd/MM/yyyy', 'es_MX').format(animal.fechaNacimiento!) : '--'],
     ['Edad',       edadStr],
     ['Madre',      madreTexto ?? '--'],
     ['Padre',      padreTexto ?? '--'],
@@ -702,7 +702,7 @@ pw.Widget _fichaFamilyTree({
 pw.Widget _fichaWeightChart(List<Pesaje> sortedPesajes) {
   // Map each pesaje to sequential index on X axis, weight on Y axis
   final dateLabels = sortedPesajes
-      .map((p) => DateFormat('dd/MM/yy').format(p.fecha))
+      .map((p) => DateFormat('dd/MM/yy', 'es_MX').format(p.fecha))
       .toList();
   final chartData = <pw.PointChartValue>[];
   for (var i = 0; i < sortedPesajes.length; i++) {
@@ -774,7 +774,7 @@ pw.Widget _fichaWeightSummary(List<Pesaje> sortedPesajes) {
     final dias = sortedPesajes.last.fecha.difference(sortedPesajes.first.fecha).inDays;
     if (dias > 0) {
       final meses = dias / 30.44;
-      gananciaXMes = '${(gananciaTotal / meses).toStringAsFixed(1)} kg';
+      gananciaXMes = '${NumberFormat('#,##0.0', 'es_MX').format(gananciaTotal / meses)} kg';
     }
   }
 
@@ -787,9 +787,9 @@ pw.Widget _fichaWeightSummary(List<Pesaje> sortedPesajes) {
     child: pw.Row(
       mainAxisAlignment: pw.MainAxisAlignment.spaceAround,
       children: [
-        _summaryItem('Peso inicial', '${pesoInicial.toStringAsFixed(1)} kg'),
-        _summaryItem('Peso actual', '${pesoActual.toStringAsFixed(1)} kg'),
-        _summaryItem('Ganancia total', '${gananciaTotal >= 0 ? "+" : ""}${gananciaTotal.toStringAsFixed(1)} kg'),
+        _summaryItem('Peso inicial', '${NumberFormat('#,##0.0', 'es_MX').format(pesoInicial)} kg'),
+        _summaryItem('Peso actual', '${NumberFormat('#,##0.0', 'es_MX').format(pesoActual)} kg'),
+        _summaryItem('Ganancia total', '${gananciaTotal >= 0 ? "+" : ""}${NumberFormat('#,##0.0', 'es_MX').format(gananciaTotal)} kg'),
         _summaryItem('Ganancia/mes', gananciaXMes),
       ],
     ),
@@ -825,7 +825,7 @@ Future<pw.Widget> _fichaGallery(List<GanadoFoto> fotos) async {
             padding: const pw.EdgeInsets.all(2),
             color: PdfColors.grey900,
             child: pw.Text(
-              DateFormat('dd/MM/yy').format(f.fechaCaptura),
+              DateFormat('dd/MM/yy', 'es_MX').format(f.fechaCaptura),
               style: const pw.TextStyle(color: kWhite, fontSize: 6),
               textAlign: pw.TextAlign.center,
             ),

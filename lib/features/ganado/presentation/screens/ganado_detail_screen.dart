@@ -297,7 +297,7 @@ class _GanadoInfoSection extends ConsumerWidget {
                     ),
                     const SizedBox(height: AppSpacing.s12),
                     Text(
-                      'Fecha: ${DateFormat('dd/MM/yyyy').format(evento.fechaEvento)}',
+                      'Fecha: ${DateFormat('dd/MM/yyyy', 'es_MX').format(evento.fechaEvento)}',
                       style: const TextStyle(fontWeight: FontWeight.w500),
                     ),
                     if (ganado.estado == 'vendido') ...[
@@ -379,7 +379,7 @@ class _GanadoInfoSection extends ConsumerWidget {
         DetailInfoItem(
           label: 'Fecha de Nacimiento',
           value: ganado.fechaNacimiento != null
-              ? DateFormat('dd/MM/yyyy').format(ganado.fechaNacimiento!)
+              ? DateFormat('dd/MM/yyyy', 'es_MX').format(ganado.fechaNacimiento!)
               : 'No registrada',
           icon: Icons.cake,
         ),
@@ -717,6 +717,7 @@ class _GanadoGallerySectionState extends ConsumerState<_GanadoGallerySection> {
                                 Text(
                                   DateFormat(
                                     'dd/MM/yy',
+                                    'es_MX',
                                   ).format(foto.fechaCaptura),
                                   style: const TextStyle(
                                     fontSize: 10,

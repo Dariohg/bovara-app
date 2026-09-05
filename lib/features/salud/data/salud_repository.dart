@@ -195,7 +195,7 @@ class SaludRepository {
 
       if (evento.proximaDosis == null) continue;
 
-      final fechaKey = DateFormat('yyyy-MM-dd').format(evento.proximaDosis!);
+      final fechaKey = DateFormat('yyyy-MM-dd', 'es_MX').format(evento.proximaDosis!);
       final productoKey = evento.medicamentoId != null
           ? 'med:${evento.medicamentoId}'
           : 'txt:${_normalizeProducto(evento.producto)}';

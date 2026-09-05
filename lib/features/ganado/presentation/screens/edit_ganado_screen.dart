@@ -492,6 +492,7 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                                 state.fechaNacimiento != null
                                     ? DateFormat(
                                         'dd/MM/yyyy',
+                                        'es_MX',
                                       ).format(state.fechaNacimiento!)
                                     : 'Seleccionar fecha',
                                 style: TextStyle(

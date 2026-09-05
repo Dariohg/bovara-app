@@ -802,7 +802,7 @@ class _NoteCard extends StatelessWidget {
     final badgeTitle = _badgeTitle(modulo);
     final badgeColor = _badgeColor(modulo);
     final badgeIcon = _badgeIcon(modulo);
-    final fecha = DateFormat('dd MMM yyyy').format(item.fechaReferencia);
+    final fecha = DateFormat('dd MMM yyyy', 'es_MX').format(item.fechaReferencia);
 
     return DecoratedBox(
       decoration: BoxDecoration(

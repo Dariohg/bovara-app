@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart';
+
 const double kLitrosMin = 0.1;
 const double kLitrosMax = 200.0;
 
@@ -12,4 +14,4 @@ bool isLitrosValid(double? litros) {
 }
 
 String litrosValidationMessage() =>
-    'Cantidad invalida (${kLitrosMin.toStringAsFixed(1)}-${kLitrosMax.toStringAsFixed(0)} litros)';
+    'Cantidad invalida (${NumberFormat('#,##0.0', 'es_MX').format(kLitrosMin)}-${NumberFormat('#,##0', 'es_MX').format(kLitrosMax)} litros)';

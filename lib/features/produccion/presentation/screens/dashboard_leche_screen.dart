@@ -505,7 +505,7 @@ class _ProductionChart extends StatelessWidget {
                 return Padding(
                   padding: const EdgeInsets.only(top: 8),
                   child: Text(
-                    DateFormat('d/M').format(diaria[index].fecha),
+                    DateFormat('d/M', 'es_MX').format(diaria[index].fecha),
                     style: const TextStyle(
                       fontSize: 10,
                       color: AppColors.textMuted,
@@ -556,9 +556,9 @@ class _ProductionChart extends StatelessWidget {
                 final index = spot.x.toInt();
                 if (index < 0 || index >= diaria.length) return null;
                 final item = diaria[index];
-                final dateStr = DateFormat('d MMM', 'es').format(item.fecha);
+                final dateStr = DateFormat('d MMM', 'es_MX').format(item.fecha);
                 return LineTooltipItem(
-                  '${item.litros.toStringAsFixed(1)} L\n',
+                  '${NumberFormat('#,##0.0', 'es_MX').format(item.litros)} L\n',
                   const TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
@@ -718,7 +718,7 @@ class _ProductionChart extends StatelessWidget {
             getTooltipItem: (group, groupIndex, rod, rodIndex) {
               final mesLabel = formatMesLabel(mensual[group.x].mes);
               return BarTooltipItem(
-                '${rod.toY.toStringAsFixed(1)} L\n',
+                '${NumberFormat('#,##0.0', 'es_MX').format(rod.toY)} L\n',
                 const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,

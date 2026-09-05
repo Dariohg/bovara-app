@@ -16,7 +16,7 @@ Future<String> generarReporteHato(List<GanadoData> ganadoList, WidgetRef ref) as
   final db       = ref.read(appDatabaseProvider);
   final font     = await PdfGoogleFonts.openSansRegular();
   final fontBold = await PdfGoogleFonts.openSansBold();
-  final dateStr  = DateFormat('dd/MM/yyyy HH:mm').format(DateTime.now());
+  final dateStr  = DateFormat('dd/MM/yyyy HH:mm', 'es_MX').format(DateTime.now());
 
   // Stats
   int activos = 0, vendidos = 0, muertos = 0, toros = 0, vacas = 0, becerros = 0, becerras = 0;
@@ -40,11 +40,11 @@ Future<String> generarReporteHato(List<GanadoData> ganadoList, WidgetRef ref) as
   for (final g in ganadoList) {
     final pesajes = await db.ganadoDao.watchPesajesPorAnimal(g.id).first;
     if (pesajes.isNotEmpty) {
-      lastPeso[g.id] = '${pesajes.first.peso.toStringAsFixed(1)} kg';
+      lastPeso[g.id] = '${NumberFormat('#,##0.0', 'es_MX').format(pesajes.first.peso)} kg';
     }
     final vacunas = await db.saludDao.getHistorialPorAnimal(g.id);
     if (vacunas.isNotEmpty) {
-      lastVacuna[g.id] = '${vacunas.first.producto} (${DateFormat('dd/MM/yy').format(vacunas.first.fecha)})';
+      lastVacuna[g.id] = '${vacunas.first.producto} (${DateFormat('dd/MM/yy', 'es_MX').format(vacunas.first.fecha)})';
     }
   }
 
@@ -79,7 +79,7 @@ Future<String> generarReporteHato(List<GanadoData> ganadoList, WidgetRef ref) as
         marginBottom: 2 * PdfPageFormat.cm,
       ),
       theme: pw.ThemeData.withFont(base: font, bold: fontBold),
-      footer: (ctx) => buildFooter(ctx, DateFormat('dd/MM/yyyy').format(DateTime.now())),
+      footer: (ctx) => buildFooter(ctx, DateFormat('dd/MM/yyyy', 'es_MX').format(DateTime.now())),
       build: (ctx) => [
         // ── Portada ──────────────────────────────────────────────
         _hatoHeader(dateStr),
@@ -115,7 +115,7 @@ Future<String> generarReporteHato(List<GanadoData> ganadoList, WidgetRef ref) as
     ),
   );
 
-  final fileName = 'reporte_hato_${DateFormat('yyyyMMdd').format(DateTime.now())}.pdf';
+  final fileName = 'reporte_hato_${DateFormat('yyyyMMdd', 'es_MX').format(DateTime.now())}.pdf';
   return savePdf(doc, fileName);
 }
 

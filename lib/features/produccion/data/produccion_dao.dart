@@ -1,4 +1,5 @@
 import 'package:drift/drift.dart';
+import 'package:intl/intl.dart';
 import '../../../core/database/app_database.dart';
 import 'produccion_tables.dart';
 import '../../reproduccion/data/reproduccion_tables.dart';
@@ -300,10 +301,7 @@ class ProduccionDao extends DatabaseAccessor<AppDatabase>
       if (n != null && n.isNotEmpty) return n;
       final a = cria?.numeroArete?.trim();
       if (a != null && a.isNotEmpty) return a;
-      final f = parto.fechaEvento;
-      final m = f.month.toString().padLeft(2, '0');
-      final d = f.day.toString().padLeft(2, '0');
-      return 'Parto $d/$m/${f.year}';
+      return 'Parto ${DateFormat('dd/MM/yyyy', 'es_MX').format(parto.fechaEvento)}';
     })();
     return into(lactancias).insert(
       LactanciasCompanion(
