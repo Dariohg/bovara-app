@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/database/app_database.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/services/app_logger.dart';
 import '../../../../core/utils/snackbar_utils.dart';
 import '../../domain/finanzas_constants.dart';
 import '../providers/finanzas_providers.dart';
@@ -614,9 +615,10 @@ class _AddMovimientoScreenState extends ConsumerState<AddMovimientoScreen> {
           _isEditing ? 'Movimiento actualizado' : 'Movimiento registrado',
         );
       }
-    } catch (e) {
+    } catch (e, st) {
+      AppLogger.error(e, st, 'AddMovimiento.guardar');
       if (mounted) {
-        SnackbarUtils.showError(context, 'Error al guardar: $e');
+        SnackbarUtils.showError(context, 'Error al guardar el movimiento');
       }
     } finally {
       if (mounted) setState(() => _isSaving = false);

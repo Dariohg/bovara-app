@@ -106,7 +106,14 @@ class ImageStorageService {
           await file.delete();
           deletedFiles++;
         }
-      } catch (_) {}
+      } catch (e, st) {
+        AppLogger.error(
+          'ImageStorageService.optimizeAndRepair',
+          'Failed to delete old file: $oldPath',
+          error: e,
+          stackTrace: st,
+        );
+      }
     }
 
     AppLogger.info(
@@ -206,7 +213,13 @@ class ImageStorageService {
         if (compressed == null || !await File(compressed.path).exists()) {
           await sourceFile.copy(canonicalPath);
         }
-      } catch (_) {
+      } catch (e, st) {
+        AppLogger.error(
+          'ImageStorageService._migratePath',
+          'Compression failed, falling back to copy',
+          error: e,
+          stackTrace: st,
+        );
         await sourceFile.copy(canonicalPath);
       }
       optimized = true;

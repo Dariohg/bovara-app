@@ -3,6 +3,7 @@ import 'package:drift/drift.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/services/image_service.dart';
 import '../../../core/services/notification_service.dart';
+import '../../../core/services/app_logger.dart';
 import '../../bitacora/data/auto_bitacora_logger.dart';
 import '../domain/ganado_domain_constants.dart';
 import 'ganado_dao.dart';
@@ -192,7 +193,8 @@ class GanadoRepository {
         comprador: comprador,
         causaMuerte: causaMuerte,
       );
-    } catch (_) {
+    } catch (e, st) {
+      AppLogger.error(e, st, 'GanadoRepository.registrarSalida.bitacora');
       // Nunca bloquear la salida por fallas de bitácora automática.
     }
   }

@@ -656,9 +656,9 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
           fecha: _proximaDosis!,
         );
         if (!programado && mounted) {
-          SnackbarUtils.showSuccess(
+          SnackbarUtils.showError(
             context,
-            'Evento registrado (la fecha ya pasó, sin recordatorio)',
+            'No se pudo programar el recordatorio',
           );
         }
       }

@@ -64,11 +64,11 @@ class _BovaraAppState extends ConsumerState<BovaraApp> {
     FlutterNativeSplash.remove();
     // Actualizar widget de Android con stats actuales.
     _actualizarWidget().catchError(
-      (e) => debugPrint('Widget update error: $e'),
+      (e, st) => AppLogger.error(e, st, 'Main.actualizarWidget'),
     );
     // Corre en background: reparación de rutas + optimización de almacenamiento.
     _normalizarImagenes().catchError(
-      (e) => debugPrint('Image maintenance error: $e'),
+      (e, st) => AppLogger.error(e, st, 'Main.normalizarImagenes'),
     );
   }
 
@@ -80,8 +80,8 @@ class _BovaraAppState extends ConsumerState<BovaraApp> {
     try {
       final db = ref.read(appDatabaseProvider);
       await WidgetService.updateWidgetData(db);
-    } catch (_) {
-      // El widget no es critico, silenciar errores.
+    } catch (e, st) {
+      AppLogger.error(e, st, 'Main.actualizarWidget');
     }
   }
 
