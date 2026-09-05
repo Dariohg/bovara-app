@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/snackbar_utils.dart';
-import '../../../home/presentation/providers/home_providers.dart';
+import '../providers/ganado_providers.dart';
 import '../../domain/ganado_extensions.dart';
 import '../providers/ganado_detail_provider.dart';
 import '../widgets/charts/weight_chart_widget.dart';

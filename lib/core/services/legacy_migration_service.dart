@@ -9,7 +9,7 @@ import 'package:path/path.dart' as p;
 import '../database/app_database.dart';
 import 'app_logger.dart';
 import '../../features/ganado/domain/ganado_domain_constants.dart';
-import '../../features/home/presentation/providers/home_providers.dart';
+import '../../features/ganado/presentation/providers/ganado_providers.dart';
 
 class LegacyMigrationService {
   final WidgetRef ref;

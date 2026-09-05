@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import '../../../../core/database/app_database.dart';
-import '../../../home/presentation/providers/home_providers.dart';
+import 'ganado_providers.dart';
 
 /// Resuelve la ruta de una imagen reparando cambios de directorio (iOS).
 /// Cacheado por Riverpod — no repite el acceso a filesystem en cada rebuild.
@@ -37,7 +37,8 @@ final ganadoFotosProvider = StreamProvider.autoDispose.family<List<GanadoFoto>, 
 });
 
 final criasProvider = StreamProvider.autoDispose.family<List<GanadoData>, int>((ref, madreId) {
-  return ref.watch(appDatabaseProvider).ganadoDao.watchCriasByMadreId(madreId);
+  final repository = ref.watch(ganadoRepositoryProvider);
+  return repository.watchCriasByMadreId(madreId);
 });
 
 final madreProvider = StreamProvider.autoDispose.family<GanadoData?, int?>((ref, madreId) {

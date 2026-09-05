@@ -8,7 +8,6 @@ import '../../../../core/database/app_database.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/services/app_logger.dart';
 import '../../../ganado/domain/ganado_extensions.dart';
-import '../../../salud/data/salud_repository.dart';
 import '../../../salud/presentation/providers/salud_provider.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../providers/home_providers.dart';

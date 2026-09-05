@@ -62,8 +62,8 @@ class _AddEditLoteScreenState extends ConsumerState<AddEditLoteScreen> {
 
   Future<void> _loadLote() async {
     if (widget.loteId != null) {
-      final db = ref.read(appDatabaseProvider);
-      final lote = await db.lotesDao.getLoteById(widget.loteId!);
+      final repository = ref.read(lotesRepositoryProvider);
+      final lote = await repository.getLoteById(widget.loteId!);
       if (lote != null && mounted) {
         setState(() {
           _lote = lote;
@@ -90,12 +90,12 @@ class _AddEditLoteScreenState extends ConsumerState<AddEditLoteScreen> {
     setState(() => _saving = true);
 
     try {
-      final db = ref.read(appDatabaseProvider);
+      final repository = ref.read(lotesRepositoryProvider);
       final nombre = _nombreCtrl.text.trim();
       final notas = _notasCtrl.text.trim();
 
       if (_isEditing) {
-        await db.lotesDao.updateLote(LotesCompanion(
+        await repository.updateLote(LotesCompanion(
           id: drift.Value(_lote!.id),
           nombre: drift.Value(nombre),
           proposito: drift.Value(_proposito),
@@ -105,7 +105,7 @@ class _AddEditLoteScreenState extends ConsumerState<AddEditLoteScreen> {
           fechaCreacion: drift.Value(_lote!.fechaCreacion),
         ));
       } else {
-        await db.lotesDao.insertLote(LotesCompanion(
+        await repository.insertLote(LotesCompanion(
           nombre: drift.Value(nombre),
           proposito: drift.Value(_proposito),
           color: drift.Value(_selectedColor),

@@ -175,8 +175,8 @@ class HistorialScreen extends ConsumerWidget {
     WidgetRef ref,
     FinanzasHistorialItem item,
   ) async {
-    final dao = ref.read(finanzasRepositoryProvider);
-    final mov = await dao.getById(item.id);
+    final repo = ref.read(finanzasRepositoryProvider);
+    final mov = await repo.getById(item.id);
     if (mov != null && context.mounted) {
       context.push(Routes.finanzasAgregar, extra: mov);
     }
@@ -203,8 +203,8 @@ class HistorialScreen extends ConsumerWidget {
             onPressed: () async {
               Navigator.pop(ctx);
               try {
-                final dao = ref.read(finanzasRepositoryProvider);
-                await dao.deleteMovimiento(item.id);
+                final repo = ref.read(finanzasRepositoryProvider);
+                await repo.deleteMovimiento(item.id);
                 if (context.mounted) {
                   SnackbarUtils.showSuccess(context, 'Movimiento eliminado');
                 }

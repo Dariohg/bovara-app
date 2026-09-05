@@ -5,7 +5,7 @@ import '../../../../core/database/app_database.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/snackbar_utils.dart';
 import '../../../../features/ganado/domain/ganado_extensions.dart';
-import '../../../../features/home/presentation/providers/home_providers.dart';
+import '../../../../features/ganado/presentation/providers/ganado_providers.dart';
 import '../providers/comparador_providers.dart';
 
 /// Muestra un bottom sheet para seleccionar hasta 3 animales para comparar.

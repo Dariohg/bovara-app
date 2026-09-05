@@ -9,7 +9,7 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/error_retry_widget.dart';
 import '../../../../core/widgets/skeleton_loading.dart';
-import '../../../home/presentation/providers/home_providers.dart';
+import '../providers/ganado_providers.dart';
 import '../providers/ganado_list_provider.dart';
 import '../widgets/ganado_list_tile.dart';
 

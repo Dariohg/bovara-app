@@ -8,7 +8,7 @@ import '../../../../core/services/backup_service.dart';
 import '../../../../core/services/app_logger.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/snackbar_utils.dart';
-import '../../../home/presentation/providers/home_providers.dart';
+import '../providers/ganado_providers.dart';
 import 'detail_ficha_generator.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────

@@ -186,8 +186,8 @@ class PotrerosScreen extends ConsumerWidget {
           TextButton(
             onPressed: () async {
               Navigator.pop(ctx);
-              final db = ref.read(appDatabaseProvider);
-              await db.lotesDao.deletePotrero(potrero.id);
+              final repository = ref.read(lotesRepositoryProvider);
+              await repository.deletePotrero(potrero.id);
               if (context.mounted) {
                 SnackbarUtils.showSuccess(context, 'Potrero eliminado');
               }
@@ -455,14 +455,14 @@ class _AddEditPotreroSheetState extends ConsumerState<_AddEditPotreroSheet> {
     setState(() => _saving = true);
 
     try {
-      final db = ref.read(appDatabaseProvider);
+      final repository = ref.read(lotesRepositoryProvider);
       final nombre = _nombreCtrl.text.trim();
       final superficie = double.tryParse(_superficieCtrl.text.trim());
       final capacidad = int.tryParse(_capacidadCtrl.text.trim());
       final notas = _notasCtrl.text.trim();
 
       if (_isEditing) {
-        await db.lotesDao.updatePotrero(PotrerosCompanion(
+        await repository.updatePotrero(PotrerosCompanion(
           id: drift.Value(widget.potrero!.id),
           nombre: drift.Value(nombre),
           tipo: drift.Value(_tipo),
@@ -477,7 +477,7 @@ class _AddEditPotreroSheetState extends ConsumerState<_AddEditPotreroSheet> {
           fechaCreacion: drift.Value(widget.potrero!.fechaCreacion),
         ));
       } else {
-        await db.lotesDao.insertPotrero(PotrerosCompanion(
+        await repository.insertPotrero(PotrerosCompanion(
           nombre: drift.Value(nombre),
           tipo: drift.Value(_tipo),
           superficie: drift.Value(superficie),

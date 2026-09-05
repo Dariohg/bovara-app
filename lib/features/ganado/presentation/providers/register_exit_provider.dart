@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/services/app_logger.dart';
 import '../../domain/ganado_domain_constants.dart';
 import '../../data/ganado_repository_impl.dart';
-import '../../../home/presentation/providers/home_providers.dart';
+import 'ganado_providers.dart';
 
 class RegisterExitState {
   final String tipoEvento; // SalidaTipoEvento.venta o SalidaTipoEvento.muerte

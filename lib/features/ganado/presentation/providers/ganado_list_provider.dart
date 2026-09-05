@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/database/app_database.dart';
-import '../../../home/presentation/providers/home_providers.dart';
+import 'ganado_providers.dart';
 import '../../domain/ganado_domain_constants.dart';
 import '../../domain/ganado_extensions.dart';
 

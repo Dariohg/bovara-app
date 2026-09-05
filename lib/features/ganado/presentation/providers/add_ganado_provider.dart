@@ -3,7 +3,7 @@ import '../../../../core/database/app_database.dart';
 import '../../../../core/services/app_logger.dart';
 import '../../data/ganado_repository_impl.dart';
 import '../../domain/ganado_domain_constants.dart';
-import '../../../home/presentation/providers/home_providers.dart';
+import 'ganado_providers.dart';
 
 class AddGanadoState {
   final int? id;

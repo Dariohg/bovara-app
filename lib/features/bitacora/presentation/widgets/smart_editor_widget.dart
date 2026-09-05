@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../utils/smart_text_controller.dart';
 import '../../../../core/database/app_database.dart';
-import '../../../home/presentation/providers/home_providers.dart';
+import '../../../ganado/presentation/providers/ganado_providers.dart';
 import '../../../ganado/domain/ganado_extensions.dart';
 import 'dart:io' as io;
 

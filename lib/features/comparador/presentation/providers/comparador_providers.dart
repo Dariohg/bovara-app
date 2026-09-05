@@ -1,5 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/database/app_database.dart';
+import '../../data/comparador_repository.dart';
+
+// ── Repository provider ─────────────────────────────────────────────────────
+final comparadorRepositoryProvider = Provider<ComparadorRepository>((ref) {
+  final db = ref.watch(appDatabaseProvider);
+  return ComparadorRepository(db);
+});
 
 /// Lista de IDs de animales seleccionados para comparar (max 3).
 final selectedAnimalsProvider = StateProvider<List<int>>((ref) => []);
@@ -8,31 +15,8 @@ final selectedAnimalsProvider = StateProvider<List<int>>((ref) => []);
 final comparadorDataProvider =
     FutureProvider.autoDispose<ComparadorData?>((ref) async {
   final ids = ref.watch(selectedAnimalsProvider);
-  if (ids.isEmpty) return null;
-
-  final db = ref.watch(appDatabaseProvider);
-
-  final animals = <AnimalComparison>[];
-
-  for (final id in ids) {
-    final ganado = await db.ganadoDao.getGanadoByIdOnce(id);
-    if (ganado == null) continue;
-
-    final pesajes = await db.ganadoDao.getPesajesPorAnimal(id);
-    final produccion = await db.produccionDao.getProduccionOnce(id);
-    final reproEventos = await db.reproduccionDao.getHistorialPorAnimalOnce(id);
-    final saludEventos = await db.saludDao.getHistorialPorAnimal(id);
-
-    animals.add(AnimalComparison(
-      ganado: ganado,
-      pesajes: pesajes,
-      produccion: produccion,
-      reproEventos: reproEventos,
-      saludEventos: saludEventos,
-    ));
-  }
-
-  return ComparadorData(animals: animals);
+  final repository = ref.watch(comparadorRepositoryProvider);
+  return repository.getComparadorData(ids);
 });
 
 class AnimalComparison {

@@ -7,7 +7,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_theme.dart';
-import '../../../home/presentation/providers/home_providers.dart';
+import '../providers/ganado_providers.dart';
 import '../../../reproduccion/presentation/providers/reproduccion_provider.dart';
 import '../providers/ganado_detail_provider.dart';
 import '../../../../core/database/app_database.dart';
