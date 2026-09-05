@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/database/app_database.dart';
-import '../../data/finanzas_dao.dart';
+import '../../data/finanzas_repository.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Periodo de consulta
@@ -76,10 +76,10 @@ class FinanzasHistorialItem {
 // Providers
 // ─────────────────────────────────────────────────────────────────────────────
 
-/// Provee el DAO de finanzas desde la base de datos.
-final finanzasRepositoryProvider = Provider<FinanzasDao>((ref) {
+/// Provee el repositorio de finanzas.
+final finanzasRepositoryProvider = Provider<FinanzasRepository>((ref) {
   final db = ref.watch(appDatabaseProvider);
-  return db.finanzasDao;
+  return FinanzasRepository(db.finanzasDao);
 });
 
 /// Periodo seleccionado para el dashboard.
@@ -110,23 +110,23 @@ final finanzasRangoProvider = Provider<({DateTime desde, DateTime hasta})>((ref)
 /// Stream de movimientos financieros filtrados por rango.
 final finanzasMovimientosProvider =
     StreamProvider.autoDispose<List<MovimientosFinanciero>>((ref) {
-  final dao = ref.watch(finanzasRepositoryProvider);
+  final repo = ref.watch(finanzasRepositoryProvider);
   final rango = ref.watch(finanzasRangoProvider);
-  return dao.watchPorRango(rango.desde, rango.hasta);
+  return repo.watchPorRango(rango.desde, rango.hasta);
 });
 
 /// Stream de ventas (EventosSalida) filtradas por rango.
 final finanzasVentasProvider =
     StreamProvider.autoDispose<List<EventosSalidaData>>((ref) {
-  final dao = ref.watch(finanzasRepositoryProvider);
+  final repo = ref.watch(finanzasRepositoryProvider);
   final rango = ref.watch(finanzasRangoProvider);
-  return dao.watchVentasPorRango(rango.desde, rango.hasta);
+  return repo.watchVentasPorRango(rango.desde, rango.hasta);
 });
 
 /// Resumen financiero calculado del periodo seleccionado.
 final finanzasResumenProvider =
     FutureProvider.autoDispose<FinanzasResumen>((ref) async {
-  final dao = ref.watch(finanzasRepositoryProvider);
+  final repo = ref.watch(finanzasRepositoryProvider);
   final rango = ref.watch(finanzasRangoProvider);
 
   // Escuchar los streams para que el resumen se recompute al cambiar datos.
@@ -134,11 +134,11 @@ final finanzasResumenProvider =
   ref.watch(finanzasVentasProvider);
 
   final results = await Future.wait([
-    dao.sumVentasPorRango(rango.desde, rango.hasta),
-    dao.sumMovimientosPorTipoYRango('ingreso', rango.desde, rango.hasta),
-    dao.sumMovimientosPorTipoYRango('gasto', rango.desde, rango.hasta),
-    dao.getVentasPorRango(rango.desde, rango.hasta),
-    dao.gastosPorCategoria(rango.desde, rango.hasta),
+    repo.sumVentasPorRango(rango.desde, rango.hasta),
+    repo.sumMovimientosPorTipoYRango('ingreso', rango.desde, rango.hasta),
+    repo.sumMovimientosPorTipoYRango('gasto', rango.desde, rango.hasta),
+    repo.getVentasPorRango(rango.desde, rango.hasta),
+    repo.gastosPorCategoria(rango.desde, rango.hasta),
   ]);
 
   final ventasTotal = results[0] as double;
@@ -162,7 +162,7 @@ final finanzasResumenProvider =
 /// Datos mensuales para la gráfica de barras (ingresos vs gastos).
 final finanzasChartDataProvider =
     FutureProvider.autoDispose<List<MonthlyFinanceData>>((ref) async {
-  final dao = ref.watch(finanzasRepositoryProvider);
+  final repo = ref.watch(finanzasRepositoryProvider);
   final rango = ref.watch(finanzasRangoProvider);
 
   // Escuchar streams para reactividad.
@@ -170,8 +170,8 @@ final finanzasChartDataProvider =
   ref.watch(finanzasVentasProvider);
 
   final results = await Future.wait([
-    dao.ventasPorMes(rango.desde, rango.hasta),
-    dao.movimientosPorMes(rango.desde, rango.hasta),
+    repo.ventasPorMes(rango.desde, rango.hasta),
+    repo.movimientosPorMes(rango.desde, rango.hasta),
   ]);
 
   final ventasPorMes = results[0] as Map<String, double>;

@@ -1,4 +1,3 @@
-import 'package:drift/drift.dart' show Value;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,7 +6,7 @@ import 'package:intl/intl.dart';
 import '../../../../core/database/app_database.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/snackbar_utils.dart';
-import '../../../home/presentation/providers/home_providers.dart';
+import '../providers/ganado_providers.dart';
 import '../../domain/ganado_domain_constants.dart';
 import '../../domain/ganado_extensions.dart';
 
@@ -70,9 +69,8 @@ class _PesajeRapidoScreenState extends ConsumerState<PesajeRapidoScreen> {
     double? lastPeso;
     try {
       final pesajes = await ref
-          .read(appDatabaseProvider)
-          .ganadoDao
-          .watchPesajesPorAnimal(animal.id)
+          .read(ganadoRepositoryProvider)
+          .getPesajes(animal.id)
           .first;
       if (pesajes.isNotEmpty) {
         lastPeso = pesajes.first.peso;
@@ -119,17 +117,15 @@ class _PesajeRapidoScreenState extends ConsumerState<PesajeRapidoScreen> {
     setState(() => _isRegistering = true);
 
     try {
-      // Insertar directamente via DAO para obtener el ID
+      // Insertar via repositorio para obtener el ID
       final pesajeId =
-          await ref.read(appDatabaseProvider).ganadoDao.insertPesaje(
-                PesajesCompanion(
-                  ganadoId: Value(animal.id),
-                  peso: Value(peso),
-                  fecha: Value(_sessionDate),
-                  notas: _notasController.text.trim().isNotEmpty
-                      ? Value(_notasController.text.trim())
-                      : const Value(null),
-                ),
+          await ref.read(ganadoRepositoryProvider).agregarPesaje(
+                ganadoId: animal.id,
+                peso: peso,
+                fecha: _sessionDate,
+                notas: _notasController.text.trim().isNotEmpty
+                    ? _notasController.text.trim()
+                    : null,
               );
 
       HapticFeedback.mediumImpact();

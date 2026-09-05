@@ -357,8 +357,8 @@ class _CroquisScreenState extends ConsumerState<CroquisScreen> {
     final x = 100.0 + rng.nextDouble() * 300;
     final y = 100.0 + rng.nextDouble() * 300;
 
-    final db = ref.read(appDatabaseProvider);
-    await db.lotesDao.updatePotrero(PotrerosCompanion(
+    final repository = ref.read(lotesRepositoryProvider);
+    await repository.updatePotrero(PotrerosCompanion(
       id: drift.Value(potrero.id),
       nombre: drift.Value(potrero.nombre),
       tipo: drift.Value(potrero.tipo),
@@ -427,8 +427,8 @@ class _CroquisScreenState extends ConsumerState<CroquisScreen> {
 
   Future<void> _updatePotreroPosition(
       Potrero potrero, double x, double y, double w, double h) async {
-    final db = ref.read(appDatabaseProvider);
-    await db.lotesDao.updatePotrero(PotrerosCompanion(
+    final repository = ref.read(lotesRepositoryProvider);
+    await repository.updatePotrero(PotrerosCompanion(
       id: drift.Value(potrero.id),
       nombre: drift.Value(potrero.nombre),
       tipo: drift.Value(potrero.tipo),
@@ -575,8 +575,8 @@ class _CroquisScreenState extends ConsumerState<CroquisScreen> {
             return GestureDetector(
               onTap: () async {
                 Navigator.pop(ctx);
-                final db = ref.read(appDatabaseProvider);
-                await db.lotesDao.updatePotrero(PotrerosCompanion(
+                final repository = ref.read(lotesRepositoryProvider);
+                await repository.updatePotrero(PotrerosCompanion(
                   id: drift.Value(potrero.id),
                   nombre: drift.Value(potrero.nombre),
                   tipo: drift.Value(potrero.tipo),

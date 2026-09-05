@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/database/app_database.dart';
-import '../../../home/presentation/providers/home_providers.dart';
+import '../providers/ganado_providers.dart';
 import '../../../../core/services/app_logger.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/snackbar_utils.dart';

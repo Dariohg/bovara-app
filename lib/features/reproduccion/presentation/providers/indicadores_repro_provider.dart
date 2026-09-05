@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/database/app_database.dart';
 import '../../../ganado/domain/ganado_domain_constants.dart';
-import '../../../home/presentation/providers/home_providers.dart';
+import '../../../ganado/presentation/providers/ganado_providers.dart';
 import '../../domain/reproductive_timeline.dart';
 
 // ---------------------------------------------------------------------------
