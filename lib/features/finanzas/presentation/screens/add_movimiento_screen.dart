@@ -360,8 +360,9 @@ class _AddMovimientoScreenState extends ConsumerState<AddMovimientoScreen> {
                 child: TextFormField(
                   controller: _notasCtrl,
                   maxLines: 3,
+                  maxLength: 500,
                   textCapitalization: TextCapitalization.sentences,
-                  decoration: _fieldDecor('Notas adicionales'),
+                  decoration: _fieldDecor('Notas adicionales').copyWith(counterText: ''),
                 ),
               ),
               const SizedBox(height: AppSpacing.s32),
@@ -416,7 +417,7 @@ class _AddMovimientoScreenState extends ConsumerState<AddMovimientoScreen> {
       context: context,
       initialDate: _fecha,
       firstDate: DateTime(2000),
-      lastDate: DateTime.now().add(const Duration(days: 1)),
+      lastDate: DateTime.now(),
     );
     if (date != null) setState(() => _fecha = date);
   }
@@ -580,7 +581,8 @@ class _AddMovimientoScreenState extends ConsumerState<AddMovimientoScreen> {
 
     try {
       final dao = ref.read(finanzasRepositoryProvider);
-      final monto = double.parse(_montoCtrl.text);
+      final monto = double.tryParse(_montoCtrl.text.replaceAll(',', '.'));
+      if (monto == null || monto <= 0) return;
 
       final companion = MovimientosFinancierosCompanion(
         id: _isEditing

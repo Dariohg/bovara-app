@@ -400,7 +400,7 @@ class _ColorPickerState extends State<_ColorPicker> {
   void _pickOtro() {
     setState(() => _selected = 'otro');
     // Si ya hay texto custom, lo propaga; si no, limpia el provider
-    widget.onChanged(_customCtrl.text);
+    widget.onChanged(_customCtrl.text.trim());
   }
 
   @override
@@ -536,7 +536,7 @@ class _ColorPickerState extends State<_ColorPicker> {
           TextField(
             controller: _customCtrl,
             autofocus: true,
-            onChanged: widget.onChanged,
+            onChanged: (value) => widget.onChanged(value.trim()),
             style: const TextStyle(fontSize: 14, color: AppColors.textPrimary),
             decoration: InputDecoration(
               hintText: 'Ej. Pinto negro con blanco',

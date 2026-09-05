@@ -380,6 +380,7 @@ class _SmartEditorWidgetState extends ConsumerState<SmartEditorWidget> {
         controller: widget.controller,
         focusNode: widget.focusNode,
         maxLines: null,
+        maxLength: 500,
         keyboardType: TextInputType.multiline,
         style: const TextStyle(fontSize: 16, height: 1.5),
         decoration: const InputDecoration(
@@ -388,6 +389,7 @@ class _SmartEditorWidgetState extends ConsumerState<SmartEditorWidget> {
           hintStyle: TextStyle(color: AppColors.textMuted),
           border: InputBorder.none,
           contentPadding: EdgeInsets.all(8),
+          counterText: '',
         ),
       ),
     );
