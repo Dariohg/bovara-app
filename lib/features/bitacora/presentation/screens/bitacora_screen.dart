@@ -766,9 +766,15 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
             child: const Text('Cancelar'),
           ),
           TextButton(
-            onPressed: () {
-              ref.read(bitacoraRepoProvider).deleteNota(id);
+            onPressed: () async {
               Navigator.pop(ctx);
+              try {
+                await ref.read(bitacoraRepoProvider).deleteNota(id);
+                if (context.mounted) SnackbarUtils.showSuccess(context, 'Nota eliminada');
+              } catch (e, st) {
+                AppLogger.error(e, st, 'Bitacora.deleteNota');
+                if (context.mounted) SnackbarUtils.showError(context, 'Error al eliminar la nota');
+              }
             },
             style: TextButton.styleFrom(foregroundColor: Colors.red),
             child: const Text('Eliminar'),

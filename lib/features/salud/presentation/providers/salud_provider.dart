@@ -6,6 +6,7 @@ import '../../../../core/database/app_database.dart';
 import '../../../../core/services/notification_service.dart';
 import '../../../bitacora/presentation/providers/bitacora_provider.dart';
 import '../../../reproduccion/domain/reproductive_timeline.dart';
+import '../../../../core/services/app_logger.dart';
 import '../../data/salud_repository.dart';
 import '../../../home/presentation/providers/home_providers.dart';
 import '../../../ganado/domain/ganado_extensions.dart';
@@ -384,7 +385,10 @@ final alertasActivasProvider = StreamProvider.autoDispose<List<SaludAlert>>((
         .then((data) {
           if (!controller.isClosed) controller.add(data);
         })
-        .catchError((e, s) { if (!controller.isClosed) controller.addError(e, s); })
+        .catchError((e, s) {
+          AppLogger.error(e, s, 'alertasActivasProvider');
+          if (!controller.isClosed) controller.addError(e, s);
+        })
         .whenComplete(() {
           isComputing = false;
           if (needsRecompute && !controller.isClosed) {
@@ -404,12 +408,21 @@ final alertasActivasProvider = StreamProvider.autoDispose<List<SaludAlert>>((
   emit();
 
   // Reaccionar a cambios de tablas clave.
-  subscriptions.add(db.saludDao.watchAll().listen((_) => scheduleEmit()));
+  subscriptions.add(db.saludDao.watchAll().listen(
+    (_) => scheduleEmit(),
+    onError: (e, st) => AppLogger.error(e, st, 'alertasActivas.saludStream'),
+  ));
   subscriptions.add(
-    db.reproduccionDao.watchAll().listen((_) => scheduleEmit()),
+    db.reproduccionDao.watchAll().listen(
+      (_) => scheduleEmit(),
+      onError: (e, st) => AppLogger.error(e, st, 'alertasActivas.reproduccionStream'),
+    ),
   );
   subscriptions.add(
-    db.ganadoDao.watchAllGanado().listen((_) => scheduleEmit()),
+    db.ganadoDao.watchAllGanado().listen(
+      (_) => scheduleEmit(),
+      onError: (e, st) => AppLogger.error(e, st, 'alertasActivas.ganadoStream'),
+    ),
   );
 
   // Refrescar cada 5 minutos sin depender del stream del hato

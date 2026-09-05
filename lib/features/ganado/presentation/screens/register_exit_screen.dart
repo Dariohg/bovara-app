@@ -413,6 +413,7 @@ class RegisterExitScreen extends ConsumerWidget {
                         firstDate: DateTime(2000),
                         lastDate: DateTime.now(),
                       );
+                      if (!context.mounted) return;
                       if (date != null) notifier.setFechaEvento(date);
                     },
                     borderRadius: BorderRadius.circular(AppRadius.md),

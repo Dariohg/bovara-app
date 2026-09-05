@@ -630,6 +630,7 @@ class AppDatabase extends _$AppDatabase {
 
         // Data migration wrapped in transaction for atomicity
         await transaction(() async {
+          try {
           final ganadoConProduccion = await customSelect('''
             SELECT DISTINCT ganado_id
             FROM produccion_leche
@@ -776,6 +777,15 @@ class AppDatabase extends _$AppDatabase {
               );
             }
           }
+          } catch (e, st) {
+            AppLogger.error(
+              'AppDatabase.migration.v22',
+              'Lactancia data migration failed',
+              error: e,
+              stackTrace: st,
+            );
+            rethrow;
+          }
         });
       }
 
@@ -901,13 +911,23 @@ LazyDatabase _openConnection() {
       await _migrateToEncryptedIfNeeded(file.path, hexKey);
     }
 
-    return NativeDatabase.createInBackground(
-      file,
-      setup: (rawDb) {
-        rawDb.execute("PRAGMA key = \"x'$hexKey'\";");
-        rawDb.execute('PRAGMA foreign_keys = ON;');
-      },
-    );
+    try {
+      return NativeDatabase.createInBackground(
+        file,
+        setup: (rawDb) {
+          rawDb.execute("PRAGMA key = \"x'$hexKey'\";");
+          rawDb.execute('PRAGMA foreign_keys = ON;');
+        },
+      );
+    } catch (e, st) {
+      AppLogger.error(
+        'AppDatabase._openConnection',
+        'Failed to create database connection',
+        error: e,
+        stackTrace: st,
+      );
+      rethrow;
+    }
   });
 }
 

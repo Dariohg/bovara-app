@@ -2,6 +2,8 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest_all.dart' as tz;
 
+import 'app_logger.dart';
+
 /// Notification ID scheme:
 ///   Individual sanitario event  → eventoId  (DB autoincrement, < 100_000 in practice)
 ///   Batch lote                  → eventoId por animal (mismo esquema sanitario)
@@ -35,29 +37,40 @@ class NotificationService {
   }) async {
     if (fecha.isBefore(DateTime.now())) return false;
 
-    await _plugin.zonedSchedule(
-      id,
-      titulo,
-      cuerpo,
-      tz.TZDateTime.from(fecha, tz.local),
-      const NotificationDetails(
-        android: AndroidNotificationDetails(
-          _channelId,
-          _channelName,
-          channelDescription: _channelDesc,
-          importance: Importance.high,
-          priority: Priority.high,
+    try {
+      await _plugin.zonedSchedule(
+        id,
+        titulo,
+        cuerpo,
+        tz.TZDateTime.from(fecha, tz.local),
+        const NotificationDetails(
+          android: AndroidNotificationDetails(
+            _channelId,
+            _channelName,
+            channelDescription: _channelDesc,
+            importance: Importance.high,
+            priority: Priority.high,
+          ),
+          iOS: DarwinNotificationDetails(),
         ),
-        iOS: DarwinNotificationDetails(),
-      ),
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      uiLocalNotificationDateInterpretation:
-          UILocalNotificationDateInterpretation.absoluteTime,
-    );
-    return true;
+        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        uiLocalNotificationDateInterpretation:
+            UILocalNotificationDateInterpretation.absoluteTime,
+      );
+      return true;
+    } catch (e, st) {
+      AppLogger.error(e, st, 'NotificationService.programar');
+      return false;
+    }
   }
 
-  static Future<void> cancelar(int id) => _plugin.cancel(id);
+  static Future<void> cancelar(int id) async {
+    try {
+      await _plugin.cancel(id);
+    } catch (e, st) {
+      AppLogger.error(e, st, 'NotificationService.cancelar');
+    }
+  }
 
   /// Cancela las notificaciones de reproductivo de un animal.
   /// Las notificaciones de eventos sanitarios individuales se cancelan

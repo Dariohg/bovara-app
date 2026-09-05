@@ -566,9 +566,15 @@ class _GanadoGallerySectionState extends ConsumerState<_GanadoGallerySection> {
       ),
     );
 
-    await ref
-        .read(ganadoRepositoryProvider)
-        .addFoto(widget.ganadoId, picked.path, nota: nota);
+    try {
+      await ref
+          .read(ganadoRepositoryProvider)
+          .addFoto(widget.ganadoId, picked.path, nota: nota);
+      if (mounted) SnackbarUtils.showSuccess(context, 'Foto agregada');
+    } catch (e, st) {
+      AppLogger.error(e, st, 'GanadoDetail.addFoto');
+      if (mounted) SnackbarUtils.showError(context, 'Error al guardar la foto');
+    }
   }
 
   void _confirmarEliminarFoto(BuildContext context, int fotoId) {
@@ -587,11 +593,18 @@ class _GanadoGallerySectionState extends ConsumerState<_GanadoGallerySection> {
           TextButton(
             onPressed: () async {
               Navigator.pop(ctx);
-              await ref
-                  .read(ganadoRepositoryProvider)
-                  .deleteFotoGaleria(fotoId);
-              if (context.mounted) {
-                SnackbarUtils.showSuccess(context, 'Foto eliminada');
+              try {
+                await ref
+                    .read(ganadoRepositoryProvider)
+                    .deleteFotoGaleria(fotoId);
+                if (context.mounted) {
+                  SnackbarUtils.showSuccess(context, 'Foto eliminada');
+                }
+              } catch (e, st) {
+                AppLogger.error(e, st, 'GanadoDetail.deleteFoto');
+                if (context.mounted) {
+                  SnackbarUtils.showError(context, 'Error al eliminar la foto');
+                }
               }
             },
             child: const Text('Eliminar', style: TextStyle(color: Colors.red)),
