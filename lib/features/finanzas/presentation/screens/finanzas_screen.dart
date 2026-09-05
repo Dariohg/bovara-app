@@ -36,6 +36,7 @@ class FinanzasScreen extends ConsumerWidget {
           ),
         ),
         leading: IconButton(
+          tooltip: 'Regresar',
           icon: const Icon(Icons.arrow_back_rounded, color: AppColors.textPrimary),
           onPressed: () => context.pop(),
         ),
@@ -337,9 +338,9 @@ class _ChartSection extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
           chartAsync.when(
-            loading: () => const SizedBox(
+            loading: () => SizedBox(
               height: 200,
-              child: Center(child: CircularProgressIndicator()),
+              child: Center(child: Semantics(label: 'Cargando', child: CircularProgressIndicator())),
             ),
             error: (_, __) => const SizedBox(
               height: 200,

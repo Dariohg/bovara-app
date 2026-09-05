@@ -227,6 +227,7 @@ class _MedicamentoSelectorContentState
         children: [
           if (_showAddForm)
             IconButton(
+              tooltip: 'Regresar',
               icon: const Icon(
                 Icons.arrow_back_rounded,
                 color: AppColors.textPrimary,
@@ -310,8 +311,8 @@ class _MedicamentoSelectorContentState
 
   Widget _buildList(AsyncValue<List<Medicamento>> async) {
     return async.when(
-      loading: () => const Center(
-        child: CircularProgressIndicator(color: AppColors.accent, strokeWidth: 2),
+      loading: () => Center(
+        child: Semantics(label: 'Cargando', child: CircularProgressIndicator(color: AppColors.accent, strokeWidth: 2)),
       ),
       error: (e, _) => const Center(
         child: Text(
@@ -514,6 +515,7 @@ class _MedicamentoSelectorContentState
             Row(
               children: [
                 IconButton(
+                  tooltip: 'Regresar',
                   icon: const Icon(
                     Icons.arrow_back_rounded,
                     color: AppColors.textPrimary,
@@ -611,12 +613,15 @@ class _MedicamentoSelectorContentState
                 ),
               ),
               child: _isSaving
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 22,
                       height: 22,
-                      child: CircularProgressIndicator(
-                        color: Colors.white,
-                        strokeWidth: 2,
+                      child: Semantics(
+                        label: 'Cargando',
+                        child: CircularProgressIndicator(
+                          color: Colors.white,
+                          strokeWidth: 2,
+                        ),
                       ),
                     )
                   : const Text(

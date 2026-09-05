@@ -185,6 +185,7 @@ class SettingsScreen extends ConsumerWidget {
                       'assets/icon/icon.png',
                       width: 48,
                       height: 48,
+                      semanticLabel: 'Ícono de Bovara',
                     ),
                   ),
                   children: [
@@ -452,7 +453,7 @@ class SettingsScreen extends ConsumerWidget {
                 future: rootBundle.loadString('assets/privacy_policy.md'),
                 builder: (_, snapshot) {
                   if (!snapshot.hasData) {
-                    return const Center(child: CircularProgressIndicator());
+                    return Center(child: Semantics(label: 'Cargando', child: CircularProgressIndicator()));
                   }
                   return SingleChildScrollView(
                     controller: scrollController,
@@ -623,10 +624,13 @@ class _SettingsTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(AppRadius.xl),
-      child: Padding(
+    return Semantics(
+      label: title,
+      button: true,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+        child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         child: Row(
           children: [
@@ -667,6 +671,7 @@ class _SettingsTile extends StatelessWidget {
                 color: AppColors.textDisabled, size: 20),
           ],
         ),
+      ),
       ),
     );
   }

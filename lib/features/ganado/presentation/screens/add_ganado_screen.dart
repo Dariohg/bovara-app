@@ -160,15 +160,18 @@ class _AddGanadoScreenState extends ConsumerState<AddGanadoScreen> {
           ),
           actions: [
             if (state.isLoading)
-              const Padding(
-                padding: EdgeInsets.only(right: 16),
+              Padding(
+                padding: const EdgeInsets.only(right: 16),
                 child: Center(
                   child: SizedBox(
                     width: 18,
                     height: 18,
-                    child: CircularProgressIndicator(
-                      color: AppColors.accent,
-                      strokeWidth: 2,
+                    child: Semantics(
+                      label: 'Cargando',
+                      child: CircularProgressIndicator(
+                        color: AppColors.accent,
+                        strokeWidth: 2,
+                      ),
                     ),
                   ),
                 ),
@@ -311,12 +314,15 @@ class _SaveButtonState extends State<_SaveButton>
           ),
           alignment: Alignment.center,
           child: widget.isLoading
-              ? const SizedBox(
+              ? SizedBox(
                   width: 22,
                   height: 22,
-                  child: CircularProgressIndicator(
-                    color: Colors.white,
-                    strokeWidth: 2,
+                  child: Semantics(
+                    label: 'Cargando',
+                    child: CircularProgressIndicator(
+                      color: Colors.white,
+                      strokeWidth: 2,
+                    ),
                   ),
                 )
               : Text(

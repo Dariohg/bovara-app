@@ -131,13 +131,17 @@ class DetailHeader extends StatelessWidget {
         // Tap area para ver imagen full
         if (ganado.imagenUrl != null && ganado.imagenUrl!.isNotEmpty)
           Positioned.fill(
-            child: GestureDetector(
-              behavior: HitTestBehavior.translucent,
-              onTap: () => showDialog(
-                context: context,
-                builder: (ctx) => FullScreenImageDialog(
-                  imagePath: ganado.imagenUrl!,
-                  date: ganado.fechaRegistro,
+            child: Semantics(
+              label: 'Ver imagen completa',
+              button: true,
+              child: GestureDetector(
+                behavior: HitTestBehavior.translucent,
+                onTap: () => showDialog(
+                  context: context,
+                  builder: (ctx) => FullScreenImageDialog(
+                    imagePath: ganado.imagenUrl!,
+                    date: ganado.fechaRegistro,
+                  ),
                 ),
               ),
             ),

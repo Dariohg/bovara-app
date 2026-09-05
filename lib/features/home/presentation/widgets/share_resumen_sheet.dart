@@ -268,12 +268,15 @@ class _PeriodCard extends StatelessWidget {
               ),
             ),
             if (isLoading)
-              const SizedBox(
+              SizedBox(
                 width: 20,
                 height: 20,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: AppColors.accent,
+                child: Semantics(
+                  label: 'Cargando',
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: AppColors.accent,
+                  ),
                 ),
               )
             else

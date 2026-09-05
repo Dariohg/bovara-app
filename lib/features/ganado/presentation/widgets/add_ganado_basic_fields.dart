@@ -419,8 +419,68 @@ class _ColorPickerState extends State<_ColorPicker> {
               final name = _names[i];
               final dot = _dots[i];
               final isSelected = _selected == name;
-              return GestureDetector(
-                onTap: () => _pickPreset(name),
+              return Semantics(
+                label: name,
+                selected: isSelected,
+                button: true,
+                child: GestureDetector(
+                  onTap: () => _pickPreset(name),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 150),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 11,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: isSelected
+                          ? accent.withValues(alpha: 0.08)
+                          : Colors.white,
+                      borderRadius: BorderRadius.circular(AppRadius.md),
+                      border: Border.all(
+                        color: isSelected ? accent : AppColors.border,
+                        width: isSelected ? 1.5 : 1.0,
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          width: 10,
+                          height: 10,
+                          decoration: BoxDecoration(
+                            color: dot,
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: AppColors.textDisabled,
+                              width: 0.5,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          name,
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: isSelected
+                                ? FontWeight.w600
+                                : FontWeight.w500,
+                            color: isSelected ? accent : AppColors.textTertiary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            }),
+
+            // Chip "Otro"
+            Semantics(
+              label: 'Otro',
+              selected: _selected == 'otro',
+              button: true,
+              child: GestureDetector(
+                onTap: _pickOtro,
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 150),
                   padding: const EdgeInsets.symmetric(
@@ -428,92 +488,42 @@ class _ColorPickerState extends State<_ColorPicker> {
                     vertical: 8,
                   ),
                   decoration: BoxDecoration(
-                    color: isSelected
+                    color: _selected == 'otro'
                         ? accent.withValues(alpha: 0.08)
                         : Colors.white,
                     borderRadius: BorderRadius.circular(AppRadius.md),
                     border: Border.all(
-                      color: isSelected ? accent : AppColors.border,
-                      width: isSelected ? 1.5 : 1.0,
+                      color: _selected == 'otro'
+                          ? accent
+                          : AppColors.border,
+                      width: _selected == 'otro' ? 1.5 : 1.0,
                     ),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Container(
-                        width: 10,
-                        height: 10,
-                        decoration: BoxDecoration(
-                          color: dot,
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: AppColors.textDisabled,
-                            width: 0.5,
-                          ),
-                        ),
+                      Icon(
+                        Icons.edit_rounded,
+                        size: 12,
+                        color: _selected == 'otro'
+                            ? accent
+                            : AppColors.textMuted,
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        name,
+                        'Otro',
                         style: TextStyle(
                           fontSize: 13,
-                          fontWeight: isSelected
+                          fontWeight: _selected == 'otro'
                               ? FontWeight.w600
                               : FontWeight.w500,
-                          color: isSelected ? accent : AppColors.textTertiary,
+                          color: _selected == 'otro'
+                              ? accent
+                              : AppColors.textTertiary,
                         ),
                       ),
                     ],
                   ),
-                ),
-              );
-            }),
-
-            // Chip "Otro"
-            GestureDetector(
-              onTap: _pickOtro,
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 150),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 11,
-                  vertical: 8,
-                ),
-                decoration: BoxDecoration(
-                  color: _selected == 'otro'
-                      ? accent.withValues(alpha: 0.08)
-                      : Colors.white,
-                  borderRadius: BorderRadius.circular(AppRadius.md),
-                  border: Border.all(
-                    color: _selected == 'otro'
-                        ? accent
-                        : AppColors.border,
-                    width: _selected == 'otro' ? 1.5 : 1.0,
-                  ),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.edit_rounded,
-                      size: 12,
-                      color: _selected == 'otro'
-                          ? accent
-                          : AppColors.textMuted,
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      'Otro',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: _selected == 'otro'
-                            ? FontWeight.w600
-                            : FontWeight.w500,
-                        color: _selected == 'otro'
-                            ? accent
-                            : AppColors.textTertiary,
-                      ),
-                    ),
-                  ],
                 ),
               ),
             ),

@@ -54,48 +54,48 @@ class SkeletonListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _PulseWrapper(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        child: Row(
-          children: [
-            // Avatar circle
-            Container(
-              width: 44,
-              height: 44,
-              decoration: const BoxDecoration(
-                color: AppColors.surfaceSub,
-                shape: BoxShape.circle,
+    return Semantics(
+      label: 'Cargando contenido',
+      child: _PulseWrapper(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          child: Row(
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                decoration: const BoxDecoration(
+                  color: AppColors.surfaceSub,
+                  shape: BoxShape.circle,
+                ),
               ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Title line
-                  Container(
-                    height: 14,
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      color: AppColors.surfaceSub,
-                      borderRadius: BorderRadius.circular(6),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      height: 14,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        color: AppColors.surfaceSub,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  // Subtitle line (shorter)
-                  Container(
-                    height: 12,
-                    width: 160,
-                    decoration: BoxDecoration(
-                      color: AppColors.surfaceSub,
-                      borderRadius: BorderRadius.circular(6),
+                    const SizedBox(height: 8),
+                    Container(
+                      height: 12,
+                      width: 160,
+                      decoration: BoxDecoration(
+                        color: AppColors.surfaceSub,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -111,37 +111,36 @@ class SkeletonCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _PulseWrapper(
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(AppRadius.lg),
-          border: Border.all(color: AppColors.border),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Title placeholder
-            Container(
-              height: 16,
-              width: 180,
-              decoration: BoxDecoration(
-                color: AppColors.surfaceSub,
-                borderRadius: BorderRadius.circular(6),
+    return Semantics(
+      label: 'Cargando contenido',
+      child: _PulseWrapper(
+        child: Container(
+          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(AppRadius.lg),
+            border: Border.all(color: AppColors.border),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                height: 16,
+                width: 180,
+                decoration: BoxDecoration(
+                  color: AppColors.surfaceSub,
+                  borderRadius: BorderRadius.circular(6),
+                ),
               ),
-            ),
-            const SizedBox(height: 14),
-            // Body line 1
-            _buildLine(width: double.infinity),
-            const SizedBox(height: 10),
-            // Body line 2
-            _buildLine(width: double.infinity),
-            const SizedBox(height: 10),
-            // Body line 3 (shorter)
-            _buildLine(width: 200),
-          ],
+              const SizedBox(height: 14),
+              _buildLine(width: double.infinity),
+              const SizedBox(height: 10),
+              _buildLine(width: double.infinity),
+              const SizedBox(height: 10),
+              _buildLine(width: 200),
+            ],
+          ),
         ),
       ),
     );
@@ -184,58 +183,60 @@ class SkeletonDetailHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _PulseWrapper(
-      child: Column(
-        children: [
-          // Header image area
-          Container(
-            height: 280,
-            width: double.infinity,
-            color: AppColors.surfaceSub,
-          ),
-          Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  height: 18,
-                  width: 200,
-                  decoration: BoxDecoration(
-                    color: AppColors.surfaceSub,
-                    borderRadius: BorderRadius.circular(6),
+    return Semantics(
+      label: 'Cargando contenido',
+      child: _PulseWrapper(
+        child: Column(
+          children: [
+            Container(
+              height: 280,
+              width: double.infinity,
+              color: AppColors.surfaceSub,
+            ),
+            Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    height: 18,
+                    width: 200,
+                    decoration: BoxDecoration(
+                      color: AppColors.surfaceSub,
+                      borderRadius: BorderRadius.circular(6),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 16),
-                ...List.generate(4, (_) => Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 20,
-                        height: 20,
-                        decoration: const BoxDecoration(
-                          color: AppColors.surfaceSub,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Container(
-                          height: 14,
-                          decoration: BoxDecoration(
+                  const SizedBox(height: 16),
+                  ...List.generate(4, (_) => Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 20,
+                          height: 20,
+                          decoration: const BoxDecoration(
                             color: AppColors.surfaceSub,
-                            borderRadius: BorderRadius.circular(6),
+                            shape: BoxShape.circle,
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                )),
-              ],
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Container(
+                            height: 14,
+                            decoration: BoxDecoration(
+                              color: AppColors.surfaceSub,
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  )),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

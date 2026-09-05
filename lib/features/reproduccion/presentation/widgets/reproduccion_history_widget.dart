@@ -113,7 +113,7 @@ class ReproduccionHistoryWidget extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading: const Icon(Icons.favorite_outline_rounded),
+              leading: const Icon(Icons.favorite_outline_rounded, semanticLabel: ''),
               title: const Text('Iniciar en celo'),
               onTap: () async {
                 Navigator.pop(ctx);
@@ -121,7 +121,7 @@ class ReproduccionHistoryWidget extends ConsumerWidget {
               },
             ),
             ListTile(
-              leading: const Icon(Icons.male_rounded),
+              leading: const Icon(Icons.male_rounded, semanticLabel: ''),
               title: const Text('Iniciar con monta'),
               onTap: () async {
                 Navigator.pop(ctx);
@@ -129,7 +129,7 @@ class ReproduccionHistoryWidget extends ConsumerWidget {
               },
             ),
             ListTile(
-              leading: const Icon(Icons.science_outlined),
+              leading: const Icon(Icons.science_outlined, semanticLabel: ''),
               title: const Text('Iniciar con inseminacion'),
               onTap: () async {
                 Navigator.pop(ctx);

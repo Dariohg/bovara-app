@@ -91,6 +91,7 @@ class _GanadoImageState extends State<GanadoImage> {
           height: widget.size,
           fit: BoxFit.cover,
           cacheWidth: (widget.size * 2).toInt(),
+          semanticLabel: 'Foto del animal',
           errorBuilder: (_,__,___) => _buildPlaceholder(),
         ),
       );
@@ -99,6 +100,7 @@ class _GanadoImageState extends State<GanadoImage> {
         file,
         fit: BoxFit.cover,
         cacheWidth: 800,
+        semanticLabel: 'Foto del animal',
         errorBuilder: (_,__,___) => _buildPlaceholder(),
       );
     }

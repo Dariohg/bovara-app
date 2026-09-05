@@ -206,13 +206,16 @@ class _MilkProductionWidgetState extends ConsumerState<MilkProductionWidget> {
           switchInCurve: Curves.easeOutCubic,
           switchOutCurve: Curves.easeOutCubic,
           child: lactanciaAsync.when(
-            loading: () => const Center(
-              key: ValueKey('milk_loading'),
+            loading: () => Center(
+              key: const ValueKey('milk_loading'),
               child: Padding(
-                padding: EdgeInsets.all(24),
-                child: CircularProgressIndicator(
-                  color: AppColors.accent,
-                  strokeWidth: 2,
+                padding: const EdgeInsets.all(24),
+                child: Semantics(
+                  label: 'Cargando',
+                  child: CircularProgressIndicator(
+                    color: AppColors.accent,
+                    strokeWidth: 2,
+                  ),
                 ),
               ),
             ),

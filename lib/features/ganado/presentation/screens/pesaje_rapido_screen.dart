@@ -237,6 +237,7 @@ class _PesajeRapidoScreenState extends ConsumerState<PesajeRapidoScreen> {
         elevation: 0,
         scrolledUnderElevation: 0,
         leading: IconButton(
+          tooltip: 'Regresar',
           icon: const Icon(Icons.arrow_back_rounded, color: AppColors.textPrimary),
           onPressed: () => Navigator.of(context).pop(),
         ),
@@ -447,11 +448,11 @@ class _PesajeRapidoScreenState extends ConsumerState<PesajeRapidoScreen> {
         // Resultados de busqueda
         if (showResults)
           allGanadoAsync.when(
-            loading: () => const Padding(
-              padding: EdgeInsets.only(top: AppSpacing.s12),
+            loading: () => Padding(
+              padding: const EdgeInsets.only(top: AppSpacing.s12),
               child: Center(
                 child:
-                    SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2)),
+                    SizedBox(width: 24, height: 24, child: Semantics(label: 'Cargando', child: CircularProgressIndicator(strokeWidth: 2))),
               ),
             ),
             error: (_, __) => const Padding(
@@ -808,12 +809,15 @@ class _PesajeRapidoScreenState extends ConsumerState<PesajeRapidoScreen> {
               ),
             ),
             child: _isRegistering
-                ? const SizedBox(
+                ? SizedBox(
                     width: 22,
                     height: 22,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2.5,
-                      color: Colors.white,
+                    child: Semantics(
+                      label: 'Cargando',
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2.5,
+                        color: Colors.white,
+                      ),
                     ),
                   )
                 : const Row(
