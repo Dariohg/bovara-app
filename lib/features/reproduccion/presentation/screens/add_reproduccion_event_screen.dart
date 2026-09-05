@@ -299,8 +299,9 @@ class _AddReproduccionEventScreenState extends ConsumerState<AddReproduccionEven
                 child: TextFormField(
                   controller: _observacionesCtrl,
                   maxLines: 3,
+                  maxLength: 500,
                   decoration: _field('Notas adicionales',
-                      prefix: const Icon(Icons.note_alt_outlined, size: 18, color: AppColors.textTertiary)),
+                      prefix: const Icon(Icons.note_alt_outlined, size: 18, color: AppColors.textTertiary)).copyWith(counterText: ''),
                 ),
               ),
               const SizedBox(height: AppSpacing.s32),
@@ -355,6 +356,7 @@ class _AddReproduccionEventScreenState extends ConsumerState<AddReproduccionEven
 
   Future<void> _guardar() async {
     if (!_formKey.currentState!.validate()) return;
+    if (!_tipos.contains(_tipoEvento)) return;
     setState(() => _isLoading = true);
     try {
       await ref.read(reproduccionRepositoryProvider).saveEvento(

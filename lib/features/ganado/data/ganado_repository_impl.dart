@@ -157,6 +157,15 @@ class GanadoRepository {
     if (!SalidaTipoEvento.esValido(tipoEvento)) {
       throw ArgumentError('Tipo de evento inválido: $tipoEvento');
     }
+    if (pesoFinal != null && pesoFinal <= 0) {
+      throw ArgumentError('Peso final debe ser mayor a 0');
+    }
+    if (precioTotal != null && precioTotal < 0) {
+      throw ArgumentError('Precio total no puede ser negativo');
+    }
+    if (precioPorKilo != null && precioPorKilo < 0) {
+      throw ArgumentError('Precio por kilo no puede ser negativo');
+    }
 
     late final int eventoSalidaId;
     await _dao.transaction(() async {

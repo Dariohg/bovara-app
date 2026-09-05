@@ -523,6 +523,7 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
               _FormGroup(
                 child: TextFormField(
                   controller: _obsCtrl,
+                  maxLength: 500,
                   decoration: _field(
                     'Notas, Lote, etc.',
                     prefix: const Icon(
@@ -530,7 +531,7 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                       size: 18,
                       color: AppColors.textTertiary,
                     ),
-                  ),
+                  ).copyWith(counterText: ''),
                   maxLines: 3,
                 ),
               ),

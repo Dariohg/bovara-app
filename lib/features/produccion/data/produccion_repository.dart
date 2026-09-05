@@ -55,6 +55,9 @@ class ProduccionRepository {
   }
 
   Future<void> registrarOrde(int ganadoId, double litros, DateTime fecha) {
+    if (litros <= 0) {
+      throw ArgumentError('Litros debe ser mayor a 0');
+    }
     return _registrarOrdeConLactancia(ganadoId, litros, fecha);
   }
 
