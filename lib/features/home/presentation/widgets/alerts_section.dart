@@ -10,6 +10,7 @@ import '../../../../core/services/app_logger.dart';
 import '../../../ganado/domain/ganado_extensions.dart';
 import '../../../salud/data/salud_repository.dart';
 import '../../../salud/presentation/providers/salud_provider.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../providers/home_providers.dart';
 
 class AlertsSection extends ConsumerWidget {
@@ -48,11 +49,11 @@ class _AlertsContent extends ConsumerWidget {
           padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(AppRadius.lg),
             border: Border.all(
               color: hasUrgentes
                   ? const Color(0xFFF3D1D1)
-                  : const Color(0xFFE8ECEF),
+                  : AppColors.border,
             ),
             boxShadow: [
               BoxShadow(
@@ -69,9 +70,9 @@ class _AlertsContent extends ConsumerWidget {
                 height: 36,
                 decoration: BoxDecoration(
                   color: hasUrgentes
-                      ? const Color(0xFFB91C1C).withValues(alpha: 0.1)
+                      ? AppColors.danger.withValues(alpha: 0.1)
                       : const Color(0xFF0F766E).withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                 ),
                 child: Icon(
                   hasUrgentes
@@ -79,7 +80,7 @@ class _AlertsContent extends ConsumerWidget {
                       : Icons.notifications_active_outlined,
                   size: 18,
                   color: hasUrgentes
-                      ? const Color(0xFFB91C1C)
+                      ? AppColors.danger
                       : const Color(0xFF0F766E),
                 ),
               ),
@@ -93,7 +94,7 @@ class _AlertsContent extends ConsumerWidget {
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF111827),
+                        color: AppColors.textPrimary,
                         letterSpacing: -0.2,
                       ),
                     ),
@@ -102,7 +103,7 @@ class _AlertsContent extends ConsumerWidget {
                       'Urgentes: $urgentes • Próximas: $proximas',
                       style: const TextStyle(
                         fontSize: 11,
-                        color: Color(0xFF6B7280),
+                        color: AppColors.textTertiary,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -118,8 +119,8 @@ class _AlertsContent extends ConsumerWidget {
                 label: Text('Bandeja (${alertas.length})'),
                 style: OutlinedButton.styleFrom(
                   visualDensity: VisualDensity.compact,
-                  foregroundColor: const Color(0xFF374151),
-                  side: const BorderSide(color: Color(0xFFD1D5DB)),
+                  foregroundColor: AppColors.textSecondary,
+                  side: const BorderSide(color: AppColors.textDisabled),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(9),
                   ),
@@ -160,8 +161,8 @@ class _AlertsContent extends ConsumerWidget {
           builder: (context, scrollController) {
             return DecoratedBox(
               decoration: const BoxDecoration(
-                color: Color(0xFFF8F9FA),
-                borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                color: AppColors.bg,
+                borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xxl)),
               ),
               child: SafeArea(
                 top: false,
@@ -171,7 +172,7 @@ class _AlertsContent extends ConsumerWidget {
                     return async.when(
                       loading: () => const Center(
                         child: CircularProgressIndicator(
-                          color: Color(0xFF2E7D32),
+                          color: AppColors.accent,
                           strokeWidth: 2,
                         ),
                       ),
@@ -188,7 +189,7 @@ class _AlertsContent extends ConsumerWidget {
                                 width: 40,
                                 height: 4,
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFD1D5DB),
+                                  color: AppColors.textDisabled,
                                   borderRadius: BorderRadius.circular(999),
                                 ),
                               ),
@@ -203,7 +204,7 @@ class _AlertsContent extends ConsumerWidget {
                                       style: TextStyle(
                                         fontSize: 17,
                                         fontWeight: FontWeight.w800,
-                                        color: Color(0xFF111827),
+                                        color: AppColors.textPrimary,
                                       ),
                                     ),
                                   ),
@@ -223,7 +224,7 @@ class _AlertsContent extends ConsumerWidget {
                                       style: const TextStyle(
                                         fontSize: 11,
                                         fontWeight: FontWeight.w700,
-                                        color: Color(0xFF2E7D32),
+                                        color: AppColors.accent,
                                       ),
                                     ),
                                   ),
@@ -237,7 +238,7 @@ class _AlertsContent extends ConsumerWidget {
                                       child: Text(
                                         'No hay recordatorios activos.',
                                         style: TextStyle(
-                                          color: Color(0xFF6B7280),
+                                          color: AppColors.textTertiary,
                                         ),
                                       ),
                                     )
@@ -278,14 +279,14 @@ class _AlertPreviewCard extends ConsumerWidget {
 
     return InkWell(
       onTap: () => _AlertActions.openAlert(context, alerta),
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(AppRadius.lg),
       child: Container(
         width: 300,
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 10),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: const Color(0xFFE8ECEF)),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          border: Border.all(color: AppColors.border),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.03),
@@ -315,7 +316,7 @@ class _AlertPreviewCard extends ConsumerWidget {
                     style: const TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF374151),
+                      color: AppColors.textSecondary,
                     ),
                   ),
                 ),
@@ -331,7 +332,7 @@ class _AlertPreviewCard extends ConsumerWidget {
                 fontSize: 14,
                 height: 1.25,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF111827),
+                color: AppColors.textPrimary,
                 letterSpacing: -0.2,
               ),
             ),
@@ -352,7 +353,7 @@ class _AlertPreviewCard extends ConsumerWidget {
                 const Icon(
                   Icons.event_outlined,
                   size: 14,
-                  color: Color(0xFF6B7280),
+                  color: AppColors.textTertiary,
                 ),
                 const SizedBox(width: 4),
                 Expanded(
@@ -360,7 +361,7 @@ class _AlertPreviewCard extends ConsumerWidget {
                     _AlertUi.fullDateLabel(alerta.fecha),
                     style: const TextStyle(
                       fontSize: 11,
-                      color: Color(0xFF6B7280),
+                      color: AppColors.textTertiary,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -387,7 +388,7 @@ class _AlertPreviewCard extends ConsumerWidget {
                   icon: const Icon(
                     Icons.close_rounded,
                     size: 18,
-                    color: Color(0xFF6B7280),
+                    color: AppColors.textTertiary,
                   ),
                   onPressed: () => _AlertActions.dismiss(context, ref, alerta),
                 ),
@@ -397,7 +398,7 @@ class _AlertPreviewCard extends ConsumerWidget {
                     icon: const Icon(
                       Icons.check_circle_outline_rounded,
                       size: 18,
-                      color: Color(0xFF2E7D32),
+                      color: AppColors.accent,
                     ),
                     onPressed: () =>
                         _AlertActions.markDone(context, ref, alerta),
@@ -422,8 +423,8 @@ class _AlertInboxTile extends ConsumerWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE8ECEF)),
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        border: Border.all(color: AppColors.border),
       ),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
@@ -437,7 +438,7 @@ class _AlertInboxTile extends ConsumerWidget {
                   height: 28,
                   decoration: BoxDecoration(
                     color: meta.accent.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
                   ),
                   child: Icon(meta.icon, size: 15, color: meta.accent),
                 ),
@@ -448,7 +449,7 @@ class _AlertInboxTile extends ConsumerWidget {
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF111827),
+                      color: AppColors.textPrimary,
                     ),
                   ),
                 ),
@@ -487,7 +488,7 @@ class _AlertInboxTile extends ConsumerWidget {
                   icon: const Icon(Icons.close_rounded, size: 16),
                   label: const Text('Quitar'),
                   style: TextButton.styleFrom(
-                    foregroundColor: const Color(0xFF6B7280),
+                    foregroundColor: AppColors.textTertiary,
                   ),
                 ),
                 if (alerta.dismissible)
@@ -500,7 +501,7 @@ class _AlertInboxTile extends ConsumerWidget {
                     ),
                     label: const Text('Hecho'),
                     style: TextButton.styleFrom(
-                      foregroundColor: const Color(0xFF2E7D32),
+                      foregroundColor: AppColors.accent,
                     ),
                   ),
               ],
@@ -547,7 +548,7 @@ class _SoftTag extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: const Color(0xFFF3F4F6),
+        color: AppColors.surfaceSub,
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
@@ -589,27 +590,27 @@ class _AlertUi {
 
     if (diff < 0) {
       return _AlertMeta(
-        accent: const Color(0xFFB91C1C),
+        accent: AppColors.danger,
         icon: Icons.error_outline_rounded,
         shortDateLabel: 'Vencida ${diff.abs()}d',
       );
     }
     if (diff == 0) {
       return const _AlertMeta(
-        accent: Color(0xFFB91C1C),
+        accent: AppColors.danger,
         icon: Icons.warning_amber_rounded,
         shortDateLabel: 'Hoy',
       );
     }
     if (diff <= 3) {
       return _AlertMeta(
-        accent: const Color(0xFFB45309),
+        accent: AppColors.warning,
         icon: Icons.schedule_rounded,
         shortDateLabel: diff == 1 ? 'Mañana' : 'En ${diff}d',
       );
     }
     return _AlertMeta(
-      accent: const Color(0xFF0277BD),
+      accent: AppColors.info,
       icon: typeIcon,
       shortDateLabel: DateFormat('dd MMM', 'es_MX').format(alerta.fecha),
     );
@@ -780,7 +781,7 @@ class _AlertActions {
       isScrollControlled: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xxl)),
       ),
       builder: (ctx) {
         var seleccionados = Set<int>.from(preseleccionados);
@@ -811,7 +812,7 @@ class _AlertActions {
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF111827),
+                          color: AppColors.textPrimary,
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -819,7 +820,7 @@ class _AlertActions {
                         'Pendientes de este lote: ${alerta.ganadoIds.length} • Seleccionados: ${seleccionados.length}',
                         style: const TextStyle(
                           fontSize: 12,
-                          color: Color(0xFF6B7280),
+                          color: AppColors.textTertiary,
                         ),
                       ),
                       const SizedBox(height: 12),
@@ -832,17 +833,17 @@ class _AlertActions {
                           ),
                           isDense: true,
                           filled: true,
-                          fillColor: const Color(0xFFF9FAFB),
+                          fillColor: AppColors.surface,
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
                             borderSide: const BorderSide(
-                              color: Color(0xFFE5E7EB),
+                              color: AppColors.border,
                             ),
                           ),
                           enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
                             borderSide: const BorderSide(
-                              color: Color(0xFFE5E7EB),
+                              color: AppColors.border,
                             ),
                           ),
                         ),
@@ -875,7 +876,7 @@ class _AlertActions {
                             ? const Center(
                                 child: Text(
                                   'No hay animales activos para mostrar',
-                                  style: TextStyle(color: Color(0xFF6B7280)),
+                                  style: TextStyle(color: AppColors.textTertiary),
                                 ),
                               )
                             : ListView.separated(
@@ -898,7 +899,7 @@ class _AlertActions {
                                       style: const TextStyle(
                                         fontSize: 13,
                                         fontWeight: FontWeight.w600,
-                                        color: Color(0xFF111827),
+                                        color: AppColors.textPrimary,
                                       ),
                                     ),
                                     subtitle: Text(
@@ -936,7 +937,7 @@ class _AlertActions {
                                       seleccionados.toList(growable: false),
                                     ),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFF2E7D32),
+                                backgroundColor: AppColors.accent,
                                 foregroundColor: Colors.white,
                               ),
                               child: const Text('Confirmar lote'),

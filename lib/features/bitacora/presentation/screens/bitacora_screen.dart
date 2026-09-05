@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/database/app_database.dart';
 import '../../../../core/services/app_logger.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/snackbar_utils.dart';
 import '../../data/bitacora_repository.dart';
 import '../providers/bitacora_provider.dart';
@@ -61,9 +62,9 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
     final notasAsync = ref.watch(notasConOrigenStreamProvider);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
+      backgroundColor: AppColors.bg,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF8F9FA),
+        backgroundColor: AppColors.bg,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
@@ -72,7 +73,7 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w700,
-            color: Color(0xFF111827),
+            color: AppColors.textPrimary,
           ),
         ),
         actions: [
@@ -87,8 +88,8 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
                     vertical: 7,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF2E7D32),
-                    borderRadius: BorderRadius.circular(8),
+                    color: AppColors.accent,
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
                   ),
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
@@ -111,7 +112,7 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
         ],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
-          child: Container(height: 1, color: const Color(0xFFE8ECEF)),
+          child: Container(height: 1, color: AppColors.border),
         ),
       ),
       body: (_isCreating || _editingId != null) ? _buildEditor() : _buildList(notasAsync),
@@ -127,8 +128,8 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
             child: DecoratedBox(
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFE8ECEF)),
+                borderRadius: BorderRadius.circular(AppRadius.xl),
+                border: Border.all(color: AppColors.border),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.03),
@@ -150,20 +151,20 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
                         hintStyle: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF9CA3AF),
+                          color: AppColors.textMuted,
                         ),
                       ),
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF111827),
+                        color: AppColors.textPrimary,
                       ),
                     ),
                   ),
                   Container(
                     margin: const EdgeInsets.symmetric(horizontal: 16),
                     height: 1,
-                    color: const Color(0xFFE8ECEF),
+                    color: AppColors.border,
                   ),
                   Padding(
                     padding: const EdgeInsets.all(16),
@@ -187,7 +188,7 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
           decoration: const BoxDecoration(
             color: Colors.white,
-            border: Border(top: BorderSide(color: Color(0xFFE8ECEF))),
+            border: Border(top: BorderSide(color: AppColors.border)),
           ),
           child: Row(
             children: [
@@ -200,11 +201,11 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
                     _smartController.clear();
                   }),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: const Color(0xFF6B7280),
-                    side: const BorderSide(color: Color(0xFFE8ECEF)),
+                    foregroundColor: AppColors.textTertiary,
+                    side: const BorderSide(color: AppColors.border),
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                     ),
                   ),
                   child: const Text(
@@ -224,12 +225,12 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
                     style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2E7D32),
+                    backgroundColor: AppColors.accent,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                     ),
                   ),
                 ),
@@ -304,7 +305,7 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
                           Container(
                             width: double.infinity,
                             padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                            color: const Color(0xFFF8F9FA),
+                            color: AppColors.bg,
                             child: Row(
                               children: [
                                 if (hasMore)
@@ -328,7 +329,7 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
                                   'Mostrando $visibleCount de $totalFiltradas',
                                   style: const TextStyle(
                                     fontSize: 11,
-                                    color: Color(0xFF6B7280),
+                                    color: AppColors.textTertiary,
                                     fontWeight: FontWeight.w500,
                                   ),
                                 ),
@@ -373,18 +374,18 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
                           ),
                     isDense: true,
                     filled: true,
-                    fillColor: const Color(0xFFF8F9FA),
+                    fillColor: AppColors.bg,
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
+                      borderSide: const BorderSide(color: AppColors.border),
                     ),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
+                      borderSide: const BorderSide(color: AppColors.border),
                     ),
                     focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: Color(0xFF2E7D32)),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
+                      borderSide: const BorderSide(color: AppColors.accent),
                     ),
                   ),
                 ),
@@ -396,19 +397,19 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
                   automaticas: automaticas,
                   manuales: manuales,
                 ),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadius.md),
                 child: Container(
                   height: 44,
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF3F4F6),
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE5E7EB)),
+                    color: AppColors.surfaceSub,
+                    borderRadius: BorderRadius.circular(AppRadius.md),
+                    border: Border.all(color: AppColors.border),
                   ),
                   child: const Icon(
                     Icons.tune_rounded,
                     size: 20,
-                    color: Color(0xFF374151),
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ),
@@ -451,7 +452,7 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
       backgroundColor: Colors.white,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xxl)),
       ),
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setModal) => SafeArea(
@@ -466,7 +467,7 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF111827),
+                    color: AppColors.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -507,7 +508,7 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF374151),
+                      color: AppColors.textSecondary,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -553,7 +554,7 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
                         }),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: const Color(0xFF4B5563),
-                          side: const BorderSide(color: Color(0xFFE5E7EB)),
+                          side: const BorderSide(color: AppColors.border),
                         ),
                         child: const Text('Limpiar'),
                       ),
@@ -570,7 +571,7 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
                           Navigator.of(ctx).pop();
                         },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF2E7D32),
+                          backgroundColor: AppColors.accent,
                           foregroundColor: Colors.white,
                         ),
                         child: const Text('Aplicar'),
@@ -600,13 +601,13 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
       labelStyle: TextStyle(
         fontSize: 12,
         fontWeight: FontWeight.w600,
-        color: selected ? Colors.white : const Color(0xFF374151),
+        color: selected ? Colors.white : AppColors.textSecondary,
       ),
-      selectedColor: const Color(0xFF2E7D32),
-      backgroundColor: const Color(0xFFF3F4F6),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      selectedColor: AppColors.accent,
+      backgroundColor: AppColors.surfaceSub,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
       side: BorderSide(
-        color: selected ? const Color(0xFF2E7D32) : const Color(0xFFE5E7EB),
+        color: selected ? AppColors.accent : AppColors.border,
       ),
       visualDensity: VisualDensity.compact,
     );
@@ -629,10 +630,10 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
         color: selected ? const Color(0xFF14532D) : const Color(0xFF4B5563),
       ),
       selectedColor: const Color(0xFFD1FAE5),
-      backgroundColor: const Color(0xFFF3F4F6),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      backgroundColor: AppColors.surfaceSub,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
       side: BorderSide(
-        color: selected ? const Color(0xFFA7F3D0) : const Color(0xFFE5E7EB),
+        color: selected ? const Color(0xFFA7F3D0) : AppColors.border,
       ),
       visualDensity: VisualDensity.compact,
     );
@@ -688,10 +689,10 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
             width: 64,
             height: 64,
             decoration: BoxDecoration(
-              color: const Color(0xFF2E7D32).withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(20),
+              color: AppColors.accent.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(AppRadius.xxl),
             ),
-            child: Icon(icon, color: const Color(0xFF2E7D32), size: 30),
+            child: Icon(icon, color: AppColors.accent, size: 30),
           ),
           const SizedBox(height: 16),
           Text(
@@ -699,13 +700,13 @@ class _BitacoraScreenState extends ConsumerState<BitacoraScreen> {
             style: const TextStyle(
               fontWeight: FontWeight.w600,
               fontSize: 15,
-              color: Color(0xFF111827),
+              color: AppColors.textPrimary,
             ),
           ),
           const SizedBox(height: 4),
           Text(
             subtitle,
-            style: const TextStyle(fontSize: 13, color: Color(0xFF6B7280)),
+            style: const TextStyle(fontSize: 13, color: AppColors.textTertiary),
             textAlign: TextAlign.center,
           ),
         ],
@@ -798,8 +799,8 @@ class _NoteCard extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFE8ECEF)),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -809,7 +810,7 @@ class _NoteCard extends StatelessWidget {
         ],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -823,7 +824,7 @@ class _NoteCard extends StatelessWidget {
                     height: 34,
                     decoration: BoxDecoration(
                       color: badgeColor.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                     ),
                     child: Icon(badgeIcon, color: badgeColor, size: 18),
                   ),
@@ -837,7 +838,7 @@ class _NoteCard extends StatelessWidget {
                           style: const TextStyle(
                             fontWeight: FontWeight.w700,
                             fontSize: 15,
-                            color: Color(0xFF111827),
+                            color: AppColors.textPrimary,
                           ),
                         ),
                         const SizedBox(height: 6),
@@ -848,8 +849,8 @@ class _NoteCard extends StatelessWidget {
                             _BadgePill(
                               text: isAuto ? 'Automática' : 'Manual',
                               color: isAuto
-                                  ? const Color(0xFF2E7D32)
-                                  : const Color(0xFF6B7280),
+                                  ? AppColors.accent
+                                  : AppColors.textTertiary,
                             ),
                             if (isAuto)
                               _BadgePill(text: badgeTitle, color: badgeColor),
@@ -861,13 +862,13 @@ class _NoteCard extends StatelessWidget {
                             const Icon(
                               Icons.calendar_today_rounded,
                               size: 11,
-                              color: Color(0xFF9CA3AF),
+                              color: AppColors.textMuted,
                             ),
                             const SizedBox(width: 4),
                             Text(
                               '${isAuto ? 'Evento' : 'Creada'}: $fecha',
                               style: const TextStyle(
-                                color: Color(0xFF9CA3AF),
+                                color: AppColors.textMuted,
                                 fontSize: 11,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -882,7 +883,7 @@ class _NoteCard extends StatelessWidget {
                       icon: const Icon(
                         Icons.edit_outlined,
                         size: 18,
-                        color: Color(0xFF9CA3AF),
+                        color: AppColors.textMuted,
                       ),
                       onPressed: onEdit,
                       padding: const EdgeInsets.all(8),
@@ -895,7 +896,7 @@ class _NoteCard extends StatelessWidget {
                     icon: const Icon(
                       Icons.delete_outline_rounded,
                       size: 18,
-                      color: Color(0xFF9CA3AF),
+                      color: AppColors.textMuted,
                     ),
                     onPressed: onDelete,
                     padding: const EdgeInsets.all(8),
@@ -907,7 +908,7 @@ class _NoteCard extends StatelessWidget {
                 ],
               ),
             ),
-            Container(height: 1, color: const Color(0xFFF3F4F6)),
+            Container(height: 1, color: AppColors.surfaceSub),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
               child: BitacoraViewer(content: nota.contenido),
@@ -938,10 +939,10 @@ class _NoteCard extends StatelessWidget {
 
   Color _badgeColor(String? modulo) {
     return switch (modulo) {
-      'reproduccion' => const Color(0xFF2E7D32),
-      'salud_lote' => const Color(0xFF1565C0),
-      'salida' => const Color(0xFFB45309),
-      _ => const Color(0xFF6B7280),
+      'reproduccion' => AppColors.accent,
+      'salud_lote' => AppColors.tipoToro,
+      'salida' => AppColors.warning,
+      _ => AppColors.textTertiary,
     };
   }
 }
@@ -982,7 +983,7 @@ class _ActivePill extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: const Color(0xFFE5E7EB),
+        color: AppColors.border,
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
@@ -990,7 +991,7 @@ class _ActivePill extends StatelessWidget {
         style: const TextStyle(
           fontSize: 11,
           fontWeight: FontWeight.w600,
-          color: Color(0xFF374151),
+          color: AppColors.textSecondary,
           height: 1.1,
         ),
       ),

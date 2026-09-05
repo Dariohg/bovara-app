@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../../core/services/permission_service.dart';
+import '../../../../core/theme/app_theme.dart';
 
 class ImagePickerField extends StatelessWidget {
   final String? imagePath;
@@ -48,9 +49,9 @@ class ImagePickerField extends StatelessWidget {
       height: 200,
       width: double.infinity,
       decoration: BoxDecoration(
-        color: const Color(0xFFF3F4F6),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE8ECEF)),
+        color: AppColors.surfaceSub,
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+        border: Border.all(color: AppColors.border),
         image: hasImage
             ? DecorationImage(
                 image: FileImage(File(imagePath!)),
@@ -70,20 +71,20 @@ class ImagePickerField extends StatelessWidget {
                   width: 52,
                   height: 52,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF2E7D32).withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(14),
+                    color: AppColors.accent.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(AppRadius.lg),
                   ),
                   child: const Icon(
                     Icons.add_a_photo_rounded,
                     size: 26,
-                    color: Color(0xFF2E7D32),
+                    color: AppColors.accent,
                   ),
                 ),
                 const SizedBox(height: 10),
                 const Text(
                   'Agregar foto',
                   style: TextStyle(
-                    color: Color(0xFF374151),
+                    color: AppColors.textSecondary,
                     fontWeight: FontWeight.w600,
                     fontSize: 13,
                   ),
@@ -91,7 +92,7 @@ class ImagePickerField extends StatelessWidget {
                 const SizedBox(height: 2),
                 const Text(
                   'Cámara o galería',
-                  style: TextStyle(color: Color(0xFF9CA3AF), fontSize: 12),
+                  style: TextStyle(color: AppColors.textMuted, fontSize: 12),
                 ),
               ],
             ),
@@ -103,14 +104,14 @@ class ImagePickerField extends StatelessWidget {
             right: 0,
             child: ClipRRect(
               borderRadius: const BorderRadius.vertical(
-                bottom: Radius.circular(16),
+                bottom: Radius.circular(AppRadius.xl),
               ),
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 decoration: BoxDecoration(
                   color: hasImage
                       ? Colors.black.withValues(alpha: 0.45)
-                      : const Color(0xFFE8ECEF).withValues(alpha: 0.6),
+                      : AppColors.border.withValues(alpha: 0.6),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -126,7 +127,7 @@ class ImagePickerField extends StatelessWidget {
                       height: 20,
                       color: hasImage
                           ? Colors.white.withValues(alpha: 0.3)
-                          : const Color(0xFFD1D5DB),
+                          : AppColors.textDisabled,
                     ),
                     _PickerButton(
                       icon: Icons.camera_alt_rounded,
@@ -160,7 +161,7 @@ class _PickerButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = light ? Colors.white : const Color(0xFF374151);
+    final color = light ? Colors.white : AppColors.textSecondary;
     return GestureDetector(
       onTap: onTap,
       child: Row(

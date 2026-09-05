@@ -25,7 +25,7 @@ class ErrorRetryWidget extends StatelessWidget {
               height: 56,
               decoration: BoxDecoration(
                 color: AppColors.danger.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppRadius.xl),
               ),
               child: const Icon(
                 Icons.error_outline_rounded,

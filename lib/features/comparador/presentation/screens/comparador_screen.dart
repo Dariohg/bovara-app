@@ -44,7 +44,7 @@ class ComparadorScreen extends ConsumerWidget {
                 ),
                 decoration: BoxDecoration(
                   color: AppColors.accent.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(AppRadius.sm),
                   border: Border.all(
                     color: AppColors.accent.withValues(alpha: 0.3),
                   ),
@@ -141,7 +141,7 @@ class ComparadorScreen extends ConsumerWidget {
               height: 72,
               decoration: BoxDecoration(
                 color: AppColors.accent.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(AppRadius.xxl),
               ),
               child: const Icon(
                 Icons.compare_arrows_rounded,
@@ -186,7 +186,7 @@ class ComparadorScreen extends ConsumerWidget {
                   backgroundColor: AppColors.accent,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                   ),
                   elevation: 0,
                 ),

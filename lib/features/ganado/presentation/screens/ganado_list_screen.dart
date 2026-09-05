@@ -82,7 +82,7 @@ class _GanadoListScreenState extends ConsumerState<GanadoListScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(
                 color: _statusColor(currentStatus).withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(AppRadius.sm),
                 border: Border.all(
                     color: _statusColor(currentStatus).withValues(alpha: 0.3)),
               ),
@@ -112,7 +112,7 @@ class _GanadoListScreenState extends ConsumerState<GanadoListScreen> {
               ),
             ),
             onSelected: (val) => statusNotifier.state = val,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
             itemBuilder: (_) => [
               _statusMenuItem('activo',  'Activos',  AppColors.accent),
               _statusMenuItem('vendido', 'Vendidos', AppColors.warning),
@@ -135,7 +135,7 @@ class _GanadoListScreenState extends ConsumerState<GanadoListScreen> {
                 DecoratedBox(
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                     border: Border.all(color: AppColors.border),
                   ),
                   child: TextField(
@@ -264,7 +264,7 @@ class _GanadoListScreenState extends ConsumerState<GanadoListScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
                   decoration: BoxDecoration(
                     color: AppColors.border,
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(AppRadius.xxl),
                   ),
                   child: Text(
                     '${item.count}',
@@ -411,7 +411,7 @@ class _CategoryChip extends StatelessWidget {
           color: isSelected
               ? AppColors.accent
               : Colors.white,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(AppRadius.xxl),
           border: Border.all(
             color: isSelected
                 ? AppColors.accent

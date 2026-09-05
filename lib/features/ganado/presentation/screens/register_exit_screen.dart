@@ -9,15 +9,7 @@ import '../providers/register_exit_provider.dart';
 import '../../domain/ganado_domain_constants.dart';
 import '../widgets/selection_option.dart';
 import '../../../../core/utils/snackbar_utils.dart';
-
-// ─── Design tokens ───────────────────────────────────────────────────────────
-const _kBg = Color(0xFFF8F9FA);
-const _kSurface = Colors.white;
-const _kBorder = Color(0xFFE8ECEF);
-const _kTextPrimary = Color(0xFF111827);
-const _kTextSec = Color(0xFF6B7280);
-const _kAccent = Color(0xFF2E7D32);
-const _kDanger = Color(0xFFB91C1C);
+import '../../../../core/theme/app_theme.dart';
 
 InputDecoration _field(
   String label, {
@@ -30,29 +22,29 @@ InputDecoration _field(
     hintText: hint,
     prefixIcon: prefix,
     suffixText: suffix,
-    labelStyle: const TextStyle(color: _kTextSec, fontSize: 14),
+    labelStyle: const TextStyle(color: AppColors.textTertiary, fontSize: 14),
     border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: _kBorder),
+      borderRadius: BorderRadius.circular(AppRadius.md),
+      borderSide: const BorderSide(color: AppColors.border),
     ),
     enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: _kBorder),
+      borderRadius: BorderRadius.circular(AppRadius.md),
+      borderSide: const BorderSide(color: AppColors.border),
     ),
     focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: _kAccent, width: 1.5),
+      borderRadius: BorderRadius.circular(AppRadius.md),
+      borderSide: const BorderSide(color: AppColors.accent, width: 1.5),
     ),
     errorBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: _kDanger),
+      borderRadius: BorderRadius.circular(AppRadius.md),
+      borderSide: const BorderSide(color: AppColors.danger),
     ),
     focusedErrorBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: _kDanger, width: 1.5),
+      borderRadius: BorderRadius.circular(AppRadius.md),
+      borderSide: const BorderSide(color: AppColors.danger, width: 1.5),
     ),
     filled: true,
-    fillColor: _kSurface,
+    fillColor: AppColors.surface,
     contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
   );
 }
@@ -67,9 +59,9 @@ class _FormGroup extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: _kSurface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: _kBorder),
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+        border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -94,7 +86,7 @@ class _SectionLabel extends StatelessWidget {
       style: const TextStyle(
         fontSize: 16,
         fontWeight: FontWeight.w700,
-        color: _kTextPrimary,
+        color: AppColors.textPrimary,
         letterSpacing: -0.3,
       ),
     );
@@ -129,9 +121,9 @@ class RegisterExitScreen extends ConsumerWidget {
     final isVenta = state.tipoEvento == SalidaTipoEvento.venta;
 
     return Scaffold(
-      backgroundColor: _kBg,
+      backgroundColor: AppColors.bg,
       appBar: AppBar(
-        backgroundColor: _kBg,
+        backgroundColor: AppColors.bg,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
@@ -140,16 +132,16 @@ class RegisterExitScreen extends ConsumerWidget {
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w700,
-            color: _kTextPrimary,
+            color: AppColors.textPrimary,
           ),
         ),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: _kTextPrimary),
+          icon: const Icon(Icons.arrow_back_rounded, color: AppColors.textPrimary),
           onPressed: () => context.pop(),
         ),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
-          child: Container(height: 1, color: _kBorder),
+          child: Container(height: 1, color: AppColors.border),
         ),
       ),
       body: SingleChildScrollView(
@@ -176,7 +168,7 @@ class RegisterExitScreen extends ConsumerWidget {
                     title: 'Muerte',
                     icon: Icons.heart_broken_outlined,
                     isSelected: !isVenta,
-                    selectedColor: _kDanger,
+                    selectedColor: AppColors.danger,
                     onTap: () =>
                         notifier.setTipoEvento(SalidaTipoEvento.muerte),
                   ),
@@ -205,18 +197,18 @@ class RegisterExitScreen extends ConsumerWidget {
                                 style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w600,
-                                  color: _kTextPrimary,
+                                  color: AppColors.textPrimary,
                                 ),
                               ),
                               subtitle: Text(
                                 'Precio fijo',
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: _kTextSec,
+                                  color: AppColors.textTertiary,
                                 ),
                               ),
                               value: 'bulto',
-                              activeColor: _kAccent,
+                              activeColor: AppColors.accent,
                               contentPadding: EdgeInsets.zero,
                             ),
                           ),
@@ -227,18 +219,18 @@ class RegisterExitScreen extends ConsumerWidget {
                                 style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w600,
-                                  color: _kTextPrimary,
+                                  color: AppColors.textPrimary,
                                 ),
                               ),
                               subtitle: Text(
                                 'Precio × Kg',
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: _kTextSec,
+                                  color: AppColors.textTertiary,
                                 ),
                               ),
                               value: 'kilo',
-                              activeColor: _kAccent,
+                              activeColor: AppColors.accent,
                               contentPadding: EdgeInsets.zero,
                             ),
                           ),
@@ -275,7 +267,7 @@ class RegisterExitScreen extends ConsumerWidget {
                                 prefix: const Icon(
                                   Icons.attach_money_rounded,
                                   size: 18,
-                                  color: _kTextSec,
+                                  color: AppColors.textTertiary,
                                 ),
                               ),
                               autovalidateMode:
@@ -299,10 +291,10 @@ class RegisterExitScreen extends ConsumerWidget {
                           vertical: 12,
                         ),
                         decoration: BoxDecoration(
-                          color: _kAccent.withValues(alpha: 0.06),
-                          borderRadius: BorderRadius.circular(10),
+                          color: AppColors.accent.withValues(alpha: 0.06),
+                          borderRadius: BorderRadius.circular(AppRadius.md),
                           border: Border.all(
-                            color: _kAccent.withValues(alpha: 0.2),
+                            color: AppColors.accent.withValues(alpha: 0.2),
                           ),
                         ),
                         child: Row(
@@ -313,7 +305,7 @@ class RegisterExitScreen extends ConsumerWidget {
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
-                                color: _kTextPrimary,
+                                color: AppColors.textPrimary,
                               ),
                             ),
                             Text(
@@ -321,7 +313,7 @@ class RegisterExitScreen extends ConsumerWidget {
                               style: const TextStyle(
                                 fontSize: 20,
                                 fontWeight: FontWeight.w800,
-                                color: _kAccent,
+                                color: AppColors.accent,
                                 letterSpacing: -0.5,
                               ),
                             ),
@@ -336,7 +328,7 @@ class RegisterExitScreen extends ConsumerWidget {
                           prefix: const Icon(
                             Icons.attach_money_rounded,
                             size: 18,
-                            color: _kTextSec,
+                            color: AppColors.textTertiary,
                           ),
                         ),
                         autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -359,7 +351,7 @@ class RegisterExitScreen extends ConsumerWidget {
                         prefix: const Icon(
                           Icons.person_outline_rounded,
                           size: 18,
-                          color: _kTextSec,
+                          color: AppColors.textTertiary,
                         ),
                       ),
                       onChanged: notifier.setComprador,
@@ -382,7 +374,7 @@ class RegisterExitScreen extends ConsumerWidget {
                     prefix: const Icon(
                       Icons.info_outline_rounded,
                       size: 18,
-                      color: _kTextSec,
+                      color: AppColors.textTertiary,
                     ),
                   ),
                   items: const [
@@ -422,14 +414,14 @@ class RegisterExitScreen extends ConsumerWidget {
                       );
                       if (date != null) notifier.setFechaEvento(date);
                     },
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                     child: InputDecorator(
                       decoration: _field(
                         'Fecha del Evento',
                         prefix: const Icon(
                           Icons.calendar_today_rounded,
                           size: 18,
-                          color: _kTextSec,
+                          color: AppColors.textTertiary,
                         ),
                       ),
                       child: Row(
@@ -439,12 +431,12 @@ class RegisterExitScreen extends ConsumerWidget {
                             DateFormat('dd/MM/yyyy').format(state.fechaEvento),
                             style: const TextStyle(
                               fontSize: 14,
-                              color: _kTextPrimary,
+                              color: AppColors.textPrimary,
                             ),
                           ),
                           const Icon(
                             Icons.arrow_drop_down_rounded,
-                            color: _kTextSec,
+                            color: AppColors.textTertiary,
                           ),
                         ],
                       ),
@@ -537,7 +529,7 @@ class _ConfirmButtonState extends State<_ConfirmButton>
 
   @override
   Widget build(BuildContext context) {
-    final color = widget.isVenta ? _kAccent : _kDanger;
+    final color = widget.isVenta ? AppColors.accent : AppColors.danger;
 
     return GestureDetector(
       onTapDown: widget.isLoading ? null : (_) => _press(),
@@ -557,7 +549,7 @@ class _ConfirmButtonState extends State<_ConfirmButton>
           height: 56,
           decoration: BoxDecoration(
             color: widget.isLoading ? color.withValues(alpha: 0.5) : color,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(AppRadius.lg),
             boxShadow: widget.isLoading
                 ? []
                 : [

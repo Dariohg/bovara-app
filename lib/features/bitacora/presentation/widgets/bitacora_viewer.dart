@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../home/presentation/providers/home_providers.dart';
 import 'animal_preview_modal.dart';
 
@@ -30,7 +31,7 @@ class BitacoraViewer extends ConsumerWidget {
             text: parsed.visibleContent.substring(currentIndex, match.start),
             style:
                 style ??
-                const TextStyle(fontSize: 16, color: Color(0xFF111827)),
+                const TextStyle(fontSize: 16, color: AppColors.textPrimary),
           ),
         );
       }
@@ -44,7 +45,7 @@ class BitacoraViewer extends ConsumerWidget {
         TextSpan(
           text: nameStr, // Solo mostramos el nombre, no el ID
           style: (style ?? const TextStyle(fontSize: 16)).copyWith(
-            color: const Color(0xFF1565C0),
+            color: AppColors.tipoToro,
             fontWeight: FontWeight.bold,
             decoration: TextDecoration.underline, // Opcional
           ),
@@ -64,7 +65,7 @@ class BitacoraViewer extends ConsumerWidget {
         TextSpan(
           text: parsed.visibleContent.substring(currentIndex),
           style:
-              style ?? const TextStyle(fontSize: 16, color: Color(0xFF111827)),
+              style ?? const TextStyle(fontSize: 16, color: AppColors.textPrimary),
         ),
       );
     }
@@ -117,7 +118,7 @@ class BitacoraViewer extends ConsumerWidget {
       isScrollControlled: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xxl)),
       ),
       builder: (ctx) => SafeArea(
         child: SizedBox(
@@ -129,7 +130,7 @@ class BitacoraViewer extends ConsumerWidget {
                 width: 38,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFD1D5DB),
+                  color: AppColors.textDisabled,
                   borderRadius: BorderRadius.circular(999),
                 ),
               ),
@@ -143,7 +144,7 @@ class BitacoraViewer extends ConsumerWidget {
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF111827),
+                          color: AppColors.textPrimary,
                         ),
                       ),
                     ),
@@ -152,7 +153,7 @@ class BitacoraViewer extends ConsumerWidget {
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF6B7280),
+                        color: AppColors.textTertiary,
                       ),
                     ),
                   ],
@@ -173,7 +174,7 @@ class BitacoraViewer extends ConsumerWidget {
                       subtitle: Text('ID #${item.id}'),
                       trailing: const Icon(
                         Icons.chevron_right_rounded,
-                        color: Color(0xFF9CA3AF),
+                        color: AppColors.textMuted,
                       ),
                       onTap: () async {
                         Navigator.of(ctx).pop();

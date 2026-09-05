@@ -6,6 +6,7 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/database/app_database.dart';
 import '../../../home/presentation/providers/home_providers.dart';
 import '../../../../core/services/app_logger.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/snackbar_utils.dart';
 
 class WeightHistoryWidget extends ConsumerStatefulWidget {
@@ -50,7 +51,7 @@ class _WeightHistoryWidgetState extends ConsumerState<WeightHistoryWidget> {
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF111827),
+                color: AppColors.textPrimary,
                 letterSpacing: -0.3,
               ),
             ),
@@ -63,7 +64,7 @@ class _WeightHistoryWidgetState extends ConsumerState<WeightHistoryWidget> {
                     icon: const Icon(Icons.show_chart_rounded, size: 16),
                     label: const Text('Gráfica'),
                     style: TextButton.styleFrom(
-                      foregroundColor: const Color(0xFF2E7D32),
+                      foregroundColor: AppColors.accent,
                       padding: const EdgeInsets.symmetric(horizontal: 8),
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
@@ -74,7 +75,7 @@ class _WeightHistoryWidgetState extends ConsumerState<WeightHistoryWidget> {
                     icon: const Icon(Icons.add_rounded, size: 16),
                     label: const Text('Nuevo'),
                     style: TextButton.styleFrom(
-                      foregroundColor: const Color(0xFF2E7D32),
+                      foregroundColor: AppColors.accent,
                       padding: const EdgeInsets.symmetric(horizontal: 8),
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
@@ -91,12 +92,12 @@ class _WeightHistoryWidgetState extends ConsumerState<WeightHistoryWidget> {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: const Color(0xFFE8ECEF)),
+              borderRadius: BorderRadius.circular(AppRadius.md),
+              border: Border.all(color: AppColors.border),
             ),
             child: const Text(
               'No hay registros de peso.',
-              style: TextStyle(color: Color(0xFF9CA3AF), fontSize: 13),
+              style: TextStyle(color: AppColors.textMuted, fontSize: 13),
               textAlign: TextAlign.center,
             ),
           )
@@ -122,8 +123,8 @@ class _WeightHistoryWidgetState extends ConsumerState<WeightHistoryWidget> {
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
                         color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFE8ECEF)),
+                        borderRadius: BorderRadius.circular(AppRadius.md),
+                        border: Border.all(color: AppColors.border),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(alpha: 0.04),
@@ -139,7 +140,7 @@ class _WeightHistoryWidgetState extends ConsumerState<WeightHistoryWidget> {
                             DateFormat('dd MMM yy').format(current.fecha),
                             style: const TextStyle(
                               fontSize: 11,
-                              color: Color(0xFF6B7280),
+                              color: AppColors.textTertiary,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -149,7 +150,7 @@ class _WeightHistoryWidgetState extends ConsumerState<WeightHistoryWidget> {
                             style: const TextStyle(
                               fontWeight: FontWeight.w800,
                               fontSize: 17,
-                              color: Color(0xFF111827),
+                              color: AppColors.textPrimary,
                               letterSpacing: -0.5,
                             ),
                           ),
@@ -181,9 +182,9 @@ class _WeightHistoryWidgetState extends ConsumerState<WeightHistoryWidget> {
                                         : Icons.remove_rounded,
                                     size: 10,
                                     color: diff > 0
-                                        ? const Color(0xFF2E7D32)
+                                        ? AppColors.accent
                                         : diff < 0
-                                        ? const Color(0xFFB91C1C)
+                                        ? AppColors.danger
                                         : Colors.grey,
                                   ),
                                   const SizedBox(width: 2),
@@ -193,9 +194,9 @@ class _WeightHistoryWidgetState extends ConsumerState<WeightHistoryWidget> {
                                       fontSize: 10,
                                       fontWeight: FontWeight.w700,
                                       color: diff > 0
-                                          ? const Color(0xFF2E7D32)
+                                          ? AppColors.accent
                                           : diff < 0
-                                          ? const Color(0xFFB91C1C)
+                                          ? AppColors.danger
                                           : Colors.grey,
                                     ),
                                   ),
@@ -206,7 +207,7 @@ class _WeightHistoryWidgetState extends ConsumerState<WeightHistoryWidget> {
                             const Text(
                               '--',
                               style: TextStyle(
-                                color: Color(0xFF9CA3AF),
+                                color: AppColors.textMuted,
                                 fontSize: 11,
                               ),
                             ),
@@ -256,7 +257,7 @@ class _WeightHistoryWidgetState extends ConsumerState<WeightHistoryWidget> {
                   'Mostrando $visibleCount de $total',
                   style: const TextStyle(
                     fontSize: 11,
-                    color: Color(0xFF6B7280),
+                    color: AppColors.textTertiary,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -373,7 +374,7 @@ class _WeightHistoryWidgetState extends ConsumerState<WeightHistoryWidget> {
                   }
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF2E7D32),
+                  backgroundColor: AppColors.accent,
                   foregroundColor: Colors.white,
                 ),
                 child: const Text('Guardar'),

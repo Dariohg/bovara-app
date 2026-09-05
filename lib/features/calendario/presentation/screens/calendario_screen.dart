@@ -236,7 +236,7 @@ class _NavButton extends StatelessWidget {
         height: 38,
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           border: Border.all(color: AppColors.border),
         ),
         child: Icon(icon, size: 22, color: AppColors.textSecondary),
@@ -291,7 +291,7 @@ class _CategoriaFilters extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: AppColors.accent.withValues(alpha: 0.1),
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(AppRadius.xxl),
                     ),
                     child: const Text(
                       'Limpiar',
@@ -327,7 +327,7 @@ class _CategoriaFilters extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: selected ? color : Colors.white,
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(AppRadius.xxl),
                       border: Border.all(
                         color: selected ? color : AppColors.border,
                       ),
@@ -419,7 +419,7 @@ class _EventosDiaSection extends StatelessWidget {
                 ),
                 decoration: BoxDecoration(
                   color: AppColors.border,
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(AppRadius.xxl),
                 ),
                 child: Text(
                   '${eventos.length}',

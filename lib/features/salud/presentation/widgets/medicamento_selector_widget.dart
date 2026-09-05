@@ -8,15 +8,8 @@ import '../../../../core/database/app_database.dart';
 import '../../../../core/utils/snackbar_utils.dart';
 import '../../../ganado/presentation/widgets/full_screen_image_dialog.dart';
 import '../../../ganado/presentation/widgets/image_picker_field.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../providers/medicamentos_provider.dart';
-
-// ─── Tokens ──────────────────────────────────────────────────────────────────
-const _kSurface = Colors.white;
-const _kBorder = Color(0xFFE8ECEF);
-const _kPrimary = Color(0xFF111827);
-const _kSec = Color(0xFF6B7280);
-const _kMuted = Color(0xFF9CA3AF);
-const _kAccent = Color(0xFF2E7D32);
 
 // ---------------------------------------------------------------------------
 // Función pública — muestra el selector como modal bottom-sheet
@@ -84,8 +77,8 @@ class _MedicamentoSelectorSheet extends StatelessWidget {
       minChildSize: 0.5,
       builder: (_, scrollController) => DecoratedBox(
         decoration: const BoxDecoration(
-          color: _kSurface,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          color: AppColors.surface,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xxl)),
         ),
         child: Column(
           children: [
@@ -94,7 +87,7 @@ class _MedicamentoSelectorSheet extends StatelessWidget {
               width: 36,
               height: 4,
               decoration: BoxDecoration(
-                color: _kBorder,
+                color: AppColors.border,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -217,7 +210,7 @@ class _MedicamentoSelectorContentState
       children: [
         if (widget.modalMode) _buildModalHeader(),
         if (!_showAddForm) _buildSearchField(),
-        Container(height: 1, color: _kBorder),
+        Container(height: 1, color: AppColors.border),
         Expanded(
           child: _showAddForm
               ? _buildAddForm(medicamentosAsync.value ?? [])
@@ -236,7 +229,7 @@ class _MedicamentoSelectorContentState
             IconButton(
               icon: const Icon(
                 Icons.arrow_back_rounded,
-                color: _kPrimary,
+                color: AppColors.textPrimary,
                 size: 22,
               ),
               onPressed: _closeAddForm,
@@ -247,14 +240,14 @@ class _MedicamentoSelectorContentState
               style: const TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
-                color: _kPrimary,
+                color: AppColors.textPrimary,
                 letterSpacing: -0.3,
               ),
             ),
           ),
           if (!_showAddForm && widget.onClose != null)
             IconButton(
-              icon: const Icon(Icons.close_rounded, color: _kSec, size: 22),
+              icon: const Icon(Icons.close_rounded, color: AppColors.textTertiary, size: 22),
               onPressed: widget.onClose,
             ),
         ],
@@ -272,31 +265,31 @@ class _MedicamentoSelectorContentState
       child: TextField(
         controller: _searchCtrl,
         autofocus: widget.autofocusSearch,
-        style: const TextStyle(fontSize: 14, color: _kPrimary),
+        style: const TextStyle(fontSize: 14, color: AppColors.textPrimary),
         decoration: InputDecoration(
           hintText: 'Buscar medicamento...',
-          hintStyle: const TextStyle(color: _kMuted, fontSize: 14),
-          prefixIcon: const Icon(Icons.search_rounded, color: _kSec, size: 20),
+          hintStyle: const TextStyle(color: AppColors.textMuted, fontSize: 14),
+          prefixIcon: const Icon(Icons.search_rounded, color: AppColors.textTertiary, size: 20),
           filled: true,
-          fillColor: _kSurface,
+          fillColor: AppColors.surface,
           contentPadding: EdgeInsets.zero,
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: const BorderSide(color: _kBorder),
+            borderRadius: BorderRadius.circular(AppRadius.md),
+            borderSide: const BorderSide(color: AppColors.border),
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: const BorderSide(color: _kBorder),
+            borderRadius: BorderRadius.circular(AppRadius.md),
+            borderSide: const BorderSide(color: AppColors.border),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: const BorderSide(color: _kAccent, width: 1.5),
+            borderRadius: BorderRadius.circular(AppRadius.md),
+            borderSide: const BorderSide(color: AppColors.accent, width: 1.5),
           ),
           suffixIcon: _searchCtrl.text.isNotEmpty
               ? IconButton(
                   icon: const Icon(
                     Icons.close_rounded,
-                    color: _kMuted,
+                    color: AppColors.textMuted,
                     size: 18,
                   ),
                   onPressed: () {
@@ -318,12 +311,12 @@ class _MedicamentoSelectorContentState
   Widget _buildList(AsyncValue<List<Medicamento>> async) {
     return async.when(
       loading: () => const Center(
-        child: CircularProgressIndicator(color: _kAccent, strokeWidth: 2),
+        child: CircularProgressIndicator(color: AppColors.accent, strokeWidth: 2),
       ),
       error: (e, _) => const Center(
         child: Text(
           'Ocurrió un error. Intenta de nuevo.',
-          style: TextStyle(color: _kSec),
+          style: TextStyle(color: AppColors.textTertiary),
         ),
       ),
       data: (lista) {
@@ -343,24 +336,24 @@ class _MedicamentoSelectorContentState
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 decoration: BoxDecoration(
-                  color: _kAccent.withValues(alpha: 0.05),
-                  borderRadius: BorderRadius.circular(12),
+                  color: AppColors.accent.withValues(alpha: 0.05),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   border: Border.all(
-                    color: _kAccent.withValues(alpha: 0.3),
+                    color: AppColors.accent.withValues(alpha: 0.3),
                     width: 1.5,
                   ),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.add_rounded, color: _kAccent, size: 18),
+                    const Icon(Icons.add_rounded, color: AppColors.accent, size: 18),
                     const SizedBox(width: 6),
                     Text(
                       _searchCtrl.text.trim().isNotEmpty
                           ? 'Agregar "${_searchCtrl.text.trim()}"'
                           : 'Agregar nuevo medicamento',
                       style: const TextStyle(
-                        color: _kAccent,
+                        color: AppColors.accent,
                         fontWeight: FontWeight.w600,
                         fontSize: 14,
                       ),
@@ -387,7 +380,7 @@ class _MedicamentoSelectorContentState
         _Banner(
           icon: Icons.info_outline_rounded,
           text: 'Ya existe como "${exactMatch.first.nombre}"',
-          color: const Color(0xFFB45309),
+          color: AppColors.warning,
         ),
       ];
     }
@@ -405,11 +398,11 @@ class _MedicamentoSelectorContentState
         _Banner(
           icon: Icons.help_outline_rounded,
           text: '¿Quisiste decir "${best.med.nombre}"?',
-          color: const Color(0xFF1565C0),
+          color: AppColors.saludVacuna,
           action: TextButton(
             onPressed: () => widget.onSelected(best.med),
             style: TextButton.styleFrom(
-              foregroundColor: const Color(0xFF1565C0),
+              foregroundColor: AppColors.saludVacuna,
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -436,7 +429,7 @@ class _MedicamentoSelectorContentState
               builder: (_) => FullScreenImageDialog(imagePath: med.imagenUrl!),
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               child: Image.file(
                 File(med.imagenUrl!),
                 width: 48,
@@ -455,9 +448,9 @@ class _MedicamentoSelectorContentState
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
-          color: _kSurface,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: _kBorder),
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          border: Border.all(color: AppColors.border),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.03),
@@ -479,7 +472,7 @@ class _MedicamentoSelectorContentState
                     style: const TextStyle(
                       fontWeight: FontWeight.w600,
                       fontSize: 15,
-                      color: _kPrimary,
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   if ((med.descripcion ?? '').trim().isNotEmpty) ...[
@@ -488,13 +481,13 @@ class _MedicamentoSelectorContentState
                       med.descripcion!.trim(),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 12, color: _kSec),
+                      style: const TextStyle(fontSize: 12, color: AppColors.textTertiary),
                     ),
                   ],
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right_rounded, color: _kMuted, size: 20),
+            const Icon(Icons.chevron_right_rounded, color: AppColors.textMuted, size: 20),
           ],
         ),
       ),
@@ -505,10 +498,10 @@ class _MedicamentoSelectorContentState
     width: 48,
     height: 48,
     decoration: BoxDecoration(
-      color: _kAccent.withValues(alpha: 0.08),
-      borderRadius: BorderRadius.circular(10),
+      color: AppColors.accent.withValues(alpha: 0.08),
+      borderRadius: BorderRadius.circular(AppRadius.md),
     ),
-    child: const Icon(Icons.medication_outlined, color: _kAccent, size: 24),
+    child: const Icon(Icons.medication_outlined, color: AppColors.accent, size: 24),
   );
 
   Widget _buildAddForm(List<Medicamento> lista) {
@@ -523,7 +516,7 @@ class _MedicamentoSelectorContentState
                 IconButton(
                   icon: const Icon(
                     Icons.arrow_back_rounded,
-                    color: _kPrimary,
+                    color: AppColors.textPrimary,
                     size: 22,
                   ),
                   onPressed: _closeAddForm,
@@ -533,7 +526,7 @@ class _MedicamentoSelectorContentState
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
-                    color: _kPrimary,
+                    color: AppColors.textPrimary,
                   ),
                 ),
               ],
@@ -549,38 +542,38 @@ class _MedicamentoSelectorContentState
             controller: _descripcionCtrl,
             textCapitalization: TextCapitalization.sentences,
             maxLines: 3,
-            style: const TextStyle(fontSize: 14, color: _kPrimary),
+            style: const TextStyle(fontSize: 14, color: AppColors.textPrimary),
             decoration: InputDecoration(
               labelText: 'Descripción (opcional)',
               hintText: 'Ej. Para infecciones respiratorias...',
-              labelStyle: const TextStyle(color: _kSec, fontSize: 14),
+              labelStyle: const TextStyle(color: AppColors.textTertiary, fontSize: 14),
               prefixIcon: Container(
                 margin: const EdgeInsets.all(10),
                 width: 36,
                 height: 36,
                 decoration: BoxDecoration(
-                  color: _kAccent.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(10),
+                  color: AppColors.accent.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                 ),
                 child: const Icon(
                   Icons.description_outlined,
-                  color: _kAccent,
+                  color: AppColors.accent,
                   size: 18,
                 ),
               ),
               filled: true,
-              fillColor: _kSurface,
+              fillColor: AppColors.surface,
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: _kBorder),
+                borderRadius: BorderRadius.circular(AppRadius.md),
+                borderSide: const BorderSide(color: AppColors.border),
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: _kBorder),
+                borderRadius: BorderRadius.circular(AppRadius.md),
+                borderSide: const BorderSide(color: AppColors.border),
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: _kAccent, width: 1.5),
+                borderRadius: BorderRadius.circular(AppRadius.md),
+                borderSide: const BorderSide(color: AppColors.accent, width: 1.5),
               ),
             ),
           ),
@@ -590,7 +583,7 @@ class _MedicamentoSelectorContentState
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
-              color: _kPrimary,
+              color: AppColors.textPrimary,
             ),
           ),
           const SizedBox(height: 8),
@@ -609,12 +602,12 @@ class _MedicamentoSelectorContentState
             child: ElevatedButton(
               onPressed: _isSaving ? null : () => _guardarNuevo(lista),
               style: ElevatedButton.styleFrom(
-                backgroundColor: _kAccent,
+                backgroundColor: AppColors.accent,
                 foregroundColor: Colors.white,
-                disabledBackgroundColor: _kAccent.withValues(alpha: 0.5),
+                disabledBackgroundColor: AppColors.accent.withValues(alpha: 0.5),
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(AppRadius.lg),
                 ),
               ),
               child: _isSaving
@@ -696,7 +689,7 @@ class _Banner extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         border: Border.all(color: color.withValues(alpha: 0.25)),
       ),
       child: Row(
@@ -760,42 +753,42 @@ class _NombreFieldWithValidationState
         TextField(
           controller: widget.controller,
           textCapitalization: TextCapitalization.words,
-          style: const TextStyle(fontSize: 15, color: _kPrimary),
+          style: const TextStyle(fontSize: 15, color: AppColors.textPrimary),
           decoration: InputDecoration(
             labelText: 'Nombre del medicamento',
-            labelStyle: const TextStyle(color: _kSec, fontSize: 14),
+            labelStyle: const TextStyle(color: AppColors.textTertiary, fontSize: 14),
             prefixIcon: Container(
               margin: const EdgeInsets.all(10),
               width: 36,
               height: 36,
               decoration: BoxDecoration(
-                color: _kAccent.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(10),
+                color: AppColors.accent.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(AppRadius.md),
               ),
               child: const Icon(
                 Icons.medication_outlined,
-                color: _kAccent,
+                color: AppColors.accent,
                 size: 18,
               ),
             ),
             errorText: exactMatch ? 'Este nombre ya existe' : null,
             filled: true,
-            fillColor: _kSurface,
+            fillColor: AppColors.surface,
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: _kBorder),
+              borderRadius: BorderRadius.circular(AppRadius.md),
+              borderSide: const BorderSide(color: AppColors.border),
             ),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: _kBorder),
+              borderRadius: BorderRadius.circular(AppRadius.md),
+              borderSide: const BorderSide(color: AppColors.border),
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: _kAccent, width: 1.5),
+              borderRadius: BorderRadius.circular(AppRadius.md),
+              borderSide: const BorderSide(color: AppColors.accent, width: 1.5),
             ),
             errorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: Color(0xFFB91C1C)),
+              borderRadius: BorderRadius.circular(AppRadius.md),
+              borderSide: const BorderSide(color: AppColors.danger),
             ),
           ),
         ),
@@ -821,7 +814,7 @@ class _NombreFieldWithValidationState
       _Banner(
         icon: Icons.warning_amber_rounded,
         text: '¿Quisiste decir "${similar.first.med.nombre}"?',
-        color: const Color(0xFFB45309),
+        color: AppColors.warning,
       ),
     ];
   }

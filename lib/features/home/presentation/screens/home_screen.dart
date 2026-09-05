@@ -51,7 +51,7 @@ class HomeScreen extends ConsumerWidget {
                   height: 36,
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                     border: Border.all(color: AppColors.border),
                   ),
                   child: const Icon(
@@ -152,7 +152,7 @@ class _SearchBarState extends State<_SearchBar> {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
@@ -291,7 +291,7 @@ class _SaludToolsSection extends ConsumerWidget {
               child: _ActionCard(
                 title: 'Vacunación\nMasiva',
                 icon: Icons.vaccines_rounded,
-                color: const Color(0xFF7B1FA2),
+                color: AppColors.tipoVaca,
                 onTap: () => context.push(Routes.batchHealthEvent),
               ),
             ),
@@ -300,7 +300,7 @@ class _SaludToolsSection extends ConsumerWidget {
               child: _ActionCard(
                 title: 'Historial\nSanitario',
                 icon: Icons.history_edu_rounded,
-                color: const Color(0xFF0277BD),
+                color: AppColors.info,
                 onTap: () => context.push(Routes.vaccineList),
               ),
             ),
@@ -318,7 +318,7 @@ class _SaludToolsSection extends ConsumerWidget {
               child: _ActionCard(
                 title: 'Bitácora\nGeneral',
                 icon: Icons.book_rounded,
-                color: const Color(0xFFE65100),
+                color: AppColors.saludVitamina,
                 onTap: () => context.push(Routes.bitacora),
               ),
             ),
@@ -340,7 +340,7 @@ class _SaludToolsSection extends ConsumerWidget {
               child: _ActionCard(
                 title: 'Finanzas\ndel Rancho',
                 icon: Icons.account_balance_wallet_rounded,
-                color: const Color(0xFF2E7D32),
+                color: AppColors.accent,
                 onTap: () => context.push(Routes.finanzas),
               ),
             ),
@@ -358,7 +358,7 @@ class _SaludToolsSection extends ConsumerWidget {
               child: _ActionCard(
                 title: 'Indicadores\nRepro',
                 icon: Icons.analytics_rounded,
-                color: const Color(0xFFAD1457),
+                color: AppColors.tipoBecerra,
                 onTap: () => context.push(Routes.indicadoresRepro),
               ),
             ),
@@ -380,7 +380,7 @@ class _SaludToolsSection extends ConsumerWidget {
               child: _ActionCard(
                 title: 'Produccion\nLechera',
                 icon: Icons.water_drop_rounded,
-                color: const Color(0xFF0277BD),
+                color: AppColors.info,
                 onTap: () => context.push(Routes.dashboardLeche),
               ),
             ),
@@ -467,7 +467,7 @@ class _ActionCardState extends State<_ActionCard>
           padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(AppRadius.lg),
             border: Border.all(color: AppColors.border),
             boxShadow: [
               BoxShadow(
@@ -485,7 +485,7 @@ class _ActionCardState extends State<_ActionCard>
                 height: 40,
                 decoration: BoxDecoration(
                   color: widget.color.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(11),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                 ),
                 child: Icon(widget.icon, size: 22, color: widget.color),
               ),
@@ -602,7 +602,7 @@ class _EmptyState extends StatelessWidget {
       padding: const EdgeInsets.all(32),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
         border: Border.all(color: AppColors.border),
       ),
       child: const Column(

@@ -47,7 +47,7 @@ class FinanzasScreen extends ConsumerWidget {
               height: 36,
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(AppRadius.md),
                 border: Border.all(color: AppColors.border),
               ),
               child: const Icon(
@@ -86,7 +86,10 @@ class FinanzasScreen extends ConsumerWidget {
           context.push(Routes.finanzasAgregar);
         },
         backgroundColor: AppColors.accent,
-        child: const Icon(Icons.add, color: Colors.white),
+        foregroundColor: AppColors.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xl)),
+        elevation: 0,
+        child: const Icon(Icons.add),
       ),
     );
   }
@@ -130,7 +133,7 @@ class _PeriodoSelector extends ConsumerWidget {
             selectedColor: AppColors.accent,
             backgroundColor: Colors.white,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(AppRadius.md),
             ),
             side: BorderSide(
               color: isSelected ? AppColors.accent : AppColors.border,
@@ -235,7 +238,7 @@ class _StatCard extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
@@ -302,7 +305,7 @@ class _ChartSection extends ConsumerWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
@@ -571,7 +574,7 @@ class _UltimosMovimientosSection extends ConsumerWidget {
             padding: const EdgeInsets.all(32),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(AppRadius.lg),
               border: Border.all(color: AppColors.border),
             ),
             child: const Column(
@@ -618,7 +621,7 @@ class _MovimientoListTile extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
@@ -635,7 +638,7 @@ class _MovimientoListTile extends StatelessWidget {
             height: 38,
             decoration: BoxDecoration(
               color: catColor.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(AppRadius.md),
             ),
             child: Icon(icon, size: 20, color: catColor),
           ),

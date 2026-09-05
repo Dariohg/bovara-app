@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../providers/salud_provider.dart';
 import 'vaccine_report_constants.dart';
 
@@ -94,7 +95,7 @@ class _VaccineAnimalsScreenState extends ConsumerState<VaccineAnimalsScreen> {
                     height: 64,
                     decoration: BoxDecoration(
                       color: kVrAccent.withValues(alpha: 0.08),
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(AppRadius.xxl),
                     ),
                     child: const Icon(
                       Icons.pets_rounded,
@@ -137,7 +138,7 @@ class _VaccineAnimalsScreenState extends ConsumerState<VaccineAnimalsScreen> {
                       ),
                       decoration: BoxDecoration(
                         color: kVrSurface,
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(AppRadius.lg),
                         border: Border.all(color: kVrBorder),
                         boxShadow: [
                           BoxShadow(
@@ -198,7 +199,7 @@ class _VaccineAnimalsScreenState extends ConsumerState<VaccineAnimalsScreen> {
                             ),
                             decoration: BoxDecoration(
                               color: kVrAccent.withValues(alpha: 0.08),
-                              borderRadius: BorderRadius.circular(8),
+                              borderRadius: BorderRadius.circular(AppRadius.sm),
                             ),
                             child: const Row(
                               mainAxisSize: MainAxisSize.min,

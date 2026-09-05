@@ -10,14 +10,7 @@ import '../../../ganado/domain/ganado_extensions.dart';
 import '../widgets/medicamento_selector_widget.dart';
 import '../../../../core/services/app_logger.dart';
 import '../../../../core/services/notification_service.dart';
-
-// ─── Tokens ──────────────────────────────────────────────────────────────────
-const _kBg = Color(0xFFF8F9FA);
-const _kSurface = Colors.white;
-const _kBorder = Color(0xFFE8ECEF);
-const _kPrimary = Color(0xFF111827);
-const _kSec = Color(0xFF6B7280);
-const _kAccent = Color(0xFF2E7D32);
+import '../../../../core/theme/app_theme.dart';
 
 // ─── Provider local ───────────────────────────────────────────────────────────
 final _batchSelectionProvider =
@@ -38,10 +31,10 @@ class _BatchSelectionNotifier extends StateNotifier<Set<int>> {
 
 // ─── Tipo chip ───────────────────────────────────────────────────────────────
 const _tipoColors = {
-  'Vacuna': Color(0xFF1565C0),
-  'Desparasitación': Color(0xFF6A1B9A),
-  'Vitamina': Color(0xFFE65100),
-  'Tratamiento': Color(0xFFB91C1C),
+  'Vacuna': AppColors.saludVacuna,
+  'Desparasitación': AppColors.saludDesparasitacion,
+  'Vitamina': AppColors.saludVitamina,
+  'Tratamiento': AppColors.saludTratamiento,
 };
 
 // ─── Screen ──────────────────────────────────────────────────────────────────
@@ -98,9 +91,9 @@ class _BatchHealthEventScreenState
     ];
 
     return Scaffold(
-      backgroundColor: _kBg,
+      backgroundColor: AppColors.bg,
       appBar: AppBar(
-        backgroundColor: _kBg,
+        backgroundColor: AppColors.bg,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
@@ -109,13 +102,13 @@ class _BatchHealthEventScreenState
           style: const TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w700,
-            color: _kPrimary,
+            color: AppColors.textPrimary,
           ),
         ),
         leading: IconButton(
           icon: Icon(
             _step == 1 ? Icons.close_rounded : Icons.arrow_back_rounded,
-            color: _kPrimary,
+            color: AppColors.textPrimary,
           ),
           onPressed: () =>
               _step == 1 ? context.pop() : setState(() => _step -= 1),
@@ -125,36 +118,36 @@ class _BatchHealthEventScreenState
                 preferredSize: const Size.fromHeight(57),
                 child: Column(
                   children: [
-                    Container(height: 1, color: _kBorder),
+                    Container(height: 1, color: AppColors.border),
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
                       child: TextField(
                         decoration: InputDecoration(
                           hintText: 'Buscar por arete o nombre...',
                           hintStyle: const TextStyle(
-                            color: _kSec,
+                            color: AppColors.textTertiary,
                             fontSize: 14,
                           ),
                           prefixIcon: const Icon(
                             Icons.search_rounded,
-                            color: _kSec,
+                            color: AppColors.textTertiary,
                             size: 20,
                           ),
                           filled: true,
-                          fillColor: _kSurface,
+                          fillColor: AppColors.surface,
                           contentPadding: EdgeInsets.zero,
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10),
-                            borderSide: const BorderSide(color: _kBorder),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
+                            borderSide: const BorderSide(color: AppColors.border),
                           ),
                           enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10),
-                            borderSide: const BorderSide(color: _kBorder),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
+                            borderSide: const BorderSide(color: AppColors.border),
                           ),
                           focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
                             borderSide: const BorderSide(
-                              color: _kAccent,
+                              color: AppColors.accent,
                               width: 1.5,
                             ),
                           ),
@@ -168,7 +161,7 @@ class _BatchHealthEventScreenState
               )
             : PreferredSize(
                 preferredSize: const Size.fromHeight(1),
-                child: Container(height: 1, color: _kBorder),
+                child: Container(height: 1, color: AppColors.border),
               ),
       ),
       body: _step == 1
@@ -212,7 +205,7 @@ class _BatchHealthEventScreenState
                       width: 3,
                       height: 18,
                       decoration: BoxDecoration(
-                        color: _kAccent,
+                        color: AppColors.accent,
                         borderRadius: BorderRadius.circular(2),
                       ),
                     ),
@@ -222,7 +215,7 @@ class _BatchHealthEventScreenState
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
-                        color: _kPrimary,
+                        color: AppColors.textPrimary,
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -232,15 +225,15 @@ class _BatchHealthEventScreenState
                         vertical: 2,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFE8ECEF),
-                        borderRadius: BorderRadius.circular(10),
+                        color: AppColors.border,
+                        borderRadius: BorderRadius.circular(AppRadius.md),
                       ),
                       child: Text(
                         '${entry.value.length}',
                         style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
-                          color: _kSec,
+                          color: AppColors.textTertiary,
                         ),
                       ),
                     ),
@@ -256,7 +249,7 @@ class _BatchHealthEventScreenState
                         allSel ? notifier.removeAll(ids) : notifier.addAll(ids);
                       },
                       style: TextButton.styleFrom(
-                        foregroundColor: _kAccent,
+                        foregroundColor: AppColors.accent,
                         padding: const EdgeInsets.symmetric(horizontal: 8),
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
@@ -321,9 +314,9 @@ class _BatchHealthEventScreenState
               padding: const EdgeInsets.all(16),
               margin: const EdgeInsets.only(bottom: 20),
               decoration: BoxDecoration(
-                color: _kAccent.withValues(alpha: 0.06),
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: _kAccent.withValues(alpha: 0.2)),
+                color: AppColors.accent.withValues(alpha: 0.06),
+                borderRadius: BorderRadius.circular(AppRadius.lg),
+                border: Border.all(color: AppColors.accent.withValues(alpha: 0.2)),
               ),
               child: Row(
                 children: [
@@ -331,12 +324,12 @@ class _BatchHealthEventScreenState
                     width: 36,
                     height: 36,
                     decoration: BoxDecoration(
-                      color: _kAccent.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(10),
+                      color: AppColors.accent.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                     ),
                     child: const Icon(
                       Icons.medication_outlined,
-                      color: _kAccent,
+                      color: AppColors.accent,
                       size: 18,
                     ),
                   ),
@@ -347,7 +340,7 @@ class _BatchHealthEventScreenState
                       style: const TextStyle(
                         fontWeight: FontWeight.w600,
                         fontSize: 15,
-                        color: _kPrimary,
+                        color: AppColors.textPrimary,
                       ),
                     ),
                   ),
@@ -358,7 +351,7 @@ class _BatchHealthEventScreenState
                       _productoCtrl.clear();
                     }),
                     style: TextButton.styleFrom(
-                      foregroundColor: _kAccent,
+                      foregroundColor: AppColors.accent,
                       padding: EdgeInsets.zero,
                     ),
                     child: const Text('Cambiar'),
@@ -373,7 +366,7 @@ class _BatchHealthEventScreenState
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w700,
-              color: _kPrimary,
+              color: AppColors.textPrimary,
               letterSpacing: -0.3,
             ),
           ),
@@ -383,7 +376,7 @@ class _BatchHealthEventScreenState
             runSpacing: 8,
             children: _tipos.map((t) {
               final selected = _tipo == t;
-              final color = _tipoColors[t] ?? _kSec;
+              final color = _tipoColors[t] ?? AppColors.textTertiary;
               return GestureDetector(
                 onTap: () => setState(() => _tipo = t),
                 child: AnimatedContainer(
@@ -395,10 +388,10 @@ class _BatchHealthEventScreenState
                   decoration: BoxDecoration(
                     color: selected
                         ? color.withValues(alpha: 0.1)
-                        : const Color(0xFFF9FAFB),
-                    borderRadius: BorderRadius.circular(10),
+                        : AppColors.surface,
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                     border: Border.all(
-                      color: selected ? color.withValues(alpha: 0.5) : _kBorder,
+                      color: selected ? color.withValues(alpha: 0.5) : AppColors.border,
                       width: selected ? 1.5 : 1,
                     ),
                   ),
@@ -407,7 +400,7 @@ class _BatchHealthEventScreenState
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                      color: selected ? color : _kSec,
+                      color: selected ? color : AppColors.textTertiary,
                     ),
                   ),
                 ),
@@ -420,9 +413,9 @@ class _BatchHealthEventScreenState
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: _kSurface,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: _kBorder),
+              color: AppColors.surface,
+              borderRadius: BorderRadius.circular(AppRadius.xl),
+              border: Border.all(color: AppColors.border),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.03),
@@ -447,25 +440,25 @@ class _BatchHealthEventScreenState
                     prefixIcon: const Icon(
                       Icons.science_outlined,
                       size: 18,
-                      color: _kSec,
+                      color: AppColors.textTertiary,
                     ),
                     hintText: 'Ej. 5',
                     suffixText: 'ml',
-                    labelStyle: const TextStyle(color: _kSec, fontSize: 14),
+                    labelStyle: const TextStyle(color: AppColors.textTertiary, fontSize: 14),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: _kBorder),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
+                      borderSide: const BorderSide(color: AppColors.border),
                     ),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: _kBorder),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
+                      borderSide: const BorderSide(color: AppColors.border),
                     ),
                     focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: _kAccent, width: 1.5),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
+                      borderSide: const BorderSide(color: AppColors.accent, width: 1.5),
                     ),
                     filled: true,
-                    fillColor: _kSurface,
+                    fillColor: AppColors.surface,
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 16,
                       vertical: 14,
@@ -489,29 +482,29 @@ class _BatchHealthEventScreenState
                         );
                         if (d != null) setState(() => _fecha = d);
                       },
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                       child: InputDecorator(
                         decoration: InputDecoration(
                           labelText: 'Fecha de aplicación',
                           prefixIcon: const Icon(
                             Icons.calendar_today_rounded,
                             size: 18,
-                            color: _kSec,
+                            color: AppColors.textTertiary,
                           ),
                           labelStyle: const TextStyle(
-                            color: _kSec,
+                            color: AppColors.textTertiary,
                             fontSize: 14,
                           ),
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(color: _kBorder),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
+                            borderSide: const BorderSide(color: AppColors.border),
                           ),
                           enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(color: _kBorder),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
+                            borderSide: const BorderSide(color: AppColors.border),
                           ),
                           filled: true,
-                          fillColor: _kSurface,
+                          fillColor: AppColors.surface,
                           contentPadding: const EdgeInsets.symmetric(
                             horizontal: 16,
                             vertical: 14,
@@ -526,13 +519,13 @@ class _BatchHealthEventScreenState
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
                                   fontSize: 14,
-                                  color: _kPrimary,
+                                  color: AppColors.textPrimary,
                                 ),
                               ),
                             ),
                             const Icon(
                               Icons.arrow_drop_down_rounded,
-                              color: _kSec,
+                              color: AppColors.textTertiary,
                             ),
                           ],
                         ),
@@ -561,29 +554,29 @@ class _BatchHealthEventScreenState
                         );
                         if (d != null) setState(() => _proximaDosis = d);
                       },
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                       child: InputDecorator(
                         decoration: InputDecoration(
                           labelText: 'Próxima dosis',
                           prefixIcon: const Icon(
                             Icons.alarm_add_rounded,
                             size: 18,
-                            color: _kSec,
+                            color: AppColors.textTertiary,
                           ),
                           labelStyle: const TextStyle(
-                            color: _kSec,
+                            color: AppColors.textTertiary,
                             fontSize: 14,
                           ),
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(color: _kBorder),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
+                            borderSide: const BorderSide(color: AppColors.border),
                           ),
                           enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(color: _kBorder),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
+                            borderSide: const BorderSide(color: AppColors.border),
                           ),
                           filled: true,
-                          fillColor: _kSurface,
+                          fillColor: AppColors.surface,
                           contentPadding: const EdgeInsets.symmetric(
                             horizontal: 16,
                             vertical: 14,
@@ -603,14 +596,14 @@ class _BatchHealthEventScreenState
                                 style: TextStyle(
                                   fontSize: 13,
                                   color: _proximaDosis != null
-                                      ? _kPrimary
-                                      : _kSec,
+                                      ? AppColors.textPrimary
+                                      : AppColors.textTertiary,
                                 ),
                               ),
                             ),
                             const Icon(
                               Icons.arrow_drop_down_rounded,
-                              color: _kSec,
+                              color: AppColors.textTertiary,
                             ),
                           ],
                         ),
@@ -644,7 +637,7 @@ class _BatchHealthEventScreenState
                       icon: const Icon(Icons.clear_rounded, size: 16),
                       label: const Text('Quitar recordatorio'),
                       style: TextButton.styleFrom(
-                        foregroundColor: _kSec,
+                        foregroundColor: AppColors.textTertiary,
                         padding: const EdgeInsets.only(top: 4),
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
@@ -659,23 +652,23 @@ class _BatchHealthEventScreenState
                     prefixIcon: const Icon(
                       Icons.note_alt_outlined,
                       size: 18,
-                      color: _kSec,
+                      color: AppColors.textTertiary,
                     ),
-                    labelStyle: const TextStyle(color: _kSec, fontSize: 14),
+                    labelStyle: const TextStyle(color: AppColors.textTertiary, fontSize: 14),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: _kBorder),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
+                      borderSide: const BorderSide(color: AppColors.border),
                     ),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: _kBorder),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
+                      borderSide: const BorderSide(color: AppColors.border),
                     ),
                     focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: _kAccent, width: 1.5),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
+                      borderSide: const BorderSide(color: AppColors.accent, width: 1.5),
                     ),
                     filled: true,
-                    fillColor: _kSurface,
+                    fillColor: AppColors.surface,
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 16,
                       vertical: 14,
@@ -794,10 +787,10 @@ class _AnimalCard extends ConsumerWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
         decoration: BoxDecoration(
-          color: _kSurface,
-          borderRadius: BorderRadius.circular(14),
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           border: Border.all(
-            color: isSelected ? _kAccent : const Color(0xFFE8ECEF),
+            color: isSelected ? AppColors.accent : AppColors.border,
             width: isSelected ? 2 : 1,
           ),
           boxShadow: [
@@ -825,14 +818,14 @@ class _AnimalCard extends ConsumerWidget {
                     ),
                     if (isSelected)
                       ColoredBox(
-                        color: _kAccent.withValues(alpha: 0.25),
+                        color: AppColors.accent.withValues(alpha: 0.25),
                         child: const Center(
                           child: CircleAvatar(
                             backgroundColor: Colors.white,
                             radius: 18,
                             child: Icon(
                               Icons.check_rounded,
-                              color: _kAccent,
+                              color: AppColors.accent,
                               size: 22,
                             ),
                           ),
@@ -847,8 +840,8 @@ class _AnimalCard extends ConsumerWidget {
                   vertical: 10,
                 ),
                 color: isSelected
-                    ? _kAccent.withValues(alpha: 0.06)
-                    : _kSurface,
+                    ? AppColors.accent.withValues(alpha: 0.06)
+                    : AppColors.surface,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -857,14 +850,14 @@ class _AnimalCard extends ConsumerWidget {
                       style: const TextStyle(
                         fontWeight: FontWeight.w700,
                         fontSize: 14,
-                        color: _kPrimary,
+                        color: AppColors.textPrimary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
                     Text(
                       animal.nombre ?? animal.tipo,
-                      style: const TextStyle(fontSize: 12, color: _kSec),
+                      style: const TextStyle(fontSize: 12, color: AppColors.textTertiary),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -903,8 +896,8 @@ class _BatchBottomBar extends ConsumerWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       decoration: const BoxDecoration(
-        color: _kSurface,
-        border: Border(top: BorderSide(color: _kBorder)),
+        color: AppColors.surface,
+        border: Border(top: BorderSide(color: AppColors.border)),
       ),
       child: Row(
         children: [
@@ -914,10 +907,10 @@ class _BatchBottomBar extends ConsumerWidget {
               child: OutlinedButton(
                 onPressed: onBack,
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: _kSec,
-                  side: const BorderSide(color: _kBorder),
+                  foregroundColor: AppColors.textTertiary,
+                  side: const BorderSide(color: AppColors.border),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                   ),
                 ),
                 child: const Text(
@@ -937,13 +930,13 @@ class _BatchBottomBar extends ConsumerWidget {
               child: ElevatedButton(
                 onPressed: enabled ? (step == 1 ? onContinue : onSave) : null,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: _kAccent,
+                  backgroundColor: AppColors.accent,
                   foregroundColor: Colors.white,
-                  disabledBackgroundColor: const Color(0xFFE5E7EB),
-                  disabledForegroundColor: _kSec,
+                  disabledBackgroundColor: AppColors.border,
+                  disabledForegroundColor: AppColors.textTertiary,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                   ),
                 ),
                 child: isLoading

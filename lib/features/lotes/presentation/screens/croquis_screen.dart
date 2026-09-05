@@ -788,7 +788,7 @@ class _CroquisPainter extends CustomPainter {
 
   void _drawGrid(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = const Color(0xFFE8ECEF).withValues(alpha: 0.5)
+      ..color = AppColors.border.withValues(alpha: 0.5)
       ..strokeWidth = 0.5;
 
     const step = 50.0;

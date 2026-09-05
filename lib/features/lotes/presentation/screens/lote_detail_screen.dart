@@ -76,7 +76,7 @@ class _LoteDetailScreenState extends ConsumerState<LoteDetailScreen> {
               height: 36,
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(AppRadius.md),
                 border: Border.all(color: AppColors.border),
               ),
               child: const Icon(
@@ -86,7 +86,7 @@ class _LoteDetailScreenState extends ConsumerState<LoteDetailScreen> {
               ),
             ),
             shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12)),
+                borderRadius: BorderRadius.circular(AppRadius.md)),
             onSelected: (value) {
               if (value == 'edit' && displayLote != null) {
                 context.push(Routes.buildEditLote(displayLote.id));

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/database/app_database.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../domain/ganado_extensions.dart';
 import '../providers/add_ganado_provider.dart';
 
@@ -77,7 +78,7 @@ class AddGanadoParentFields extends StatelessWidget {
                   Expanded(
                     child: Container(
                       height: 1,
-                      color: const Color(0xFFE8ECEF),
+                      color: AppColors.border,
                     ),
                   ),
                   const Padding(
@@ -86,7 +87,7 @@ class AddGanadoParentFields extends StatelessWidget {
                       'o padre externo',
                       style: TextStyle(
                         fontSize: 11,
-                        color: Color(0xFF9CA3AF),
+                        color: AppColors.textMuted,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -94,7 +95,7 @@ class AddGanadoParentFields extends StatelessWidget {
                   Expanded(
                     child: Container(
                       height: 1,
-                      color: const Color(0xFFE8ECEF),
+                      color: AppColors.border,
                     ),
                   ),
                 ],
@@ -105,7 +106,7 @@ class AddGanadoParentFields extends StatelessWidget {
                 onChanged: notifier.updatePadreNombreExterno,
                 style: const TextStyle(
                   fontSize: 14,
-                  color: Color(0xFF111827),
+                  color: AppColors.textPrimary,
                 ),
                 decoration: _field(
                   'Nombre padre externo / IA',
@@ -136,27 +137,27 @@ InputDecoration _field(
     hintText: hint,
     errorText: error,
     prefixIcon: icon != null
-        ? Icon(icon, size: 20, color: const Color(0xFF9CA3AF))
+        ? Icon(icon, size: 20, color: AppColors.textMuted)
         : null,
-    labelStyle: const TextStyle(color: Color(0xFF6B7280), fontSize: 14),
-    hintStyle: const TextStyle(color: Color(0xFF9CA3AF), fontSize: 14),
+    labelStyle: const TextStyle(color: AppColors.textTertiary, fontSize: 14),
+    hintStyle: const TextStyle(color: AppColors.textMuted, fontSize: 14),
     filled: true,
     fillColor: Colors.white,
     border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: Color(0xFFE8ECEF)),
+      borderRadius: BorderRadius.circular(AppRadius.md),
+      borderSide: const BorderSide(color: AppColors.border),
     ),
     enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: Color(0xFFE8ECEF)),
+      borderRadius: BorderRadius.circular(AppRadius.md),
+      borderSide: const BorderSide(color: AppColors.border),
     ),
     focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: Color(0xFF2E7D32), width: 1.5),
+      borderRadius: BorderRadius.circular(AppRadius.md),
+      borderSide: const BorderSide(color: AppColors.accent, width: 1.5),
     ),
     errorBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: Color(0xFFB91C1C)),
+      borderRadius: BorderRadius.circular(AppRadius.md),
+      borderSide: const BorderSide(color: AppColors.danger),
     ),
     contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
     counterText: '',
@@ -180,7 +181,7 @@ class _SectionLabel extends StatelessWidget {
         style: const TextStyle(
           fontSize: 15,
           fontWeight: FontWeight.w700,
-          color: Color(0xFF111827),
+          color: AppColors.textPrimary,
           letterSpacing: -0.2,
         ),
       ),
@@ -198,8 +199,8 @@ class _FormGroup extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFE8ECEF)),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -270,11 +271,11 @@ class _AnimalPickerField extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           border: Border.all(
             color: hasSelection
-                ? const Color(0xFF2E7D32)
-                : const Color(0xFFE8ECEF),
+                ? AppColors.accent
+                : AppColors.border,
             width: hasSelection ? 1.5 : 1.0,
           ),
         ),
@@ -284,8 +285,8 @@ class _AnimalPickerField extends StatelessWidget {
               icon,
               size: 20,
               color: hasSelection
-                  ? const Color(0xFF2E7D32)
-                  : const Color(0xFF9CA3AF),
+                  ? AppColors.accent
+                  : AppColors.textMuted,
             ),
             const SizedBox(width: 10),
             Expanded(
@@ -298,8 +299,8 @@ class _AnimalPickerField extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 11,
                       color: hasSelection
-                          ? const Color(0xFF2E7D32)
-                          : const Color(0xFF6B7280),
+                          ? AppColors.accent
+                          : AppColors.textTertiary,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -309,8 +310,8 @@ class _AnimalPickerField extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 14,
                       color: hasSelection
-                          ? const Color(0xFF111827)
-                          : const Color(0xFF9CA3AF),
+                          ? AppColors.textPrimary
+                          : AppColors.textMuted,
                       fontWeight: hasSelection
                           ? FontWeight.w500
                           : FontWeight.w400,
@@ -324,8 +325,8 @@ class _AnimalPickerField extends StatelessWidget {
               Icons.chevron_right_rounded,
               size: 20,
               color: hasSelection
-                  ? const Color(0xFF2E7D32)
-                  : const Color(0xFFD1D5DB),
+                  ? AppColors.accent
+                  : AppColors.textDisabled,
             ),
           ],
         ),
@@ -387,7 +388,7 @@ class _AnimalPickerSheetState extends State<_AnimalPickerSheet> {
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xxl)),
       ),
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
@@ -401,7 +402,7 @@ class _AnimalPickerSheetState extends State<_AnimalPickerSheet> {
             width: 36,
             height: 4,
             decoration: BoxDecoration(
-              color: const Color(0xFFE8ECEF),
+              color: AppColors.border,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -417,7 +418,7 @@ class _AnimalPickerSheetState extends State<_AnimalPickerSheet> {
                   style: const TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF111827),
+                    color: AppColors.textPrimary,
                     letterSpacing: -0.3,
                   ),
                 ),
@@ -427,13 +428,13 @@ class _AnimalPickerSheetState extends State<_AnimalPickerSheet> {
                   child: Container(
                     padding: const EdgeInsets.all(6),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF3F4F6),
-                      borderRadius: BorderRadius.circular(8),
+                      color: AppColors.surfaceSub,
+                      borderRadius: BorderRadius.circular(AppRadius.sm),
                     ),
                     child: const Icon(
                       Icons.close_rounded,
                       size: 16,
-                      color: Color(0xFF6B7280),
+                      color: AppColors.textTertiary,
                     ),
                   ),
                 ),
@@ -447,20 +448,20 @@ class _AnimalPickerSheetState extends State<_AnimalPickerSheet> {
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: DecoratedBox(
               decoration: BoxDecoration(
-                color: const Color(0xFFF8F9FA),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: const Color(0xFFE8ECEF)),
+                color: AppColors.bg,
+                borderRadius: BorderRadius.circular(AppRadius.md),
+                border: Border.all(color: AppColors.border),
               ),
               child: TextField(
                 controller: _searchCtrl,
                 onChanged: _onSearch,
-                style: const TextStyle(fontSize: 14, color: Color(0xFF111827)),
+                style: const TextStyle(fontSize: 14, color: AppColors.textPrimary),
                 decoration: const InputDecoration(
                   hintText: 'Buscar por nombre o arete…',
-                  hintStyle: TextStyle(color: Color(0xFF9CA3AF), fontSize: 14),
+                  hintStyle: TextStyle(color: AppColors.textMuted, fontSize: 14),
                   prefixIcon: Icon(
                     Icons.search_rounded,
-                    color: Color(0xFF9CA3AF),
+                    color: AppColors.textMuted,
                     size: 18,
                   ),
                   border: InputBorder.none,
@@ -486,7 +487,7 @@ class _AnimalPickerSheetState extends State<_AnimalPickerSheet> {
                 // Opción "Sin selección"
                 _SheetItem(
                   icon: Icons.block_rounded,
-                  iconColor: const Color(0xFF9CA3AF),
+                  iconColor: AppColors.textMuted,
                   name: 'Sin selección',
                   subtitle: 'Quitar el registro actual',
                   isSelected: widget.selected == null,
@@ -502,7 +503,7 @@ class _AnimalPickerSheetState extends State<_AnimalPickerSheet> {
                       child: Text(
                         'Sin resultados',
                         style: TextStyle(
-                          color: Color(0xFF9CA3AF),
+                          color: AppColors.textMuted,
                           fontSize: 14,
                         ),
                       ),
@@ -519,8 +520,8 @@ class _AnimalPickerSheetState extends State<_AnimalPickerSheet> {
                             ? Icons.male_rounded
                             : Icons.female_rounded,
                         iconColor: animal.sexo == 'macho'
-                            ? const Color(0xFF1565C0)
-                            : const Color(0xFF7B1FA2),
+                            ? AppColors.tipoToro
+                            : AppColors.tipoVaca,
                         name: animal.nombre ?? 'Sin nombre',
                         subtitle: animal.areteConHash,
                         isSelected: isSelected,
@@ -570,13 +571,13 @@ class _SheetItem extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
           color: isSelected
-              ? const Color(0xFF2E7D32).withValues(alpha: 0.06)
+              ? AppColors.accent.withValues(alpha: 0.06)
               : Colors.white,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           border: Border.all(
             color: isSelected
-                ? const Color(0xFF2E7D32).withValues(alpha: 0.35)
-                : const Color(0xFFE8ECEF),
+                ? AppColors.accent.withValues(alpha: 0.35)
+                : AppColors.border,
             width: isSelected ? 1.5 : 1.0,
           ),
         ),
@@ -587,7 +588,7 @@ class _SheetItem extends StatelessWidget {
               height: 36,
               decoration: BoxDecoration(
                 color: iconColor.withValues(alpha: 0.10),
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(AppRadius.md),
               ),
               child: Icon(icon, size: 18, color: iconColor),
             ),
@@ -601,14 +602,14 @@ class _SheetItem extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF111827),
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   Text(
                     subtitle,
                     style: const TextStyle(
                       fontSize: 12,
-                      color: Color(0xFF9CA3AF),
+                      color: AppColors.textMuted,
                     ),
                   ),
                 ],
@@ -618,13 +619,13 @@ class _SheetItem extends StatelessWidget {
               const Icon(
                 Icons.check_circle_rounded,
                 size: 20,
-                color: Color(0xFF2E7D32),
+                color: AppColors.accent,
               )
             else
               const Icon(
                 Icons.radio_button_unchecked,
                 size: 20,
-                color: Color(0xFFE8ECEF),
+                color: AppColors.border,
               ),
           ],
         ),

@@ -29,7 +29,7 @@ class EventoTile extends StatelessWidget {
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           border: Border.all(color: AppColors.border),
           boxShadow: [
             BoxShadow(
@@ -47,7 +47,7 @@ class EventoTile extends StatelessWidget {
               height: 44,
               decoration: BoxDecoration(
                 color: evento.color.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadius.md),
               ),
               child: Icon(evento.icon, color: evento.color, size: 22),
             ),
@@ -102,7 +102,7 @@ class EventoTile extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
                 color: evento.color.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(AppRadius.sm),
               ),
               child: Text(
                 evento.categoriaLabel,

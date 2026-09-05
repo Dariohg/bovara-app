@@ -123,7 +123,10 @@ class HistorialScreen extends ConsumerWidget {
           context.push(Routes.finanzasAgregar);
         },
         backgroundColor: AppColors.accent,
-        child: const Icon(Icons.add, color: Colors.white),
+        foregroundColor: AppColors.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xl)),
+        elevation: 0,
+        child: const Icon(Icons.add),
       ),
     );
   }
@@ -138,7 +141,7 @@ class HistorialScreen extends ConsumerWidget {
             height: 64,
             decoration: BoxDecoration(
               color: AppColors.accent.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(AppRadius.xxl),
             ),
             child: const Icon(
               Icons.receipt_long_rounded,
@@ -255,7 +258,7 @@ class _PeriodoRow extends ConsumerWidget {
                   color: isSelected
                       ? AppColors.accent.withValues(alpha: 0.1)
                       : AppColors.bg,
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(AppRadius.sm),
                   border: Border.all(
                     color: isSelected ? AppColors.accent : AppColors.border,
                   ),
@@ -310,7 +313,7 @@ class _FilterChip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
           color: isSelected ? chipColor : Colors.white,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           border: Border.all(
             color: isSelected ? chipColor : AppColors.border,
           ),
@@ -356,7 +359,7 @@ class _HistorialTile extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
@@ -373,7 +376,7 @@ class _HistorialTile extends StatelessWidget {
             height: 40,
             decoration: BoxDecoration(
               color: catColor.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(11),
+              borderRadius: BorderRadius.circular(AppRadius.md),
             ),
             child: Icon(icon, size: 20, color: catColor),
           ),
@@ -478,7 +481,7 @@ class _HistorialTile extends StatelessWidget {
           padding: const EdgeInsets.only(right: 20),
           decoration: BoxDecoration(
             color: AppColors.danger.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(AppRadius.lg),
           ),
           child: const Icon(
             Icons.delete_outline_rounded,

@@ -20,7 +20,7 @@ void showQuickActionsSheet(BuildContext context, WidgetRef ref) {
     context: context,
     backgroundColor: Colors.white,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xxl)),
     ),
     builder: (ctx) => SafeArea(
       child: Column(
@@ -32,7 +32,7 @@ void showQuickActionsSheet(BuildContext context, WidgetRef ref) {
             height: 4,
             width: 36,
             decoration: BoxDecoration(
-              color: const Color(0xFFD1D5DB),
+              color: AppColors.textDisabled,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -70,7 +70,7 @@ void showQuickActionsSheet(BuildContext context, WidgetRef ref) {
           ),
           _QuickActionTile(
             icon: Icons.vaccines_rounded,
-            color: const Color(0xFF7B1FA2),
+            color: AppColors.tipoVaca,
             label: 'Registrar Vacuna',
             subtitle: 'Buscar animal y agregar evento sanitario',
             onTap: () {
@@ -94,7 +94,7 @@ void showQuickActionsSheet(BuildContext context, WidgetRef ref) {
           ),
           _QuickActionTile(
             icon: Icons.note_add_rounded,
-            color: const Color(0xFFE65100),
+            color: AppColors.saludVitamina,
             label: 'Nota Rapida',
             subtitle: 'Agregar entrada a la bitacora',
             onTap: () {
@@ -141,7 +141,7 @@ class _QuickActionTile extends StatelessWidget {
               height: 36,
               decoration: BoxDecoration(
                 color: color.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(AppRadius.md),
               ),
               child: Icon(icon, size: 18, color: color),
             ),
@@ -171,7 +171,7 @@ class _QuickActionTile extends StatelessWidget {
             ),
             const Icon(
               Icons.chevron_right_rounded,
-              color: Color(0xFFD1D5DB),
+              color: AppColors.textDisabled,
               size: 18,
             ),
           ],
@@ -191,7 +191,7 @@ void _showQuickPesoSheet(BuildContext context, WidgetRef ref) {
     isScrollControlled: true,
     backgroundColor: Colors.white,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xxl)),
     ),
     builder: (ctx) => Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
@@ -277,7 +277,7 @@ class _QuickPesoContentState extends ConsumerState<_QuickPesoContent> {
               height: 4,
               width: 36,
               decoration: BoxDecoration(
-                color: const Color(0xFFD1D5DB),
+                color: AppColors.textDisabled,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -304,15 +304,15 @@ class _QuickPesoContentState extends ConsumerState<_QuickPesoContent> {
                   prefixIcon: const Icon(Icons.search_rounded,
                       color: AppColors.textMuted, size: 20),
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                     borderSide: const BorderSide(color: AppColors.border),
                   ),
                   enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                     borderSide: const BorderSide(color: AppColors.border),
                   ),
                   focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                     borderSide:
                         const BorderSide(color: AppColors.accent, width: 1.5),
                   ),
@@ -330,7 +330,7 @@ class _QuickPesoContentState extends ConsumerState<_QuickPesoContent> {
                           _searchCtrl.clear();
                         });
                       },
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: BorderRadius.circular(AppRadius.sm),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 8, vertical: 10),
@@ -367,7 +367,7 @@ class _QuickPesoContentState extends ConsumerState<_QuickPesoContent> {
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(
                   color: AppColors.accent.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   border: Border.all(
                       color: AppColors.accent.withValues(alpha: 0.3)),
                 ),
@@ -424,15 +424,15 @@ class _QuickPesoContentState extends ConsumerState<_QuickPesoContent> {
                   color: AppColors.textTertiary,
                 ),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   borderSide: const BorderSide(color: AppColors.border),
                 ),
                 enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   borderSide: const BorderSide(color: AppColors.border),
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   borderSide:
                       const BorderSide(color: AppColors.accent, width: 1.5),
                 ),
@@ -456,7 +456,7 @@ class _QuickPesoContentState extends ConsumerState<_QuickPesoContent> {
                       AppColors.accent.withValues(alpha: 0.3),
                   disabledForegroundColor: Colors.white70,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                   ),
                   elevation: 0,
                 ),
@@ -496,7 +496,7 @@ void _showAnimalPickerThen(
     isScrollControlled: true,
     backgroundColor: Colors.white,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xxl)),
     ),
     builder: (ctx) => Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
@@ -556,7 +556,7 @@ class _AnimalPickerContentState extends ConsumerState<_AnimalPickerContent> {
               height: 4,
               width: 36,
               decoration: BoxDecoration(
-                color: const Color(0xFFD1D5DB),
+                color: AppColors.textDisabled,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -583,15 +583,15 @@ class _AnimalPickerContentState extends ConsumerState<_AnimalPickerContent> {
                 prefixIcon: const Icon(Icons.search_rounded,
                     color: AppColors.textMuted, size: 20),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   borderSide: const BorderSide(color: AppColors.border),
                 ),
                 enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   borderSide: const BorderSide(color: AppColors.border),
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   borderSide:
                       const BorderSide(color: AppColors.accent, width: 1.5),
                 ),
@@ -604,7 +604,7 @@ class _AnimalPickerContentState extends ConsumerState<_AnimalPickerContent> {
               const SizedBox(height: 8),
               ...filtered.map((animal) => InkWell(
                     onTap: () => widget.onSelected(animal.id),
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 10),
@@ -679,7 +679,7 @@ void _showQuickNotaSheet(BuildContext context, WidgetRef ref) {
     isScrollControlled: true,
     backgroundColor: Colors.white,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xxl)),
     ),
     builder: (ctx) => Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
@@ -751,7 +751,7 @@ class _QuickNotaContentState extends ConsumerState<_QuickNotaContent> {
               height: 4,
               width: 36,
               decoration: BoxDecoration(
-                color: const Color(0xFFD1D5DB),
+                color: AppColors.textDisabled,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -776,15 +776,15 @@ class _QuickNotaContentState extends ConsumerState<_QuickNotaContent> {
                 labelStyle:
                     const TextStyle(color: AppColors.textTertiary, fontSize: 14),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   borderSide: const BorderSide(color: AppColors.border),
                 ),
                 enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   borderSide: const BorderSide(color: AppColors.border),
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   borderSide:
                       const BorderSide(color: AppColors.accent, width: 1.5),
                 ),
@@ -808,15 +808,15 @@ class _QuickNotaContentState extends ConsumerState<_QuickNotaContent> {
                 labelStyle:
                     const TextStyle(color: AppColors.textTertiary, fontSize: 14),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   borderSide: const BorderSide(color: AppColors.border),
                 ),
                 enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   borderSide: const BorderSide(color: AppColors.border),
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   borderSide:
                       const BorderSide(color: AppColors.accent, width: 1.5),
                 ),
@@ -840,7 +840,7 @@ class _QuickNotaContentState extends ConsumerState<_QuickNotaContent> {
                       AppColors.accent.withValues(alpha: 0.3),
                   disabledForegroundColor: Colors.white70,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                   ),
                   elevation: 0,
                 ),

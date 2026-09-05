@@ -13,15 +13,7 @@ import '../widgets/image_picker_field.dart';
 import '../../../../core/utils/form_validators.dart';
 import '../../../../core/utils/snackbar_utils.dart';
 import '../widgets/ear_tag_selector.dart';
-
-// ─── Design tokens ───────────────────────────────────────────────────────────
-const _kBg = Color(0xFFF8F9FA);
-const _kSurface = Colors.white;
-const _kBorder = Color(0xFFE8ECEF);
-const _kTextPrimary = Color(0xFF111827);
-const _kTextSec = Color(0xFF6B7280);
-const _kAccent = Color(0xFF2E7D32);
-const _kDanger = Color(0xFFB91C1C);
+import '../../../../core/theme/app_theme.dart';
 
 InputDecoration _field(
   String label, {
@@ -34,29 +26,29 @@ InputDecoration _field(
     hintText: hint,
     prefixIcon: prefix,
     errorText: errorText,
-    labelStyle: const TextStyle(color: _kTextSec, fontSize: 14),
+    labelStyle: const TextStyle(color: AppColors.textTertiary, fontSize: 14),
     border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: _kBorder),
+      borderRadius: BorderRadius.circular(AppRadius.md),
+      borderSide: const BorderSide(color: AppColors.border),
     ),
     enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: _kBorder),
+      borderRadius: BorderRadius.circular(AppRadius.md),
+      borderSide: const BorderSide(color: AppColors.border),
     ),
     focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: _kAccent, width: 1.5),
+      borderRadius: BorderRadius.circular(AppRadius.md),
+      borderSide: const BorderSide(color: AppColors.accent, width: 1.5),
     ),
     errorBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: _kDanger),
+      borderRadius: BorderRadius.circular(AppRadius.md),
+      borderSide: const BorderSide(color: AppColors.danger),
     ),
     focusedErrorBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: _kDanger, width: 1.5),
+      borderRadius: BorderRadius.circular(AppRadius.md),
+      borderSide: const BorderSide(color: AppColors.danger, width: 1.5),
     ),
     filled: true,
-    fillColor: _kSurface,
+    fillColor: AppColors.surface,
     contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
   );
 }
@@ -71,9 +63,9 @@ class _FormGroup extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: _kSurface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: _kBorder),
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+        border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -98,7 +90,7 @@ class _SectionLabel extends StatelessWidget {
       style: const TextStyle(
         fontSize: 16,
         fontWeight: FontWeight.w700,
-        color: _kTextPrimary,
+        color: AppColors.textPrimary,
         letterSpacing: -0.3,
       ),
     );
@@ -112,19 +104,19 @@ class _OrDivider extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Expanded(child: Container(height: 1, color: _kBorder)),
+        Expanded(child: Container(height: 1, color: AppColors.border)),
         const Padding(
           padding: EdgeInsets.symmetric(horizontal: 12),
           child: Text(
             'o padre externo',
             style: TextStyle(
               fontSize: 12,
-              color: _kTextSec,
+              color: AppColors.textTertiary,
               fontWeight: FontWeight.w500,
             ),
           ),
         ),
-        Expanded(child: Container(height: 1, color: _kBorder)),
+        Expanded(child: Container(height: 1, color: AppColors.border)),
       ],
     );
   }
@@ -204,17 +196,17 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
 
     return ganadoAsync.when(
       loading: () => const Scaffold(
-        backgroundColor: _kBg,
-        body: Center(child: CircularProgressIndicator(color: _kAccent)),
+        backgroundColor: AppColors.bg,
+        body: Center(child: CircularProgressIndicator(color: AppColors.accent)),
       ),
       error: (_, __) => const Scaffold(
-        backgroundColor: _kBg,
+        backgroundColor: AppColors.bg,
         body: Center(child: Text('Ocurrió un error. Intenta de nuevo.')),
       ),
       data: (ganado) {
         if (ganado == null) {
           return const Scaffold(
-            backgroundColor: _kBg,
+            backgroundColor: AppColors.bg,
             body: Center(child: Text('Animal no encontrado')),
           );
         }
@@ -227,9 +219,9 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
         }
 
         return Scaffold(
-          backgroundColor: _kBg,
+          backgroundColor: AppColors.bg,
           appBar: AppBar(
-            backgroundColor: _kBg,
+            backgroundColor: AppColors.bg,
             surfaceTintColor: Colors.transparent,
             elevation: 0,
             scrolledUnderElevation: 0,
@@ -238,11 +230,11 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
-                color: _kTextPrimary,
+                color: AppColors.textPrimary,
               ),
             ),
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back_rounded, color: _kTextPrimary),
+              icon: const Icon(Icons.arrow_back_rounded, color: AppColors.textPrimary),
               onPressed: () => context.pop(),
             ),
             actions: [
@@ -254,7 +246,7 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                         height: 20,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: _kAccent,
+                          color: AppColors.accent,
                         ),
                       )
                     : ScaleTransition(
@@ -270,16 +262,16 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                             ),
                             decoration: BoxDecoration(
                               color: state.canSave
-                                  ? _kAccent
-                                  : const Color(0xFFE5E7EB),
-                              borderRadius: BorderRadius.circular(8),
+                                  ? AppColors.accent
+                                  : AppColors.border,
+                              borderRadius: BorderRadius.circular(AppRadius.sm),
                             ),
                             child: Text(
                               'Guardar',
                               style: TextStyle(
                                 fontWeight: FontWeight.w700,
                                 fontSize: 13,
-                                color: state.canSave ? Colors.white : _kTextSec,
+                                color: state.canSave ? Colors.white : AppColors.textTertiary,
                               ),
                             ),
                           ),
@@ -289,7 +281,7 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
             ],
             bottom: PreferredSize(
               preferredSize: const Size.fromHeight(1),
-              child: Container(height: 1, color: _kBorder),
+              child: Container(height: 1, color: AppColors.border),
             ),
           ),
           body: SingleChildScrollView(
@@ -324,7 +316,7 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                           prefix: const Icon(
                             Icons.tag_rounded,
                             size: 18,
-                            color: _kTextSec,
+                            color: AppColors.textTertiary,
                           ),
                           errorText: state.numeroAreteError,
                         ),
@@ -341,7 +333,7 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                           prefix: const Icon(
                             Icons.pets_rounded,
                             size: 18,
-                            color: _kTextSec,
+                            color: AppColors.textTertiary,
                           ),
                         ),
                       ),
@@ -386,7 +378,7 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                     padding: const EdgeInsets.only(top: 6),
                     child: Text(
                       state.sexoError!,
-                      style: const TextStyle(color: _kDanger, fontSize: 12),
+                      style: const TextStyle(color: AppColors.danger, fontSize: 12),
                     ),
                   ),
                 const SizedBox(height: 24),
@@ -458,7 +450,7 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                           prefix: const Icon(
                             Icons.palette_outlined,
                             size: 18,
-                            color: _kTextSec,
+                            color: AppColors.textTertiary,
                           ),
                           errorText: state.colorError,
                         ),
@@ -479,14 +471,14 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                             notifier.updateFechaNacimiento(picked);
                           }
                         },
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(AppRadius.md),
                         child: InputDecorator(
                           decoration: _field(
                             'Fecha de Nacimiento (Opcional)',
                             prefix: const Icon(
                               Icons.calendar_month_outlined,
                               size: 18,
-                              color: _kTextSec,
+                              color: AppColors.textTertiary,
                             ),
                           ),
                           child: Row(
@@ -501,13 +493,13 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                                 style: TextStyle(
                                   fontSize: 14,
                                   color: state.fechaNacimiento != null
-                                      ? _kTextPrimary
-                                      : _kTextSec,
+                                      ? AppColors.textPrimary
+                                      : AppColors.textTertiary,
                                 ),
                               ),
                               const Icon(
                                 Icons.arrow_drop_down_rounded,
-                                color: _kTextSec,
+                                color: AppColors.textTertiary,
                               ),
                             ],
                           ),
@@ -532,7 +524,7 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                           prefix: const Icon(
                             Icons.female_rounded,
                             size: 18,
-                            color: _kTextSec,
+                            color: AppColors.textTertiary,
                           ),
                         ),
                         items: [
@@ -560,7 +552,7 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                           prefix: const Icon(
                             Icons.male_rounded,
                             size: 18,
-                            color: _kTextSec,
+                            color: AppColors.textTertiary,
                           ),
                         ),
                         items: [
@@ -591,7 +583,7 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                           prefix: const Icon(
                             Icons.edit_note_rounded,
                             size: 18,
-                            color: _kTextSec,
+                            color: AppColors.textTertiary,
                           ),
                         ),
                       ),
@@ -629,7 +621,7 @@ class _EstadoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isVendido = estado == 'vendido';
-    final color = isVendido ? const Color(0xFFB45309) : _kDanger;
+    final color = isVendido ? AppColors.warning : AppColors.danger;
     final bgColor = isVendido
         ? const Color(0xFFFFFBEB)
         : const Color(0xFFFEF2F2);
@@ -643,7 +635,7 @@ class _EstadoCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: bgColor,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
         border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
       child: Column(
@@ -656,7 +648,7 @@ class _EstadoCard extends StatelessWidget {
                 height: 36,
                 decoration: BoxDecoration(
                   color: color.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                 ),
                 child: Icon(icon, color: color, size: 18),
               ),
@@ -674,7 +666,7 @@ class _EstadoCard extends StatelessWidget {
           const SizedBox(height: 12),
           const Text(
             'Si esto fue un error, puedes reactivar el animal. Esto lo devolverá al inventario activo.',
-            style: TextStyle(fontSize: 13, color: _kTextSec, height: 1.4),
+            style: TextStyle(fontSize: 13, color: AppColors.textTertiary, height: 1.4),
           ),
           const SizedBox(height: 14),
           SizedBox(
@@ -682,11 +674,11 @@ class _EstadoCard extends StatelessWidget {
             child: OutlinedButton.icon(
               onPressed: onReactivar,
               style: OutlinedButton.styleFrom(
-                foregroundColor: _kAccent,
-                side: const BorderSide(color: _kAccent),
+                foregroundColor: AppColors.accent,
+                side: const BorderSide(color: AppColors.accent),
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                 ),
               ),
               icon: const Icon(Icons.restore_from_trash_rounded, size: 18),

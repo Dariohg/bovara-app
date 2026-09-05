@@ -4,6 +4,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../../../../core/database/app_database.dart';
+import '../../../../../core/theme/app_theme.dart';
 
 class WeightChartWidget extends StatelessWidget {
   final List<Pesaje> pesajes;
@@ -14,7 +15,7 @@ class WeightChartWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     if (pesajes.length < 2) {
       return const Center(
-        child: Text('Se requieren al menos 2 pesajes para visualizar la tendencia.', style: TextStyle(color: Color(0xFF9CA3AF))),
+        child: Text('Se requieren al menos 2 pesajes para visualizar la tendencia.', style: TextStyle(color: AppColors.textMuted)),
       );
     }
 
@@ -35,7 +36,7 @@ class WeightChartWidget extends StatelessWidget {
     }
 
     // Colores
-    const Color mainColor = Color(0xFF2E7D32);
+    const Color mainColor = AppColors.accent;
     final List<Color> gradientColors = [
       mainColor.withValues(alpha: 0.35),
       mainColor.withValues(alpha: 0.0),
@@ -64,13 +65,13 @@ class WeightChartWidget extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Evolución de Peso', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF111827))),
-                  Text('Último: ${sorted.last.peso} kg', style: const TextStyle(fontSize: 13, color: Color(0xFF6B7280), fontWeight: FontWeight.w500)),
+                  const Text('Evolución de Peso', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
+                  Text('Último: ${sorted.last.peso} kg', style: const TextStyle(fontSize: 13, color: AppColors.textTertiary, fontWeight: FontWeight.w500)),
                 ],
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                decoration: BoxDecoration(color: mainColor.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(20)),
+                decoration: BoxDecoration(color: mainColor.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(AppRadius.xxl)),
                 child: Row(
                   children: [
                     const Icon(Icons.trending_up, size: 16, color: mainColor),
@@ -93,7 +94,7 @@ class WeightChartWidget extends StatelessWidget {
                 gridData: FlGridData(
                   drawVerticalLine: false,
                   getDrawingHorizontalLine: (value) => FlLine(
-                    color: const Color(0xFFE8ECEF).withValues(alpha: 0.8),
+                    color: AppColors.border.withValues(alpha: 0.8),
                     strokeWidth: 1,
                     dashArray: [5, 5], // Líneas punteadas
                   ),
@@ -120,7 +121,7 @@ class WeightChartWidget extends StatelessWidget {
                               padding: const EdgeInsets.only(top: 10.0),
                               child: Text(
                                 DateFormat('d MMM').format(sorted[index].fecha),
-                                style: const TextStyle(color: Color(0xFF9CA3AF), fontSize: 11, fontWeight: FontWeight.w500),
+                                style: const TextStyle(color: AppColors.textMuted, fontSize: 11, fontWeight: FontWeight.w500),
                               ),
                             );
                           }
@@ -138,7 +139,7 @@ class WeightChartWidget extends StatelessWidget {
                         if (value == minY || value == maxY) return const SizedBox.shrink(); // Ocultar extremos
                         return Text(
                           value.toInt().toString(),
-                          style: const TextStyle(color: Color(0xFF9CA3AF), fontSize: 11, fontWeight: FontWeight.bold),
+                          style: const TextStyle(color: AppColors.textMuted, fontSize: 11, fontWeight: FontWeight.bold),
                           textAlign: TextAlign.left,
                         );
                       },

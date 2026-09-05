@@ -8,15 +8,7 @@ import '../widgets/medicamento_selector_widget.dart';
 import '../../../ganado/presentation/widgets/full_screen_image_dialog.dart';
 import '../../../../core/database/app_database.dart';
 import '../../../../core/services/permission_service.dart';
-
-// ─── Tokens ──────────────────────────────────────────────────────────────────
-const _kBg = Color(0xFFF8F9FA);
-const _kSurface = Colors.white;
-const _kBorder = Color(0xFFE8ECEF);
-const _kPrimary = Color(0xFF111827);
-const _kSec = Color(0xFF6B7280);
-const _kMuted = Color(0xFF9CA3AF);
-const _kAccent = Color(0xFF2E7D32);
+import '../../../../core/theme/app_theme.dart';
 
 class MedicamentosScreen extends ConsumerStatefulWidget {
   const MedicamentosScreen({super.key});
@@ -32,9 +24,9 @@ class _MedicamentosScreenState extends ConsumerState<MedicamentosScreen> {
     final query = ref.watch(medicamentosSearchQueryProvider);
 
     return Scaffold(
-      backgroundColor: _kBg,
+      backgroundColor: AppColors.bg,
       appBar: AppBar(
-        backgroundColor: _kBg,
+        backgroundColor: AppColors.bg,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
@@ -43,39 +35,39 @@ class _MedicamentosScreenState extends ConsumerState<MedicamentosScreen> {
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w700,
-            color: _kPrimary,
+            color: AppColors.textPrimary,
           ),
         ),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(57),
           child: Column(
             children: [
-              Container(height: 1, color: _kBorder),
+              Container(height: 1, color: AppColors.border),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
                 child: TextField(
                   decoration: InputDecoration(
                     hintText: 'Buscar medicamento...',
-                    hintStyle: const TextStyle(color: _kMuted, fontSize: 14),
+                    hintStyle: const TextStyle(color: AppColors.textMuted, fontSize: 14),
                     prefixIcon: const Icon(
                       Icons.search_rounded,
-                      color: _kSec,
+                      color: AppColors.textTertiary,
                       size: 20,
                     ),
                     filled: true,
-                    fillColor: _kSurface,
+                    fillColor: AppColors.surface,
                     contentPadding: EdgeInsets.zero,
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: _kBorder),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
+                      borderSide: const BorderSide(color: AppColors.border),
                     ),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: _kBorder),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
+                      borderSide: const BorderSide(color: AppColors.border),
                     ),
                     focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: _kAccent, width: 1.5),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
+                      borderSide: const BorderSide(color: AppColors.accent, width: 1.5),
                     ),
                   ),
                   onChanged: (val) =>
@@ -89,7 +81,7 @@ class _MedicamentosScreenState extends ConsumerState<MedicamentosScreen> {
       ),
       body: medicamentosAsync.when(
         loading: () => const Center(
-          child: CircularProgressIndicator(color: _kAccent, strokeWidth: 2),
+          child: CircularProgressIndicator(color: AppColors.accent, strokeWidth: 2),
         ),
         error: (_, __) =>
             const Center(child: Text('Ocurrió un error. Intenta de nuevo.')),
@@ -103,12 +95,12 @@ class _MedicamentosScreenState extends ConsumerState<MedicamentosScreen> {
                     width: 72,
                     height: 72,
                     decoration: BoxDecoration(
-                      color: _kAccent.withValues(alpha: 0.08),
+                      color: AppColors.accent.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(22),
                     ),
                     child: const Icon(
                       Icons.medication_outlined,
-                      color: _kAccent,
+                      color: AppColors.accent,
                       size: 34,
                     ),
                   ),
@@ -120,14 +112,14 @@ class _MedicamentosScreenState extends ConsumerState<MedicamentosScreen> {
                     style: const TextStyle(
                       fontWeight: FontWeight.w600,
                       fontSize: 15,
-                      color: _kPrimary,
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   if (query.isEmpty) ...[
                     const SizedBox(height: 4),
                     const Text(
                       'Toca "Agregar" para registrar el primero',
-                      style: TextStyle(color: _kSec, fontSize: 13),
+                      style: TextStyle(color: AppColors.textTertiary, fontSize: 13),
                     ),
                   ],
                 ],
@@ -152,9 +144,10 @@ class _MedicamentosScreenState extends ConsumerState<MedicamentosScreen> {
         },
       ),
       floatingActionButton: FloatingActionButton.extended(
-        backgroundColor: _kAccent,
-        foregroundColor: Colors.white,
-        elevation: 2,
+        backgroundColor: AppColors.accent,
+        foregroundColor: AppColors.surface,
+        elevation: 0,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xl)),
         icon: const Icon(Icons.add_rounded),
         label: const Text(
           'Agregar',
@@ -180,13 +173,13 @@ class _MedicamentosScreenState extends ConsumerState<MedicamentosScreen> {
           _SheetTile(
             icon: Icons.fullscreen_rounded,
             label: 'Ver imagen completa',
-            color: _kAccent,
+            color: AppColors.accent,
             onTap: () => Navigator.pop(ctx, 'view'),
           ),
           _SheetTile(
             icon: Icons.camera_alt_outlined,
             label: 'Cambiar imagen',
-            color: _kAccent,
+            color: AppColors.accent,
             onTap: () => Navigator.pop(ctx, 'change'),
           ),
         ],
@@ -213,13 +206,13 @@ class _MedicamentosScreenState extends ConsumerState<MedicamentosScreen> {
           _SheetTile(
             icon: Icons.camera_alt_outlined,
             label: 'Cámara',
-            color: _kAccent,
+            color: AppColors.accent,
             onTap: () => Navigator.pop(ctx, ImageSource.camera),
           ),
           _SheetTile(
             icon: Icons.photo_library_outlined,
             label: 'Galería',
-            color: _kAccent,
+            color: AppColors.accent,
             onTap: () => Navigator.pop(ctx, ImageSource.gallery),
           ),
         ],
@@ -336,7 +329,7 @@ class _MedicamentosScreenState extends ConsumerState<MedicamentosScreen> {
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: _kAccent,
+              backgroundColor: AppColors.accent,
               foregroundColor: Colors.white,
             ),
             child: const Text('Guardar'),
@@ -401,9 +394,9 @@ class _MedicamentoTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: _kSurface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: _kBorder),
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -433,7 +426,7 @@ class _MedicamentoTile extends StatelessWidget {
                   style: const TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 15,
-                    color: _kPrimary,
+                    color: AppColors.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 3),
@@ -442,12 +435,12 @@ class _MedicamentoTile extends StatelessWidget {
                     const Icon(
                       Icons.calendar_today_rounded,
                       size: 11,
-                      color: _kMuted,
+                      color: AppColors.textMuted,
                     ),
                     const SizedBox(width: 4),
                     Text(
                       'Registrado: ${DateFormat('dd MMM yyyy').format(med.fechaRegistro)}',
-                      style: const TextStyle(fontSize: 12, color: _kMuted),
+                      style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
                     ),
                   ],
                 ),
@@ -469,7 +462,7 @@ class _MedicamentoTile extends StatelessWidget {
           ),
 
           IconButton(
-            icon: const Icon(Icons.edit_outlined, size: 19, color: _kMuted),
+            icon: const Icon(Icons.edit_outlined, size: 19, color: AppColors.textMuted),
             onPressed: onEdit,
             padding: const EdgeInsets.all(8),
             tooltip: 'Editar',
@@ -479,7 +472,7 @@ class _MedicamentoTile extends StatelessWidget {
             icon: const Icon(
               Icons.delete_outline_rounded,
               size: 20,
-              color: _kMuted,
+              color: AppColors.textMuted,
             ),
             onPressed: onDelete,
             padding: const EdgeInsets.all(12),
@@ -506,7 +499,7 @@ class _MedicamentoAvatar extends StatelessWidget {
         clipBehavior: Clip.none,
         children: [
           ClipRRect(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(AppRadius.md),
             child: hasImage
                 ? Image.file(
                     File(imagenUrl!),
@@ -524,7 +517,7 @@ class _MedicamentoAvatar extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.all(3),
               decoration: BoxDecoration(
-                color: _kAccent,
+                color: AppColors.accent,
                 borderRadius: BorderRadius.circular(5),
                 border: Border.all(color: Colors.white, width: 1.5),
               ),
@@ -547,12 +540,12 @@ class _MedicamentoAvatar extends StatelessWidget {
       width: 52,
       height: 52,
       decoration: BoxDecoration(
-        color: const Color(0xFF2E7D32).withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(10),
+        color: AppColors.accent.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(AppRadius.md),
       ),
       child: const Icon(
         Icons.medication_outlined,
-        color: Color(0xFF2E7D32),
+        color: AppColors.accent,
         size: 26,
       ),
     );
@@ -569,9 +562,9 @@ class _Sheet extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 0, 16, 24),
       decoration: BoxDecoration(
-        color: _kSurface,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: _kBorder),
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(AppRadius.xxl),
+        border: Border.all(color: AppColors.border),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -581,7 +574,7 @@ class _Sheet extends StatelessWidget {
             width: 36,
             height: 4,
             decoration: BoxDecoration(
-              color: _kBorder,
+              color: AppColors.border,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -613,7 +606,7 @@ class _SheetTile extends StatelessWidget {
         height: 36,
         decoration: BoxDecoration(
           color: color.withValues(alpha: 0.1),
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(AppRadius.md),
         ),
         child: Icon(icon, color: color, size: 18),
       ),
@@ -622,7 +615,7 @@ class _SheetTile extends StatelessWidget {
         style: const TextStyle(
           fontWeight: FontWeight.w600,
           fontSize: 15,
-          color: _kPrimary,
+          color: AppColors.textPrimary,
         ),
       ),
       onTap: onTap,

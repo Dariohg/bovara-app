@@ -11,35 +11,28 @@ import '../../../../core/services/app_logger.dart';
 import '../../../../core/utils/form_validators.dart';
 import '../../../../core/utils/snackbar_utils.dart';
 import '../../../../core/services/notification_service.dart';
-
-// ─── Tokens ──────────────────────────────────────────────────────────────────
-const _kBg = Color(0xFFF8F9FA);
-const _kSurface = Colors.white;
-const _kBorder = Color(0xFFE8ECEF);
-const _kPrimary = Color(0xFF111827);
-const _kSec = Color(0xFF6B7280);
-const _kAccent = Color(0xFF2E7D32);
+import '../../../../core/theme/app_theme.dart';
 
 InputDecoration _field(String label, {Widget? prefix, String? hint}) =>
     InputDecoration(
       labelText: label,
       hintText: hint,
       prefixIcon: prefix,
-      labelStyle: const TextStyle(color: _kSec, fontSize: 14),
+      labelStyle: const TextStyle(color: AppColors.textTertiary, fontSize: 14),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: _kBorder),
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        borderSide: const BorderSide(color: AppColors.border),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: _kBorder),
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        borderSide: const BorderSide(color: AppColors.border),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: _kAccent, width: 1.5),
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        borderSide: const BorderSide(color: AppColors.accent, width: 1.5),
       ),
       filled: true,
-      fillColor: _kSurface,
+      fillColor: AppColors.surface,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
     );
 
@@ -51,9 +44,9 @@ class _FormGroup extends StatelessWidget {
     width: double.infinity,
     padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(
-      color: _kSurface,
-      borderRadius: BorderRadius.circular(16),
-      border: Border.all(color: _kBorder),
+      color: AppColors.surface,
+      borderRadius: BorderRadius.circular(AppRadius.xl),
+      border: Border.all(color: AppColors.border),
       boxShadow: [
         BoxShadow(
           color: Colors.black.withValues(alpha: 0.03),
@@ -75,7 +68,7 @@ class _SectionLabel extends StatelessWidget {
     style: const TextStyle(
       fontSize: 16,
       fontWeight: FontWeight.w700,
-      color: _kPrimary,
+      color: AppColors.textPrimary,
       letterSpacing: -0.3,
     ),
   );
@@ -107,10 +100,10 @@ class _TipoChip extends StatelessWidget {
         decoration: BoxDecoration(
           color: selected
               ? color.withValues(alpha: 0.1)
-              : const Color(0xFFF9FAFB),
-          borderRadius: BorderRadius.circular(10),
+              : AppColors.surface,
+          borderRadius: BorderRadius.circular(AppRadius.md),
           border: Border.all(
-            color: selected ? color.withValues(alpha: 0.5) : _kBorder,
+            color: selected ? color.withValues(alpha: 0.5) : AppColors.border,
             width: selected ? 1.5 : 1,
           ),
         ),
@@ -119,7 +112,7 @@ class _TipoChip extends StatelessWidget {
           style: TextStyle(
             fontSize: 13,
             fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-            color: selected ? color : _kSec,
+            color: selected ? color : AppColors.textTertiary,
           ),
         ),
       ),
@@ -159,10 +152,10 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
     'Tratamiento',
   ];
   static const _tipoColors = {
-    'Vacuna': Color(0xFF1565C0),
-    'Desparasitación': Color(0xFF6A1B9A),
-    'Vitamina': Color(0xFFE65100),
-    'Tratamiento': Color(0xFFB91C1C),
+    'Vacuna': AppColors.saludVacuna,
+    'Desparasitación': AppColors.saludDesparasitacion,
+    'Vitamina': AppColors.saludVitamina,
+    'Tratamiento': AppColors.saludTratamiento,
   };
 
   @override
@@ -210,9 +203,9 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _kBg,
+      backgroundColor: AppColors.bg,
       appBar: AppBar(
-        backgroundColor: _kBg,
+        backgroundColor: AppColors.bg,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
@@ -221,16 +214,16 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w700,
-            color: _kPrimary,
+            color: AppColors.textPrimary,
           ),
         ),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: _kPrimary),
+          icon: const Icon(Icons.arrow_back_rounded, color: AppColors.textPrimary),
           onPressed: () => context.pop(),
         ),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
-          child: Container(height: 1, color: _kBorder),
+          child: Container(height: 1, color: AppColors.border),
         ),
       ),
       body: SingleChildScrollView(
@@ -251,7 +244,7 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                       (t) => _TipoChip(
                         label: t,
                         selected: _tipo == t,
-                        color: _tipoColors[t] ?? _kAccent,
+                        color: _tipoColors[t] ?? AppColors.accent,
                         onTap: () => setState(() => _tipo = t),
                       ),
                     )
@@ -277,7 +270,7 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                             });
                           }
                         },
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(AppRadius.md),
                         child: Container(
                           padding: const EdgeInsets.symmetric(vertical: 16),
                           child: const Row(
@@ -285,14 +278,14 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                             children: [
                               Icon(
                                 Icons.medication_outlined,
-                                color: _kSec,
+                                color: AppColors.textTertiary,
                                 size: 20,
                               ),
                               SizedBox(width: 8),
                               Text(
                                 'Seleccionar medicamento',
                                 style: TextStyle(
-                                  color: _kSec,
+                                  color: AppColors.textTertiary,
                                   fontSize: 14,
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -309,12 +302,12 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                             width: 36,
                             height: 36,
                             decoration: BoxDecoration(
-                              color: _kAccent.withValues(alpha: 0.1),
-                              borderRadius: BorderRadius.circular(10),
+                              color: AppColors.accent.withValues(alpha: 0.1),
+                              borderRadius: BorderRadius.circular(AppRadius.md),
                             ),
                             child: const Icon(
                               Icons.medication_outlined,
-                              color: _kAccent,
+                              color: AppColors.accent,
                               size: 18,
                             ),
                           ),
@@ -325,7 +318,7 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                               style: const TextStyle(
                                 fontWeight: FontWeight.w600,
                                 fontSize: 15,
-                                color: _kPrimary,
+                                color: AppColors.textPrimary,
                               ),
                             ),
                           ),
@@ -343,7 +336,7 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                               }
                             },
                             style: TextButton.styleFrom(
-                              foregroundColor: _kAccent,
+                              foregroundColor: AppColors.accent,
                               padding: EdgeInsets.zero,
                             ),
                             child: const Text('Cambiar'),
@@ -372,7 +365,7 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                         prefix: const Icon(
                           Icons.science_outlined,
                           size: 18,
-                          color: _kSec,
+                          color: AppColors.textTertiary,
                         ),
                         hint: 'Ej. 5',
                       ).copyWith(suffixText: 'ml'),
@@ -393,14 +386,14 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                               );
                               if (d != null) setState(() => _fecha = d);
                             },
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
                             child: InputDecorator(
                               decoration: _field(
                                 'Fecha de aplicación',
                                 prefix: const Icon(
                                   Icons.calendar_today_rounded,
                                   size: 18,
-                                  color: _kSec,
+                                  color: AppColors.textTertiary,
                                 ),
                               ),
                               child: Row(
@@ -412,13 +405,13 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                                       overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
                                         fontSize: 14,
-                                        color: _kPrimary,
+                                        color: AppColors.textPrimary,
                                       ),
                                     ),
                                   ),
                                   const Icon(
                                     Icons.arrow_drop_down_rounded,
-                                    color: _kSec,
+                                    color: AppColors.textTertiary,
                                   ),
                                 ],
                               ),
@@ -446,14 +439,14 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                               );
                               if (d != null) setState(() => _proximaDosis = d);
                             },
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
                             child: InputDecorator(
                               decoration: _field(
                                 'Próxima dosis',
                                 prefix: const Icon(
                                   Icons.alarm_add_rounded,
                                   size: 18,
-                                  color: _kSec,
+                                  color: AppColors.textTertiary,
                                 ),
                               ),
                               child: Row(
@@ -470,14 +463,14 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                                       style: TextStyle(
                                         fontSize: 13,
                                         color: _proximaDosis != null
-                                            ? _kPrimary
-                                            : _kSec,
+                                            ? AppColors.textPrimary
+                                            : AppColors.textTertiary,
                                       ),
                                     ),
                                   ),
                                   const Icon(
                                     Icons.arrow_drop_down_rounded,
-                                    color: _kSec,
+                                    color: AppColors.textTertiary,
                                   ),
                                 ],
                               ),
@@ -512,7 +505,7 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                           icon: const Icon(Icons.clear_rounded, size: 16),
                           label: const Text('Quitar recordatorio'),
                           style: TextButton.styleFrom(
-                            foregroundColor: _kSec,
+                            foregroundColor: AppColors.textTertiary,
                             padding: const EdgeInsets.only(top: 4),
                             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                           ),
@@ -534,7 +527,7 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                     prefix: const Icon(
                       Icons.note_alt_outlined,
                       size: 18,
-                      color: _kSec,
+                      color: AppColors.textTertiary,
                     ),
                   ),
                   maxLines: 3,
@@ -565,14 +558,14 @@ class _AddHealthEventScreenState extends ConsumerState<AddHealthEventScreen>
                     height: 56,
                     decoration: BoxDecoration(
                       color: _isLoading
-                          ? _kAccent.withValues(alpha: 0.5)
-                          : _kAccent,
-                      borderRadius: BorderRadius.circular(14),
+                          ? AppColors.accent.withValues(alpha: 0.5)
+                          : AppColors.accent,
+                      borderRadius: BorderRadius.circular(AppRadius.lg),
                       boxShadow: _isLoading
                           ? []
                           : [
                               BoxShadow(
-                                color: _kAccent.withValues(alpha: 0.3),
+                                color: AppColors.accent.withValues(alpha: 0.3),
                                 blurRadius: 12,
                                 offset: const Offset(0, 4),
                               ),

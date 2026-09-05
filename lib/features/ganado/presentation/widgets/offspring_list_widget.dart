@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/database/app_database.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../domain/ganado_extensions.dart';
 
 class OffspringListWidget extends StatelessWidget {
@@ -50,7 +51,7 @@ class OffspringListWidget extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF111827),
+                color: AppColors.textPrimary,
                 letterSpacing: -0.3,
               ),
             ),
@@ -60,7 +61,7 @@ class OffspringListWidget extends StatelessWidget {
                 icon: const Icon(Icons.add_rounded, size: 16),
                 label: const Text('Agregar'),
                 style: TextButton.styleFrom(
-                  foregroundColor: const Color(0xFF2E7D32),
+                  foregroundColor: AppColors.accent,
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
@@ -75,10 +76,10 @@ class OffspringListWidget extends StatelessWidget {
                   width: double.infinity,
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF7B1FA2).withValues(alpha: 0.06),
-                    borderRadius: BorderRadius.circular(12),
+                    color: AppColors.tipoVaca.withValues(alpha: 0.06),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                     border: Border.all(
-                      color: const Color(0xFF7B1FA2).withValues(alpha: 0.2),
+                      color: AppColors.tipoVaca.withValues(alpha: 0.2),
                     ),
                   ),
                   child: Column(
@@ -86,7 +87,7 @@ class OffspringListWidget extends StatelessWidget {
                       const Text(
                         'Esta becerra aún no es madre.',
                         style: TextStyle(
-                          color: Color(0xFF7B1FA2),
+                          color: AppColors.tipoVaca,
                           fontWeight: FontWeight.w600,
                           fontSize: 13,
                         ),
@@ -101,8 +102,8 @@ class OffspringListWidget extends StatelessWidget {
                             vertical: 10,
                           ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF7B1FA2),
-                            borderRadius: BorderRadius.circular(10),
+                            color: AppColors.tipoVaca,
+                            borderRadius: BorderRadius.circular(AppRadius.md),
                           ),
                           child: const Row(
                             mainAxisSize: MainAxisSize.min,
@@ -130,7 +131,7 @@ class OffspringListWidget extends StatelessWidget {
                         'Al registrarla, pasará a ser Vaca automáticamente',
                         style: TextStyle(
                           fontSize: 11,
-                          color: Color(0xFF6B7280),
+                          color: AppColors.textTertiary,
                         ),
                         textAlign: TextAlign.center,
                       ),
@@ -142,12 +143,12 @@ class OffspringListWidget extends StatelessWidget {
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE8ECEF)),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
+                    border: Border.all(color: AppColors.border),
                   ),
                   child: const Text(
                     'No hay crías registradas.',
-                    style: TextStyle(color: Color(0xFF9CA3AF), fontSize: 13),
+                    style: TextStyle(color: AppColors.textMuted, fontSize: 13),
                     textAlign: TextAlign.center,
                   ),
                 )
@@ -170,7 +171,7 @@ class OffspringListWidget extends StatelessWidget {
 
                 return InkWell(
                   onTap: () => context.push(Routes.buildGanadoDetail(cria.id)),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   child: Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 12,
@@ -178,8 +179,8 @@ class OffspringListWidget extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0xFFE8ECEF)),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
+                      border: Border.all(color: AppColors.border),
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withValues(alpha: 0.04),
@@ -216,13 +217,13 @@ class OffspringListWidget extends StatelessWidget {
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w600,
                                   fontSize: 14,
-                                  color: Color(0xFF111827),
+                                  color: AppColors.textPrimary,
                                 ),
                               ),
                               Text(
                                 cria.areteConHash,
                                 style: const TextStyle(
-                                  color: Color(0xFF6B7280),
+                                  color: AppColors.textTertiary,
                                   fontSize: 12,
                                 ),
                               ),
@@ -247,7 +248,7 @@ class OffspringListWidget extends StatelessWidget {
                               ).format(cria.fechaNacimiento!),
                               style: const TextStyle(
                                 fontSize: 11,
-                                color: Color(0xFF2E7D32),
+                                color: AppColors.accent,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -255,7 +256,7 @@ class OffspringListWidget extends StatelessWidget {
                         const SizedBox(width: 8),
                         const Icon(
                           Icons.chevron_right_rounded,
-                          color: Color(0xFFD1D5DB),
+                          color: AppColors.textDisabled,
                           size: 20,
                         ),
                       ],
@@ -277,10 +278,10 @@ class _AvatarFallback extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ColoredBox(
-      color: const Color(0xFFF3F4F6),
+      color: AppColors.surfaceSub,
       child: Icon(
         sexo == 'macho' ? Icons.male_rounded : Icons.female_rounded,
-        color: const Color(0xFF9CA3AF),
+        color: AppColors.textMuted,
         size: 22,
       ),
     );

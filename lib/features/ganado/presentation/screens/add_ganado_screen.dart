@@ -9,6 +9,7 @@ import '../providers/add_ganado_provider.dart';
 import '../widgets/image_picker_field.dart';
 import '../widgets/add_ganado_basic_fields.dart';
 import '../widgets/add_ganado_parent_fields.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/snackbar_utils.dart';
 
 class AddGanadoScreen extends ConsumerStatefulWidget {
@@ -72,27 +73,27 @@ class _AddGanadoScreenState extends ConsumerState<AddGanadoScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xxl)),
         backgroundColor: Colors.white,
         title: const Text(
           '¿Descartar cambios?',
           style: TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.w700,
-            color: Color(0xFF111827),
+            color: AppColors.textPrimary,
             letterSpacing: -0.3,
           ),
         ),
         content: const Text(
           'Los datos ingresados se perderán si sales ahora.',
-          style: TextStyle(fontSize: 14, color: Color(0xFF6B7280)),
+          style: TextStyle(fontSize: 14, color: AppColors.textTertiary),
         ),
         actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
             style: TextButton.styleFrom(
-              foregroundColor: const Color(0xFF6B7280),
+              foregroundColor: AppColors.textTertiary,
             ),
             child: const Text(
               'Seguir editando',
@@ -102,7 +103,7 @@ class _AddGanadoScreenState extends ConsumerState<AddGanadoScreen> {
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: TextButton.styleFrom(
-              foregroundColor: const Color(0xFFB91C1C),
+              foregroundColor: AppColors.danger,
             ),
             child: const Text(
               'Descartar',
@@ -138,21 +139,21 @@ class _AddGanadoScreenState extends ConsumerState<AddGanadoScreen> {
         _handleClose();
       },
       child: Scaffold(
-        backgroundColor: const Color(0xFFF8F9FA),
+        backgroundColor: AppColors.bg,
         appBar: AppBar(
           title: const Text(
             'Registrar Animal',
             style: TextStyle(
               fontWeight: FontWeight.w700,
               fontSize: 18,
-              color: Color(0xFF111827),
+              color: AppColors.textPrimary,
               letterSpacing: -0.3,
             ),
           ),
           elevation: 0,
-          backgroundColor: const Color(0xFFF8F9FA),
+          backgroundColor: AppColors.bg,
           surfaceTintColor: Colors.transparent,
-          foregroundColor: const Color(0xFF111827),
+          foregroundColor: AppColors.textPrimary,
           leading: IconButton(
             icon: const Icon(Icons.close_rounded),
             onPressed: _handleClose,
@@ -166,7 +167,7 @@ class _AddGanadoScreenState extends ConsumerState<AddGanadoScreen> {
                     width: 18,
                     height: 18,
                     child: CircularProgressIndicator(
-                      color: Color(0xFF2E7D32),
+                      color: AppColors.accent,
                       strokeWidth: 2,
                     ),
                   ),
@@ -178,8 +179,8 @@ class _AddGanadoScreenState extends ConsumerState<AddGanadoScreen> {
                 child: TextButton(
                   onPressed: state.canSave ? _handleSave : null,
                   style: TextButton.styleFrom(
-                    foregroundColor: const Color(0xFF2E7D32),
-                    disabledForegroundColor: const Color(0xFFD1D5DB),
+                    foregroundColor: AppColors.accent,
+                    disabledForegroundColor: AppColors.textDisabled,
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                   ),
                   child: const Text(
@@ -304,9 +305,9 @@ class _SaveButtonState extends State<_SaveButton>
           height: 56,
           decoration: BoxDecoration(
             color: widget.enabled
-                ? const Color(0xFF2E7D32)
-                : const Color(0xFFE8ECEF),
-            borderRadius: BorderRadius.circular(16),
+                ? AppColors.accent
+                : AppColors.border,
+            borderRadius: BorderRadius.circular(AppRadius.xl),
           ),
           alignment: Alignment.center,
           child: widget.isLoading
@@ -325,7 +326,7 @@ class _SaveButtonState extends State<_SaveButton>
                     fontWeight: FontWeight.w700,
                     color: widget.enabled
                         ? Colors.white
-                        : const Color(0xFF9CA3AF),
+                        : AppColors.textMuted,
                     letterSpacing: -0.2,
                   ),
                 ),

@@ -8,27 +8,19 @@ import '../providers/reproduccion_provider.dart';
 import '../../../../core/services/app_logger.dart';
 import '../../../../core/utils/snackbar_utils.dart';
 import '../../../../core/services/notification_service.dart';
-
-// ─── Tokens ──────────────────────────────────────────────────────────────────
-const _kBg      = Color(0xFFF8F9FA);
-const _kSurface = Colors.white;
-const _kBorder  = Color(0xFFE8ECEF);
-const _kPrimary = Color(0xFF111827);
-const _kSec     = Color(0xFF6B7280);
-const _kAccent  = Color(0xFF2E7D32);
-const _kPurple  = Color(0xFF7B1FA2);
+import '../../../../core/theme/app_theme.dart';
 
 InputDecoration _field(String label, {Widget? prefix, String? hint}) =>
     InputDecoration(
       labelText: label,
       hintText: hint,
       prefixIcon: prefix,
-      labelStyle: const TextStyle(color: _kSec, fontSize: 14),
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: _kBorder)),
-      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: _kBorder)),
-      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: _kAccent, width: 1.5)),
+      labelStyle: const TextStyle(color: AppColors.textTertiary, fontSize: 14),
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.md), borderSide: const BorderSide(color: AppColors.border)),
+      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.md), borderSide: const BorderSide(color: AppColors.border)),
+      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.md), borderSide: const BorderSide(color: AppColors.accent, width: 1.5)),
       filled: true,
-      fillColor: _kSurface,
+      fillColor: AppColors.surface,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
     );
 
@@ -40,9 +32,9 @@ class _FormGroup extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: _kSurface,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: _kBorder),
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(AppRadius.xl),
+          border: Border.all(color: AppColors.border),
           boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.03), blurRadius: 8, offset: const Offset(0, 2))],
         ),
         child: child,
@@ -55,7 +47,7 @@ class _SectionLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(
         text,
-        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: _kPrimary, letterSpacing: -0.3),
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.textPrimary, letterSpacing: -0.3),
       );
 }
 
@@ -87,12 +79,12 @@ class _AddReproduccionEventScreenState extends ConsumerState<AddReproduccionEven
 
   // Colores por tipo para los chips
   static const _tipoColors = {
-    'celo':        Color(0xFFAD1457),
-    'monta':       Color(0xFF6A1B9A),
-    'inseminacion': Color(0xFF6A1B9A),
-    'palpacion':   Color(0xFF1565C0),
-    'parto':       Color(0xFF2E7D32),
-    'aborto':      Color(0xFFB91C1C),
+    'celo':        AppColors.tipoBecerra,
+    'monta':       AppColors.saludDesparasitacion,
+    'inseminacion': AppColors.saludDesparasitacion,
+    'palpacion':   AppColors.saludVacuna,
+    'parto':       AppColors.accent,
+    'aborto':      AppColors.danger,
   };
 
   static const _tipoLabels = {
@@ -131,21 +123,21 @@ class _AddReproduccionEventScreenState extends ConsumerState<AddReproduccionEven
     final showResultado = ['monta', 'inseminacion', 'palpacion'].contains(_tipoEvento);
 
     return Scaffold(
-      backgroundColor: _kBg,
+      backgroundColor: AppColors.bg,
       appBar: AppBar(
-        backgroundColor: _kBg,
+        backgroundColor: AppColors.bg,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
         title: const Text('Registro Reproductivo',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: _kPrimary)),
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: _kPrimary),
+          icon: const Icon(Icons.arrow_back_rounded, color: AppColors.textPrimary),
           onPressed: () => context.pop(),
         ),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
-          child: Container(height: 1, color: _kBorder),
+          child: Container(height: 1, color: AppColors.border),
         ),
       ),
       body: SingleChildScrollView(
@@ -165,7 +157,7 @@ class _AddReproduccionEventScreenState extends ConsumerState<AddReproduccionEven
                   runSpacing: 8,
                   children: _tipos.map((t) {
                     final selected = _tipoEvento == t;
-                    final color    = _tipoColors[t] ?? _kSec;
+                    final color    = _tipoColors[t] ?? AppColors.textTertiary;
                     return GestureDetector(
                       onTap: () {
                         HapticFeedback.selectionClick();
@@ -185,10 +177,10 @@ class _AddReproduccionEventScreenState extends ConsumerState<AddReproduccionEven
                         duration: const Duration(milliseconds: 180),
                         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                         decoration: BoxDecoration(
-                          color: selected ? color.withValues(alpha: 0.1) : const Color(0xFFF9FAFB),
-                          borderRadius: BorderRadius.circular(10),
+                          color: selected ? color.withValues(alpha: 0.1) : AppColors.surface,
+                          borderRadius: BorderRadius.circular(AppRadius.md),
                           border: Border.all(
-                            color: selected ? color.withValues(alpha: 0.5) : _kBorder,
+                            color: selected ? color.withValues(alpha: 0.5) : AppColors.border,
                             width: selected ? 1.5 : 1,
                           ),
                         ),
@@ -197,7 +189,7 @@ class _AddReproduccionEventScreenState extends ConsumerState<AddReproduccionEven
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                            color: selected ? color : _kSec,
+                            color: selected ? color : AppColors.textTertiary,
                           ),
                         ),
                       ),
@@ -226,16 +218,16 @@ class _AddReproduccionEventScreenState extends ConsumerState<AddReproduccionEven
                           _calcularFechaParto();
                         }
                       },
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                       child: InputDecorator(
                         decoration: _field('Fecha del Evento',
-                            prefix: const Icon(Icons.calendar_today_rounded, size: 18, color: _kSec)),
+                            prefix: const Icon(Icons.calendar_today_rounded, size: 18, color: AppColors.textTertiary)),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(DateFormat('dd/MM/yyyy').format(_fechaEvento),
-                                style: const TextStyle(fontSize: 14, color: _kPrimary)),
-                            const Icon(Icons.arrow_drop_down_rounded, color: _kSec),
+                                style: const TextStyle(fontSize: 14, color: AppColors.textPrimary)),
+                            const Icon(Icons.arrow_drop_down_rounded, color: AppColors.textTertiary),
                           ],
                         ),
                       ),
@@ -246,7 +238,7 @@ class _AddReproduccionEventScreenState extends ConsumerState<AddReproduccionEven
                       DropdownButtonFormField<String>(
                         initialValue: _resultado,
                         decoration: _field('Diagnóstico / Resultado',
-                            prefix: const Icon(Icons.assignment_turned_in_outlined, size: 18, color: _kSec)),
+                            prefix: const Icon(Icons.assignment_turned_in_outlined, size: 18, color: AppColors.textTertiary)),
                         items: _resultados.map((r) => DropdownMenuItem(
                           value: r,
                           child: Text(r[0].toUpperCase() + r.substring(1)),
@@ -265,31 +257,31 @@ class _AddReproduccionEventScreenState extends ConsumerState<AddReproduccionEven
                   width: double.infinity,
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: _kPurple.withValues(alpha: 0.06),
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: _kPurple.withValues(alpha: 0.25)),
+                    color: AppColors.tipoVaca.withValues(alpha: 0.06),
+                    borderRadius: BorderRadius.circular(AppRadius.lg),
+                    border: Border.all(color: AppColors.tipoVaca.withValues(alpha: 0.25)),
                   ),
                   child: Row(
                     children: [
                       Container(
                         width: 36, height: 36,
                         decoration: BoxDecoration(
-                          color: _kPurple.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(10),
+                          color: AppColors.tipoVaca.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(AppRadius.md),
                         ),
-                        child: const Icon(Icons.baby_changing_station_rounded, color: _kPurple, size: 18),
+                        child: const Icon(Icons.baby_changing_station_rounded, color: AppColors.tipoVaca, size: 18),
                       ),
                       const SizedBox(width: 12),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const Text('Parto Estimado (~283 días)',
-                              style: TextStyle(color: _kPurple, fontSize: 12, fontWeight: FontWeight.w500)),
+                              style: TextStyle(color: AppColors.tipoVaca, fontSize: 12, fontWeight: FontWeight.w500)),
                           const SizedBox(height: 2),
                           Text(
                             DateFormat('dd/MM/yyyy').format(_fechaProbableParto!),
                             style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16,
-                                color: _kPurple, letterSpacing: -0.3),
+                                color: AppColors.tipoVaca, letterSpacing: -0.3),
                           ),
                         ],
                       ),
@@ -307,7 +299,7 @@ class _AddReproduccionEventScreenState extends ConsumerState<AddReproduccionEven
                   controller: _observacionesCtrl,
                   maxLines: 3,
                   decoration: _field('Notas adicionales',
-                      prefix: const Icon(Icons.note_alt_outlined, size: 18, color: _kSec)),
+                      prefix: const Icon(Icons.note_alt_outlined, size: 18, color: AppColors.textTertiary)),
                 ),
               ),
               const SizedBox(height: 32),
@@ -331,10 +323,10 @@ class _AddReproduccionEventScreenState extends ConsumerState<AddReproduccionEven
                   child: Container(
                     width: double.infinity, height: 56,
                     decoration: BoxDecoration(
-                      color: _isLoading ? _kAccent.withValues(alpha: 0.5) : _kAccent,
-                      borderRadius: BorderRadius.circular(14),
+                      color: _isLoading ? AppColors.accent.withValues(alpha: 0.5) : AppColors.accent,
+                      borderRadius: BorderRadius.circular(AppRadius.lg),
                       boxShadow: _isLoading ? [] : [
-                        BoxShadow(color: _kAccent.withValues(alpha: 0.3), blurRadius: 12, offset: const Offset(0, 4))
+                        BoxShadow(color: AppColors.accent.withValues(alpha: 0.3), blurRadius: 12, offset: const Offset(0, 4))
                       ],
                     ),
                     child: _isLoading
