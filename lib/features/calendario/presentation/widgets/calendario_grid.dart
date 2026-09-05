@@ -49,7 +49,7 @@ class CalendarioGrid extends StatelessWidget {
         children: [
           // Header dias de la semana
           _WeekdayHeader(),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.s8),
           // Grid de dias
           GridView.builder(
             shrinkWrap: true,

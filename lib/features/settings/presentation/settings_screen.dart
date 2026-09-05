@@ -105,7 +105,7 @@ class SettingsScreen extends ConsumerWidget {
             ],
           ),
 
-          const SizedBox(height: 24),
+          const SizedBox(height: AppSpacing.s24),
 
           // ── Transferir datos ─────────────────────────────────────────────────
           const _SectionHeader(title: 'Transferir datos'),
@@ -140,7 +140,7 @@ class SettingsScreen extends ConsumerWidget {
             ],
           ),
 
-          const SizedBox(height: 24),
+          const SizedBox(height: AppSpacing.s24),
 
           // ── Migración ────────────────────────────────────────────────────────
           const _SectionHeader(title: 'Migración'),
@@ -156,7 +156,7 @@ class SettingsScreen extends ConsumerWidget {
             ],
           ),
 
-          const SizedBox(height: 24),
+          const SizedBox(height: AppSpacing.s24),
 
           // ── Acerca de ──────────────────────────────────────────────────────
           const _SectionHeader(title: 'Acerca de'),
@@ -232,7 +232,7 @@ class SettingsScreen extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             LinearProgressIndicator(color: AppColors.accent),
-            SizedBox(height: 20),
+            SizedBox(height: AppSpacing.s20),
             Text('Generando reporte del hato...', textAlign: TextAlign.center),
           ],
         ),
@@ -337,7 +337,7 @@ class SettingsScreen extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             LinearProgressIndicator(color: AppColors.accent),
-            SizedBox(height: 20),
+            SizedBox(height: AppSpacing.s20),
             Text('Generando reporte de trazabilidad...',
                 textAlign: TextAlign.center),
           ],

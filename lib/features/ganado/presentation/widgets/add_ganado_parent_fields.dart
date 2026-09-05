@@ -56,7 +56,7 @@ class AddGanadoParentFields extends StatelessWidget {
                   if (result != null) notifier.selectMadre(result.animal);
                 },
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               _AnimalPickerField(
                 label: 'Padre',
                 icon: Icons.male_rounded,
@@ -72,7 +72,7 @@ class AddGanadoParentFields extends StatelessWidget {
                   if (result != null) notifier.selectPadre(result.animal);
                 },
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               Row(
                 children: [
                   Expanded(
@@ -100,7 +100,7 @@ class AddGanadoParentFields extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               TextFormField(
                 controller: padreNombreCtrl,
                 onChanged: notifier.updatePadreNombreExterno,
@@ -397,7 +397,7 @@ class _AnimalPickerSheetState extends State<_AnimalPickerSheet> {
         mainAxisSize: MainAxisSize.min,
         children: [
           // Handle
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.s12),
           Container(
             width: 36,
             height: 4,
@@ -406,7 +406,7 @@ class _AnimalPickerSheetState extends State<_AnimalPickerSheet> {
               borderRadius: BorderRadius.circular(2),
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.s16),
 
           // Título + cierre
           Padding(
@@ -473,7 +473,7 @@ class _AnimalPickerSheetState extends State<_AnimalPickerSheet> {
               ),
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.s8),
 
           // Lista
           ConstrainedBox(
@@ -494,7 +494,7 @@ class _AnimalPickerSheetState extends State<_AnimalPickerSheet> {
                   onTap: () =>
                       Navigator.of(context).pop(const _PickerResult(null)),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: AppSpacing.s4),
 
                 if (_filtered.isEmpty)
                   const Padding(
@@ -531,7 +531,7 @@ class _AnimalPickerSheetState extends State<_AnimalPickerSheet> {
                     );
                   }),
 
-                const SizedBox(height: 8),
+                const SizedBox(height: AppSpacing.s8),
               ],
             ),
           ),
@@ -592,7 +592,7 @@ class _SheetItem extends StatelessWidget {
               ),
               child: Icon(icon, size: 18, color: iconColor),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppSpacing.s12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

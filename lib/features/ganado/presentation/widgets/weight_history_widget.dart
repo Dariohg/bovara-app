@@ -305,7 +305,7 @@ class _WeightHistoryWidgetState extends ConsumerState<WeightHistoryWidget> {
                     );
                   },
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.s16),
                 InkWell(
                   onTap: () async {
                     final d = await showDatePicker(
@@ -330,7 +330,7 @@ class _WeightHistoryWidgetState extends ConsumerState<WeightHistoryWidget> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.s16),
                 TextField(
                   controller: notaCtrl,
                   decoration: const InputDecoration(

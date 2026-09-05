@@ -22,7 +22,7 @@ import '../../features/finanzas/data/finanzas_tables.dart';
 import '../../features/finanzas/data/finanzas_dao.dart';
 import '../../features/lotes/data/lotes_tables.dart';
 import '../../features/lotes/data/lotes_dao.dart';
-import '../utils/app_logger.dart';
+import '../services/app_logger.dart';
 import '../services/encryption_service.dart';
 
 part 'app_database.g.dart';
@@ -779,12 +779,7 @@ class AppDatabase extends _$AppDatabase {
             }
           }
           } catch (e, st) {
-            AppLogger.error(
-              'AppDatabase.migration.v22',
-              'Lactancia data migration failed',
-              error: e,
-              stackTrace: st,
-            );
+            AppLogger.error(e, st, 'AppDatabase.migration.v22');
             rethrow;
           }
         });
@@ -921,12 +916,7 @@ LazyDatabase _openConnection() {
         },
       );
     } catch (e, st) {
-      AppLogger.error(
-        'AppDatabase._openConnection',
-        'Failed to create database connection',
-        error: e,
-        stackTrace: st,
-      );
+      AppLogger.error(e, st, 'AppDatabase._openConnection');
       rethrow;
     }
   });
@@ -946,7 +936,7 @@ Future<void> _migrateToEncryptedIfNeeded(String dbPath, String hexKey) async {
 
   // DB is unencrypted — export to an encrypted copy via SQLCipher
   final encPath = '$dbPath.enc';
-  AppLogger.info('AppDatabase', 'Migrating unencrypted DB to SQLCipher…');
+  AppLogger.info('Migrating unencrypted DB to SQLCipher…', 'AppDatabase');
 
   final db = sql.sqlite3.open(dbPath);
   try {
@@ -965,7 +955,7 @@ Future<void> _migrateToEncryptedIfNeeded(String dbPath, String hexKey) async {
       if (await f.exists()) await f.delete();
     } catch (_) {}
   }
-  AppLogger.info('AppDatabase', 'SQLCipher migration complete.');
+  AppLogger.info('SQLCipher migration complete.', 'AppDatabase');
 }
 
 class AppDatabaseController extends StateNotifier<AppDatabase> {

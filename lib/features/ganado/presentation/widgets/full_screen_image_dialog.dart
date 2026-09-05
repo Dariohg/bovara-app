@@ -52,7 +52,7 @@ class FullScreenImageDialog extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const Icon(Icons.calendar_today, color: Colors.white, size: 14),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AppSpacing.s8),
                     Text(
                       DateFormat('dd MMM yyyy, hh:mm a').format(date!),
                       style: const TextStyle(color: Colors.white, fontSize: 14),
@@ -97,7 +97,7 @@ class FullScreenImageDialog extends StatelessWidget {
                           fontWeight: FontWeight.bold
                       ),
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: AppSpacing.s4),
                     Text(
                       note!,
                       style: const TextStyle(color: Colors.white, fontSize: 16),

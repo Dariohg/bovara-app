@@ -91,7 +91,7 @@ class _EmptyState extends StatelessWidget {
                 size: 32,
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSpacing.s20),
             const Text(
               'Sin datos reproductivos',
               style: TextStyle(
@@ -100,7 +100,7 @@ class _EmptyState extends StatelessWidget {
                 color: AppColors.textPrimary,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.s8),
             const Text(
               'Registra eventos de reproduccion desde el detalle de cada animal.',
               textAlign: TextAlign.center,
@@ -192,7 +192,7 @@ class _IndicadoresBody extends StatelessWidget {
             ],
           ),
 
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.s20),
 
           // Estado actual section
           const _SectionTitle(title: 'Estado actual', icon: Icons.info_outline_rounded),
@@ -206,7 +206,7 @@ class _IndicadoresBody extends StatelessWidget {
                   color: AppColors.reproServicio,
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: AppSpacing.s8),
               Expanded(
                 child: _MiniStatCard(
                   label: 'Prenadas',
@@ -214,7 +214,7 @@ class _IndicadoresBody extends StatelessWidget {
                   color: AppColors.reproPrenez,
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: AppSpacing.s8),
               Expanded(
                 child: _MiniStatCard(
                   label: 'Serv/concep.',
@@ -227,7 +227,7 @@ class _IndicadoresBody extends StatelessWidget {
             ],
           ),
 
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.s20),
 
           // Proximos partos section
           const _SectionTitle(
@@ -243,7 +243,7 @@ class _IndicadoresBody extends StatelessWidget {
           else
             ...data.proximosPartos.map((p) => _ProximoPartoCard(parto: p)),
 
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.s20),
 
           // Fertilidad por semental section
           const _SectionTitle(
@@ -362,7 +362,7 @@ class _KpiCard extends StatelessWidget {
               color: AppColors.textTertiary,
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSpacing.s4),
           Row(
             crossAxisAlignment: CrossAxisAlignment.baseline,
             textBaseline: TextBaseline.alphabetic,
@@ -385,7 +385,7 @@ class _KpiCard extends StatelessWidget {
                 ),
             ],
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSpacing.s4),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
             decoration: BoxDecoration(
@@ -441,7 +441,7 @@ class _MiniStatCard extends StatelessWidget {
               color: color,
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSpacing.s4),
           Text(
             label,
             textAlign: TextAlign.center,
@@ -557,7 +557,7 @@ class _ProximoPartoCard extends StatelessWidget {
                     color: AppColors.reproParto,
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: AppSpacing.s12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -660,7 +660,7 @@ class _SementalCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: AppSpacing.s12),
                 Expanded(
                   child: Text(
                     semental.nombre,

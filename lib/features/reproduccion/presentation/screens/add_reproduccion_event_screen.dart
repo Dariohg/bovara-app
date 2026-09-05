@@ -151,7 +151,7 @@ class _AddReproduccionEventScreenState extends ConsumerState<AddReproduccionEven
 
               // 1. TIPO DE EVENTO
               const _SectionLabel('Tipo de Evento'),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               _FormGroup(
                 child: Wrap(
                   spacing: 8,
@@ -198,11 +198,11 @@ class _AddReproduccionEventScreenState extends ConsumerState<AddReproduccionEven
                   }).toList(),
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSpacing.s24),
 
               // 2. FECHA Y RESULTADO
               const _SectionLabel('Fecha y Resultado'),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               _FormGroup(
                 child: Column(
                   children: [
@@ -235,7 +235,7 @@ class _AddReproduccionEventScreenState extends ConsumerState<AddReproduccionEven
                     ),
 
                     if (showResultado) ...[
-                      const SizedBox(height: 16),
+                      const SizedBox(height: AppSpacing.s16),
                       DropdownButtonFormField<String>(
                         initialValue: _resultado,
                         decoration: _field('Diagnóstico / Resultado',
@@ -250,7 +250,7 @@ class _AddReproduccionEventScreenState extends ConsumerState<AddReproduccionEven
                   ],
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSpacing.s24),
 
               // 3. PARTO ESTIMADO (calculado)
               if (_fechaProbableParto != null) ...[
@@ -272,7 +272,7 @@ class _AddReproduccionEventScreenState extends ConsumerState<AddReproduccionEven
                         ),
                         child: const Icon(Icons.baby_changing_station_rounded, color: AppColors.tipoVaca, size: 18),
                       ),
-                      const SizedBox(width: 12),
+                      const SizedBox(width: AppSpacing.s12),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -289,12 +289,12 @@ class _AddReproduccionEventScreenState extends ConsumerState<AddReproduccionEven
                     ],
                   ),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: AppSpacing.s24),
               ],
 
               // 4. OBSERVACIONES
               const _SectionLabel('Observaciones'),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               _FormGroup(
                 child: TextFormField(
                   controller: _observacionesCtrl,
@@ -303,7 +303,7 @@ class _AddReproduccionEventScreenState extends ConsumerState<AddReproduccionEven
                       prefix: const Icon(Icons.note_alt_outlined, size: 18, color: AppColors.textTertiary)),
                 ),
               ),
-              const SizedBox(height: 32),
+              const SizedBox(height: AppSpacing.s32),
 
               // BOTÓN GUARDAR
               GestureDetector(
@@ -337,7 +337,7 @@ class _AddReproduccionEventScreenState extends ConsumerState<AddReproduccionEven
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Icon(Icons.check_circle_outline_rounded, color: Colors.white, size: 20),
-                              SizedBox(width: 8),
+                              SizedBox(width: AppSpacing.s8),
                               Text('Guardar Evento',
                                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700,
                                       color: Colors.white, letterSpacing: -0.2)),

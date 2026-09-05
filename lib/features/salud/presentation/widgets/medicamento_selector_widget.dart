@@ -463,7 +463,7 @@ class _MedicamentoSelectorContentState
         child: Row(
           children: [
             avatar,
-            const SizedBox(width: 12),
+            const SizedBox(width: AppSpacing.s12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -533,13 +533,13 @@ class _MedicamentoSelectorContentState
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.s16),
           ],
           _NombreFieldWithValidation(
             controller: _nombreCtrl,
             medicamentosExistentes: lista,
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.s12),
           TextField(
             controller: _descripcionCtrl,
             textCapitalization: TextCapitalization.sentences,
@@ -579,7 +579,7 @@ class _MedicamentoSelectorContentState
               ),
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.s20),
           const Text(
             'Foto (opcional)',
             style: TextStyle(
@@ -588,7 +588,7 @@ class _MedicamentoSelectorContentState
               color: AppColors.textPrimary,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.s8),
           SizedBox(
             height: 150,
             child: ImagePickerField(
@@ -597,7 +597,7 @@ class _MedicamentoSelectorContentState
                   setState(() => _nuevaImagenPath = path),
             ),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: AppSpacing.s24),
           SizedBox(
             width: double.infinity,
             height: 52,
@@ -700,7 +700,7 @@ class _Banner extends StatelessWidget {
       child: Row(
         children: [
           Icon(icon, color: color, size: 16),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSpacing.s8),
           Expanded(
             child: Text(
               text,
@@ -798,7 +798,7 @@ class _NombreFieldWithValidationState
           ),
         ),
         if (!exactMatch && text.length >= 3) ...[
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.s8),
           ..._buildSuggestions(text),
         ],
       ],

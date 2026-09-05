@@ -1,9 +1,6 @@
 import 'package:bovara_multiplatform/core/database/app_database.dart';
 import 'package:bovara_multiplatform/features/calendario/data/calendario_event.dart';
-import 'package:bovara_multiplatform/features/calendario/presentation/providers/calendario_provider.dart';
 import 'package:drift/drift.dart' show Value;
-import 'package:drift/native.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/test_db.dart';

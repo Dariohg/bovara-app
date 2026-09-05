@@ -50,7 +50,7 @@ class ComparisonStatsTable extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.s12),
 
           // Header con nombres de animales
           _buildHeaderRow(),
@@ -108,7 +108,7 @@ class ComparisonStatsTable extends StatelessWidget {
                       shape: BoxShape.circle,
                     ),
                   ),
-                  const SizedBox(width: 4),
+                  const SizedBox(width: AppSpacing.s4),
                   Flexible(
                     child: Text(
                       nombre,

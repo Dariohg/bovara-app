@@ -1,7 +1,5 @@
 import 'package:bovara_multiplatform/core/database/app_database.dart';
 import 'package:bovara_multiplatform/features/comparador/presentation/providers/comparador_providers.dart';
-import 'package:drift/drift.dart' show Value;
-import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'helpers/test_db.dart';
 import 'helpers/test_data.dart';

@@ -225,7 +225,7 @@ class _SectionSpacing extends StatelessWidget {
         const SizedBox(height: 18),
         if (withDivider)
           const Divider(height: 1, thickness: 1, color: AppColors.border),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSpacing.s16),
         child,
       ],
     );
@@ -280,7 +280,7 @@ class _GanadoInfoSection extends ConsumerWidget {
                               ? Colors.orange[800]
                               : Colors.red[800],
                         ),
-                        const SizedBox(width: 8),
+                        const SizedBox(width: AppSpacing.s8),
                         Text(
                           ganado.estado == 'vendido'
                               ? 'DETALLES DE VENTA'
@@ -295,17 +295,17 @@ class _GanadoInfoSection extends ConsumerWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: AppSpacing.s12),
                     Text(
                       'Fecha: ${DateFormat('dd/MM/yyyy').format(evento.fechaEvento)}',
                       style: const TextStyle(fontWeight: FontWeight.w500),
                     ),
                     if (ganado.estado == 'vendido') ...[
-                      const SizedBox(height: 4),
+                      const SizedBox(height: AppSpacing.s4),
                       if (evento.comprador != null &&
                           evento.comprador!.isNotEmpty)
                         Text('Comprador: ${evento.comprador}'),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: AppSpacing.s4),
                       if (evento.precioTotal != null)
                         Text(
                           "Total: \$${NumberFormat.currency(symbol: '', decimalDigits: 2).format(evento.precioTotal)}",
@@ -321,7 +321,7 @@ class _GanadoInfoSection extends ConsumerWidget {
                           ),
                         ),
                     ] else ...[
-                      const SizedBox(height: 4),
+                      const SizedBox(height: AppSpacing.s4),
                       Text(
                         "Causa: ${evento.causaMuerte ?? 'No especificada'}",
                         style: const TextStyle(fontWeight: FontWeight.bold),
@@ -329,7 +329,7 @@ class _GanadoInfoSection extends ConsumerWidget {
                     ],
                     if (evento.observaciones != null &&
                         evento.observaciones!.isNotEmpty) ...[
-                      const SizedBox(height: 8),
+                      const SizedBox(height: AppSpacing.s8),
                       Text(
                         'Nota: ${evento.observaciones}',
                         style: const TextStyle(fontStyle: FontStyle.italic),
@@ -464,7 +464,7 @@ class _ParentescoCompactoItem extends StatelessWidget {
         child: Row(
           children: [
             Icon(icon, size: 16, color: AppColors.textTertiary),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppSpacing.s8),
             Expanded(
               child: Text(
                 '$label: ${animal.areteConHash} $display',
@@ -713,7 +713,7 @@ class _GanadoGallerySectionState extends ConsumerState<_GanadoGallerySection> {
                                     ),
                                   ),
                                 ),
-                                const SizedBox(height: 4),
+                                const SizedBox(height: AppSpacing.s4),
                                 Text(
                                   DateFormat(
                                     'dd/MM/yy',
@@ -958,7 +958,7 @@ class _NotasSectionState extends ConsumerState<_NotasSection> {
               ),
           ],
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSpacing.s8),
         Container(
           decoration: BoxDecoration(
             color: Colors.white,
@@ -1002,7 +1002,7 @@ class _NotasSectionState extends ConsumerState<_NotasSection> {
                         style: TextStyle(color: Colors.grey),
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AppSpacing.s8),
                     ElevatedButton(
                       onPressed: () async {
                         try {

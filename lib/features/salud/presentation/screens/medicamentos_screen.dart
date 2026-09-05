@@ -104,7 +104,7 @@ class _MedicamentosScreenState extends ConsumerState<MedicamentosScreen> {
                       size: 34,
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpacing.s16),
                   Text(
                     query.isEmpty
                         ? 'Sin medicamentos registrados'
@@ -116,7 +116,7 @@ class _MedicamentosScreenState extends ConsumerState<MedicamentosScreen> {
                     ),
                   ),
                   if (query.isEmpty) ...[
-                    const SizedBox(height: 4),
+                    const SizedBox(height: AppSpacing.s4),
                     const Text(
                       'Toca "Agregar" para registrar el primero',
                       style: TextStyle(color: AppColors.textTertiary, fontSize: 13),
@@ -307,7 +307,7 @@ class _MedicamentosScreenState extends ConsumerState<MedicamentosScreen> {
                   border: OutlineInputBorder(),
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               TextField(
                 controller: descripcionCtrl,
                 textCapitalization: TextCapitalization.sentences,
@@ -437,7 +437,7 @@ class _MedicamentoTile extends StatelessWidget {
                       size: 11,
                       color: AppColors.textMuted,
                     ),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: AppSpacing.s4),
                     Text(
                       'Registrado: ${DateFormat('dd MMM yyyy').format(med.fechaRegistro)}',
                       style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
@@ -579,7 +579,7 @@ class _Sheet extends StatelessWidget {
             ),
           ),
           ...children,
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.s8),
         ],
       ),
     );

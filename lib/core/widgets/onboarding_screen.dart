@@ -170,7 +170,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         );
                       }),
                     ),
-                    const SizedBox(height: 32),
+                    const SizedBox(height: AppSpacing.s32),
                     // Botón con degradado
                     Container(
                       width: double.infinity,
@@ -291,7 +291,7 @@ class _OnboardingPageWidget extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.s16),
           // Descripción
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 40),

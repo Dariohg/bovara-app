@@ -152,7 +152,7 @@ class RegisterExitScreen extends ConsumerWidget {
           children: [
             // 1. TIPO DE EVENTO
             const _SectionLabel('Motivo de la Salida'),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpacing.s12),
             Row(
               children: [
                 Expanded(
@@ -163,7 +163,7 @@ class RegisterExitScreen extends ConsumerWidget {
                     onTap: () => notifier.setTipoEvento(SalidaTipoEvento.venta),
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: AppSpacing.s12),
                 Expanded(
                   child: SelectionOption(
                     title: 'Muerte',
@@ -176,12 +176,12 @@ class RegisterExitScreen extends ConsumerWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: AppSpacing.s24),
 
             // 2. DETALLES DE VENTA
             if (isVenta) ...[
               const _SectionLabel('Detalles de Venta'),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               _FormGroup(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -238,7 +238,7 @@ class RegisterExitScreen extends ConsumerWidget {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: AppSpacing.s16),
 
                     if (state.tipoVenta == 'kilo') ...[
                       Row(
@@ -259,7 +259,7 @@ class RegisterExitScreen extends ConsumerWidget {
                               onChanged: notifier.updatePeso,
                             ),
                           ),
-                          const SizedBox(width: 12),
+                          const SizedBox(width: AppSpacing.s12),
                           Expanded(
                             child: TextFormField(
                               keyboardType: const TextInputType.numberWithOptions(decimal: true),
@@ -285,7 +285,7 @@ class RegisterExitScreen extends ConsumerWidget {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: AppSpacing.s16),
                       Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 16,
@@ -344,7 +344,7 @@ class RegisterExitScreen extends ConsumerWidget {
                       ),
                     ],
 
-                    const SizedBox(height: 16),
+                    const SizedBox(height: AppSpacing.s16),
                     TextFormField(
                       textCapitalization: TextCapitalization.words,
                       decoration: _field(
@@ -360,13 +360,13 @@ class RegisterExitScreen extends ConsumerWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSpacing.s24),
             ],
 
             // 3. DETALLES DE MUERTE
             if (!isVenta) ...[
               const _SectionLabel('Detalles del Deceso'),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               _FormGroup(
                 child: DropdownButtonFormField<String>(
                   initialValue: state.causaMuerte,
@@ -396,12 +396,12 @@ class RegisterExitScreen extends ConsumerWidget {
                   onChanged: (v) { if (v != null) notifier.setCausaMuerte(v); },
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSpacing.s24),
             ],
 
             // 4. FECHA Y NOTAS
             const _SectionLabel('Fecha y Observaciones'),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpacing.s12),
             _FormGroup(
               child: Column(
                 children: [
@@ -444,7 +444,7 @@ class RegisterExitScreen extends ConsumerWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpacing.s16),
                   TextFormField(
                     maxLines: 3,
                     textCapitalization: TextCapitalization.sentences,
@@ -454,7 +454,7 @@ class RegisterExitScreen extends ConsumerWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 32),
+            const SizedBox(height: AppSpacing.s32),
 
             // 5. BOTÓN CONFIRMAR
             _ConfirmButton(
@@ -586,7 +586,7 @@ class _ConfirmButtonState extends State<_ConfirmButton>
                       color: Colors.white,
                       size: 20,
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AppSpacing.s8),
                     Text(
                       widget.isVenta ? 'Confirmar Venta' : 'Confirmar Baja',
                       style: const TextStyle(

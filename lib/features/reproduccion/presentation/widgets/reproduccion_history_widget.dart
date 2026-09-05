@@ -51,7 +51,7 @@ class ReproduccionHistoryWidget extends ConsumerWidget {
         ),
         const SizedBox(height: 10),
         _CurrentStatusCard(status: timeline.estadoActual),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSpacing.s8),
         if (procesoActual == null)
           _NoActiveProcessCard(
             canStart: timeline.puedeIniciarNuevoProceso,
@@ -69,7 +69,7 @@ class ReproduccionHistoryWidget extends ConsumerWidget {
             onCloseManual: () => _closeManual(context, ref),
             onOpenDetail: () => _openProcessDetail(context, procesoActual),
           ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppSpacing.s12),
         if (preview.isNotEmpty) ...[
           const Text(
             'Historial reciente',
@@ -312,7 +312,7 @@ class _CurrentStatusCard extends StatelessWidget {
               color: AppColors.accentDark,
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSpacing.s4),
           Text(
             status!.detalle,
             style: const TextStyle(fontSize: 12, color: AppColors.accentDark),
@@ -367,7 +367,7 @@ class _NoActiveProcessCard extends StatelessWidget {
               color: AppColors.textPrimary,
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSpacing.s4),
           if (!canStart && bloqueoHasta != null)
             Text(
               'Puedes iniciar nuevo proceso desde el ${DateFormat('dd/MM/yyyy').format(bloqueoHasta!)} (descanso posparto).',
@@ -458,7 +458,7 @@ class _ActiveProcessCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSpacing.s4),
           Text(
             'Iniciado: ${DateFormat('dd/MM/yyyy').format(proceso.inicio)}',
             style: const TextStyle(fontSize: 12, color: AppColors.textTertiary),
@@ -481,7 +481,7 @@ class _ActiveProcessCard extends StatelessWidget {
                 color: AppColors.textTertiary,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.s8),
             Wrap(
               spacing: 8,
               runSpacing: 8,
@@ -505,7 +505,7 @@ class _ActiveProcessCard extends StatelessWidget {
                     icon: const Icon(Icons.timeline_outlined),
                     label: const Text('Ver detalle'),
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: AppSpacing.s8),
                   TextButton.icon(
                     onPressed: onCloseManual,
                     icon: const Icon(
@@ -600,7 +600,7 @@ class _ClosedProcessRow extends StatelessWidget {
         child: Row(
           children: [
             Icon(icon, size: 16, color: fg),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppSpacing.s8),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -638,7 +638,7 @@ class _ClosedProcessRow extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 4),
+            const SizedBox(width: AppSpacing.s4),
             const Icon(
               Icons.chevron_right_rounded,
               size: 16,

@@ -104,7 +104,7 @@ class AnimalPreviewModal extends StatelessWidget {
                         ? const Icon(Icons.pets, size: 40, color: AppColors.accent)
                         : null,
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: AppSpacing.s12),
 
                   // Arete / nombre
                   Text(

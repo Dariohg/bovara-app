@@ -62,7 +62,7 @@ class WeightComparisonChart extends StatelessWidget {
           // Leyenda
           _buildLeyenda(),
 
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.s16),
 
           // Nota para animales sin pesajes suficientes
           if (animalesSinPesajes.isNotEmpty)
@@ -88,7 +88,7 @@ class WeightComparisonChart extends StatelessWidget {
                       size: 16,
                       color: AppColors.warning,
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AppSpacing.s8),
                     Expanded(
                       child: Text(
                         '${animalesSinPesajes.map((a) => a.ganado.nombre ?? "Sin nombre").join(", ")}: menos de 2 pesajes registrados.',

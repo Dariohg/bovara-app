@@ -49,7 +49,7 @@ class AddGanadoBasicFields extends StatelessWidget {
                 ),
                 validator: FormValidators.numeric,
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               AnimatedSize(
                 duration: const Duration(milliseconds: 220),
                 curve: Curves.easeOutCubic,
@@ -68,7 +68,7 @@ class AddGanadoBasicFields extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSpacing.s16),
 
         // ── Sexo ──────────────────────────────────────────────────────────
         const _SectionLabel('Sexo *'),
@@ -83,7 +83,7 @@ class AddGanadoBasicFields extends StatelessWidget {
                     isSelected: state.sexo == 'macho',
                     onTap: () => notifier.updateSexo('macho'),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: AppSpacing.s12),
                   SelectionOption(
                     title: 'Hembra',
                     icon: Icons.female_rounded,
@@ -108,7 +108,7 @@ class AddGanadoBasicFields extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSpacing.s16),
 
         // ── Tipo ──────────────────────────────────────────────────────────
         if (state.sexo.isNotEmpty) ...[
@@ -122,13 +122,13 @@ class AddGanadoBasicFields extends StatelessWidget {
                     isSelected: state.tipo == 'toro',
                     onTap: () => notifier.updateTipo('toro'),
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: AppSpacing.s8),
                   SelectionOption(
                     title: 'Torito',
                     isSelected: state.tipo == 'torito',
                     onTap: () => notifier.updateTipo('torito'),
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: AppSpacing.s8),
                   SelectionOption(
                     title: 'Becerro',
                     isSelected: state.tipo == 'becerro',
@@ -140,7 +140,7 @@ class AddGanadoBasicFields extends StatelessWidget {
                     isSelected: state.tipo == 'vaca',
                     onTap: () => notifier.updateTipo('vaca'),
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: AppSpacing.s8),
                   SelectionOption(
                     title: 'Becerra',
                     isSelected: state.tipo == 'becerra',
@@ -150,7 +150,7 @@ class AddGanadoBasicFields extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.s16),
         ],
 
         // ── Datos adicionales ─────────────────────────────────────────────
@@ -163,7 +163,7 @@ class AddGanadoBasicFields extends StatelessWidget {
                 error: state.colorError,
                 onChanged: notifier.updateColor,
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               TextFormField(
                 controller: razaCtrl,
                 onChanged: notifier.updateRaza,
@@ -178,7 +178,7 @@ class AddGanadoBasicFields extends StatelessWidget {
                   icon: Icons.biotech_rounded,
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               InkWell(
                 onTap: () async {
                   final picked = await showDatePicker(
@@ -215,7 +215,7 @@ class AddGanadoBasicFields extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSpacing.s16),
 
         // ── Apodo ─────────────────────────────────────────────────────────
         const _SectionLabel('Apodo'),

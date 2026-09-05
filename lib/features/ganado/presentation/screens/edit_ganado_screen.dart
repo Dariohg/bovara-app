@@ -300,11 +300,11 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                   imagePath: state.imagenPath,
                   onImageSelected: notifier.updateImagen,
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: AppSpacing.s24),
 
                 // ── Identificación ────────────────────────────────────────
                 const _SectionLabel('Identificación'),
-                const SizedBox(height: 12),
+                const SizedBox(height: AppSpacing.s12),
                 _FormGroup(
                   child: Column(
                     children: [
@@ -326,7 +326,7 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                         ),
                         validator: FormValidators.numeric,
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: AppSpacing.s16),
                       TextFormField(
                         key: ValueKey('apodo_${state.id}'),
                         initialValue: state.apodo,
@@ -341,7 +341,7 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                           ),
                         ),
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: AppSpacing.s16),
                       EarTagSelector(
                         hasBoton: state.tieneAreteBoton,
                         hasBandera: state.tieneAreteBandera,
@@ -351,11 +351,11 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                     ],
                   ),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: AppSpacing.s24),
 
                 // ── Sexo ──────────────────────────────────────────────────
                 const _SectionLabel('Sexo*'),
-                const SizedBox(height: 12),
+                const SizedBox(height: AppSpacing.s12),
                 Row(
                   children: [
                     Expanded(
@@ -366,7 +366,7 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                         onTap: () => notifier.updateSexo('macho'),
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: AppSpacing.s12),
                     Expanded(
                       child: SelectionOption(
                         title: 'Hembra',
@@ -385,12 +385,12 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                       style: const TextStyle(color: AppColors.danger, fontSize: 12),
                     ),
                   ),
-                const SizedBox(height: 24),
+                const SizedBox(height: AppSpacing.s24),
 
                 // ── Tipo ──────────────────────────────────────────────────
                 if (state.sexo.isNotEmpty) ...[
                   const _SectionLabel('Tipo*'),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: AppSpacing.s12),
                   Row(
                     children: [
                       if (state.sexo == 'macho') ...[
@@ -401,7 +401,7 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                             onTap: () => notifier.updateTipo('toro'),
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        const SizedBox(width: AppSpacing.s8),
                         Expanded(
                           child: SelectionOption(
                             title: 'Torito',
@@ -409,7 +409,7 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                             onTap: () => notifier.updateTipo('torito'),
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        const SizedBox(width: AppSpacing.s8),
                         Expanded(
                           child: SelectionOption(
                             title: 'Becerro',
@@ -425,7 +425,7 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                             onTap: () => notifier.updateTipo('vaca'),
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        const SizedBox(width: AppSpacing.s8),
                         Expanded(
                           child: SelectionOption(
                             title: 'Becerra',
@@ -436,12 +436,12 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                       ],
                     ],
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: AppSpacing.s24),
                 ],
 
                 // ── Datos Físicos ─────────────────────────────────────────
                 const _SectionLabel('Datos Físicos'),
-                const SizedBox(height: 12),
+                const SizedBox(height: AppSpacing.s12),
                 _FormGroup(
                   child: Column(
                     children: [
@@ -461,7 +461,7 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                         validator: (value) =>
                             FormValidators.required(value, 'Color'),
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: AppSpacing.s16),
                       InkWell(
                         onTap: () async {
                           final picked = await showDatePicker(
@@ -512,11 +512,11 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                     ],
                   ),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: AppSpacing.s24),
 
                 // ── Genealogía ────────────────────────────────────────────
                 const _SectionLabel('Genealogía (Opcional)'),
-                const SizedBox(height: 12),
+                const SizedBox(height: AppSpacing.s12),
                 _FormGroup(
                   child: Column(
                     children: [
@@ -547,7 +547,7 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                         onChanged: (val) =>
                             notifier.selectMadre(val as dynamic),
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: AppSpacing.s16),
                       DropdownButtonFormField(
                         initialValue: state.padreSeleccionado,
                         isExpanded: true,
@@ -575,9 +575,9 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                         onChanged: (val) =>
                             notifier.selectPadre(val as dynamic),
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: AppSpacing.s16),
                       const _OrDivider(),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: AppSpacing.s16),
                       TextFormField(
                         initialValue: state.padreNombreExterno,
                         onChanged: notifier.updatePadreNombreExterno,
@@ -594,17 +594,17 @@ class _EditGanadoScreenState extends ConsumerState<EditGanadoScreen>
                     ],
                   ),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: AppSpacing.s24),
 
                 // ── Estado (solo si no es activo) ─────────────────────────
                 if (state.estado != 'activo') ...[
                   const _SectionLabel('Estado Actual'),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: AppSpacing.s12),
                   _EstadoCard(
                     estado: state.estado,
                     onReactivar: () => notifier.updateEstado('activo'),
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: AppSpacing.s24),
                 ],
               ],
             ),
@@ -656,7 +656,7 @@ class _EstadoCard extends StatelessWidget {
                 ),
                 child: Icon(icon, color: color, size: 18),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppSpacing.s12),
               Text(
                 label,
                 style: TextStyle(
@@ -667,7 +667,7 @@ class _EstadoCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.s12),
           const Text(
             'Si esto fue un error, puedes reactivar el animal. Esto lo devolverá al inventario activo.',
             style: TextStyle(fontSize: 13, color: AppColors.textTertiary, height: 1.4),

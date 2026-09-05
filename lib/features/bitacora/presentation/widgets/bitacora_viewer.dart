@@ -125,7 +125,7 @@ class BitacoraViewer extends ConsumerWidget {
           height: MediaQuery.of(ctx).size.height * 0.7,
           child: Column(
             children: [
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSpacing.s8),
               Container(
                 width: 38,
                 height: 4,

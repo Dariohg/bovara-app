@@ -206,7 +206,7 @@ class _AddGanadoScreenState extends ConsumerState<AddGanadoScreen> {
                   imagePath: state.imagenPath,
                   onImageSelected: notifier.updateImagen,
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: AppSpacing.s20),
 
                 // ── Campos básicos (arete, sexo, tipo, color, raza, fecha, apodo) ─
                 AddGanadoBasicFields(
@@ -214,7 +214,7 @@ class _AddGanadoScreenState extends ConsumerState<AddGanadoScreen> {
                   notifier: notifier,
                   razaCtrl: _razaCtrl,
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.s16),
 
                 // ── Genealogía (madre, padre, padre externo) ──────────────────────
                 AddGanadoParentFields(
@@ -231,7 +231,7 @@ class _AddGanadoScreenState extends ConsumerState<AddGanadoScreen> {
                   isLoading: state.isLoading,
                   onTap: _handleSave,
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.s16),
               ],
             ),
           ),

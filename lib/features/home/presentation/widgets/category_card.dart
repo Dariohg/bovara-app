@@ -104,7 +104,7 @@ class _CategoryCardState extends State<CategoryCard>
                 ),
                 child: Icon(widget.icon, size: 20, color: color),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.s12),
               Text(
                 '${widget.count}',
                 style: TextStyle(

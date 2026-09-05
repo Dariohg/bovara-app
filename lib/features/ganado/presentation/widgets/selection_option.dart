@@ -90,7 +90,7 @@ class _SelectionOptionState extends State<SelectionOption>
                         ? color
                         : AppColors.textMuted,
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppSpacing.s4),
                 ],
                 Text(
                   widget.title,

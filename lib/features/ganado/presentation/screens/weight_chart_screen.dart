@@ -86,7 +86,7 @@ class WeightChartScreen extends ConsumerWidget {
                           size: 18,
                         ),
                       ),
-                      const SizedBox(width: 12),
+                      const SizedBox(width: AppSpacing.s12),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -116,7 +116,7 @@ class WeightChartScreen extends ConsumerWidget {
               loading: () => const SizedBox.shrink(),
               error: (_, __) => const SizedBox.shrink(),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.s16),
 
             // Gráfica
             Expanded(
@@ -142,7 +142,7 @@ class WeightChartScreen extends ConsumerWidget {
                               size: 28,
                             ),
                           ),
-                          const SizedBox(height: 12),
+                          const SizedBox(height: AppSpacing.s12),
                           const Text(
                             'Se necesitan al menos 2 registros para graficar.',
                             style: TextStyle(
@@ -203,7 +203,7 @@ class WeightChartScreen extends ConsumerWidget {
                   ),
                   autofocus: true,
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.s16),
                 InkWell(
                   onTap: () async {
                     final d = await showDatePicker(
